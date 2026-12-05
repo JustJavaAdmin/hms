@@ -6,7 +6,7 @@ spring:
     # Example for PostgreSQL. Update URL, username and password for your environment.
     url: ${JDBC_DATABASE_URL:jdbc:postgresql://localhost:5432/hmsdb}
     username: ${JDBC_DATABASE_USERNAME:postgres}
-    password: ${JDBC_DATABASE_PASSWORD:1234}
+    password: ${JDBC_DATABASE_PASSWORD:rashy0207}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -25,9 +25,9 @@ spring:
       client:
         provider:
           keycloak:
-            issuer-uri: ${ISSUER_URI:https://ngcloak.onrender.com/realms/hmsRealm}
+            issuer-uri: ${ISSUER_URI:https://ngcloak.justjava.tech/realms/hmsRealm}
           keycloak-patient:
-            issuer-uri: ${PATIENT_ISSUER_URI:https://ngcloak.onrender.com/realms/hms-patient}
+            issuer-uri: ${PATIENT_ISSUER_URI:https://ngcloak.justjava.tech/realms/hms-patient}
 
         registration:
           keycloak:
@@ -40,7 +40,7 @@ spring:
           keycloak-patient:
             provider: keycloak-patient
             client-id: ${KEYCLOAK_PATIENT_CLIENT_ID:hms-patient-client}
-            client-secret: ${KEYCLOAK_PATIENT_CLIENT_SECRET:3FzJ2fULq6i8B60fpbB2zHJU5NjScVz8}
+            client-secret: ${KEYCLOAK_PATIENT_CLIENT_SECRET:bKImSxUuqR7uFL2UiYQJQVAVQ0jTRVAvPDOdzBsPx0EDVk2JYeZlIzy30mdNWCluUXA8Keso8IbDc81mIfL91p}
             authorization-grant-type: authorization_code
             scope: openid,profile,email
 server:
@@ -48,7 +48,7 @@ server:
 
 
 keycloak:
-  base-url: ${KEYCLOAK_BASE_URL:https://ngcloak.onrender.com}
+  base-url: ${KEYCLOAK_BASE_URL:https://ngcloak.justjava.tech}
   realm: ${KEYCLOAK_REALM:hmsRealm}
   client-id: ${KEYCLOAK_CLIENT_ID:hmsClient}
   client-secret: ${KEYCLOAK_CLIENT_SECRET:w9nMST2lsepWTz7DYhAwkI68pFoVVbJ4}
@@ -56,4 +56,4 @@ keycloak:
   patient:
     realm: ${KEYCLOAK_PATIENT_REALM:hms-patient}
     client-id: ${KEYCLOAK_PATIENT_CLIENT_ID:hms-patient-client}
-    client-secret: ${KEYCLOAK_PATIENT_CLIENT_SECRET:3FzJ2fULq6i8B60fpbB2zHJU5NjScVz8}
+    client-secret: ${KEYCLOAK_PATIENT_CLIENT_SECRET:bKImSxUuqR7uFL2UiYQJQVAVQ0jTRVAvPDOdzBsPx0EDVk2JYeZlIzy30mdNWCluUXA8Keso8IbDc81mIfL91p}
