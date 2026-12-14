@@ -5,51 +5,141 @@
 <head><meta charset="utf-8"><title>Patient Profile | Tel Health</title></head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <form class="mx-auto flex w-full max-w-[980px] flex-col gap-md text-small" method="post" th:action="@{/patient/profile}">
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="@{/patient/profile}">
       <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Complete Patient Profile</h1>
-          <p class="text-small text-text-secondary">Keep your contact, insurance, emergency, allergy, and demographic details up to date.</p>
-        </div>
-        <button class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Save Profile</button>
-      </header>
-      <div th:if="${successMessage}" class="rounded-md border border-success/20 bg-success/10 px-md py-sm font-semibold text-success" th:text="${successMessage}">Saved.</div>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-2">
-        <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <h2 class="mb-sm text-base font-semibold text-text-primary">Personal Details</h2>
-          <div class="grid grid-cols-1 gap-sm md:grid-cols-2">
-            <label class="space-y-xs md:col-span-2"><span class="text-caption font-bold uppercase text-text-secondary">Full Name</span><input name="fullName" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.fullName : patientName}" required></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Date of Birth</span><input name="dateOfBirth" type="date" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.dateOfBirth : ''}"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Gender</span><select name="gender" class="w-full rounded-md border border-border-base p-sm text-small"><option value="">Select</option><option value="Female" th:selected="${patient != null && patient.gender == 'Female'}">Female</option><option value="Male" th:selected="${patient != null && patient.gender == 'Male'}">Male</option><option value="Other" th:selected="${patient != null && patient.gender == 'Other'}">Other</option></select></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Blood Group</span><input name="bloodGroup" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.bloodGroup : ''}"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Patient ID</span><input readonly class="w-full rounded-md border border-border-base bg-surface-muted p-sm text-small" th:value="${patient != null ? patient.patientId : 'Generated after save'}"></label>
-            <label class="space-y-xs md:col-span-2"><span class="text-caption font-bold uppercase text-text-secondary">Allergies</span><textarea name="allergies" rows="3" class="w-full rounded-md border border-border-base p-sm text-small" th:text="${patient != null ? patient.allergies : ''}"></textarea></label>
-          </div>
-        </article>
-        <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <h2 class="mb-sm text-base font-semibold text-text-primary">Contact and Insurance</h2>
-          <div class="grid grid-cols-1 gap-sm md:grid-cols-2">
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Email</span><input name="emailAddress" type="email" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.emailAddress : ''}" required></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Phone</span><input name="phoneNumber" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.phoneNumber : ''}" required></label>
-            <label class="space-y-xs md:col-span-2"><span class="text-caption font-bold uppercase text-text-secondary">Residential Address</span><textarea name="residentialAddress" rows="3" class="w-full rounded-md border border-border-base p-sm text-small" th:text="${patient != null ? patient.residentialAddress : ''}" required></textarea></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Insurance Provider</span><input name="insuranceProvider" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.insuranceProvider : ''}"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Policy Number</span><input name="policyNumber" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.policyNumber : ''}"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Group ID</span><input name="groupId" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.groupId : ''}"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Insurance Expiry</span><input name="insuranceExpirationDate" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.insuranceExpirationDate : ''}"></label>
-          </div>
-        </article>
-      </section>
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <h2 class="mb-sm text-base font-semibold text-text-primary">Emergency Contact</h2>
-        <div class="grid grid-cols-1 gap-sm md:grid-cols-3">
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Name</span><input name="emergencyContactName" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.emergencyContactName : ''}"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Relationship</span><input name="emergencyContactRelationship" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.emergencyContactRelationship : ''}"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Phone</span><input name="emergencyContactPhone" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${patient != null ? patient.emergencyContactPhone : ''}"></label>
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Patient</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Complete Patient Profile</h1>
+          <p class="text-[14px] text-text-secondary">Keep your contact, insurance, emergency, allergy, and demographic details up to date.</p>
         </div>
+        <button class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+          <span class="material-symbols-outlined text-[18px]">save</span>
+          Save Profile
+        </button>
+      </header>
+
+      <div th:if="${successMessage}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success" th:text="${successMessage}">Saved.</p>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-2">
+        <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Personal Details</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Identity and demographic information.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">person</span>
+            </div>
+          </div>
+          <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-2">
+            <label class="space-y-xs md:col-span-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Full Name</span>
+              <input name="fullName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.fullName : patientName}" required>
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Date of Birth</span>
+              <input name="dateOfBirth" type="date" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.dateOfBirth : ''}">
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Gender</span>
+              <select name="gender" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
+                <option value="">Select</option>
+                <option value="Female" th:selected="${patient != null && patient.gender == 'Female'}">Female</option>
+                <option value="Male" th:selected="${patient != null && patient.gender == 'Male'}">Male</option>
+                <option value="Other" th:selected="${patient != null && patient.gender == 'Other'}">Other</option>
+              </select>
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Blood Group</span>
+              <input name="bloodGroup" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.bloodGroup : ''}">
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient ID</span>
+              <input readonly class="w-full rounded-lg border border-border-base bg-slate-50 px-md py-sm text-[14px]" th:value="${patient != null ? patient.patientId : 'Generated after save'}">
+            </label>
+            <label class="space-y-xs md:col-span-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Allergies</span>
+              <textarea name="allergies" rows="3" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:text="${patient != null ? patient.allergies : ''}"></textarea>
+            </label>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Contact and Insurance</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Communication and coverage details.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">shield_person</span>
+            </div>
+          </div>
+          <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-2">
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Email</span>
+              <input name="emailAddress" type="email" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.emailAddress : ''}" required>
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone</span>
+              <input name="phoneNumber" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.phoneNumber : ''}" required>
+            </label>
+            <label class="space-y-xs md:col-span-2">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Residential Address</span>
+              <textarea name="residentialAddress" rows="3" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:text="${patient != null ? patient.residentialAddress : ''}" required></textarea>
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Insurance Provider</span>
+              <input name="insuranceProvider" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.insuranceProvider : ''}">
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Policy Number</span>
+              <input name="policyNumber" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.policyNumber : ''}">
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Group ID</span>
+              <input name="groupId" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.groupId : ''}">
+            </label>
+            <label class="space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Insurance Expiry</span>
+              <input name="insuranceExpirationDate" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.insuranceExpirationDate : ''}">
+            </label>
+          </div>
+        </article>
       </section>
+
+      <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Emergency Contact</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Person to reach in case of an emergency.</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center">
+            <span class="material-symbols-outlined text-danger text-[20px]">emergency</span>
+          </div>
+        </div>
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-3">
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Name</span>
+            <input name="emergencyContactName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.emergencyContactName : ''}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Relationship</span>
+            <input name="emergencyContactRelationship" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.emergencyContactRelationship : ''}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone</span>
+            <input name="emergencyContactPhone" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" th:value="${patient != null ? patient.emergencyContactPhone : ''}">
+          </label>
+        </div>
+      </article>
     </form>
   </main>
 </div>

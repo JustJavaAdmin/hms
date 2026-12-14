@@ -3,195 +3,170 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Update Patient | Tel Health</title>
+  <meta charset="UTF-8">
+  <title>Update Patient | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-        <div class="mx-auto flex w-full max-w-[1000px] flex-col gap-md">
-            <nav class="flex items-center gap-xs font-caption text-caption text-text-secondary">
-                <a class="hover:text-primary" th:href="@{/reception/home}">Home</a>
-                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                <a class="hover:text-primary" th:href="@{/reception/patients}">Patients</a>
-                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                <a class="hover:text-primary" th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" th:text="${patient.patientId}">PID-2026-0001</a>
-                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                <span class="text-primary font-bold">Update Records</span>
-            </nav>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form id="updateForm" method="post" th:action="@{/api/patients/{patientId}(patientId=${patient.patientId})}"
+          class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
 
-            <header class="flex flex-col gap-lg md:flex-row md:items-end md:justify-between">
-                <div>
-                    <h1 class="font-section-heading text-section-heading text-text-primary">Update Patient Information</h1>
-                    <p class="text-small text-text-secondary">Keep clinical and administrative details accurate for care delivery.</p>
-                </div>
-                <div class="rounded-lg border border-border-base bg-white px-lg py-md">
-                    <p class="font-caption text-caption text-text-secondary">Patient ID</p>
-                    <p class="text-small font-semibold text-primary" th:text="${patient.patientId}">PID-2026-0001</p>
-                </div>
-            </header>
-
-            <form class="space-y-md" id="updateForm" method="post"
-                  th:action="@{/api/patients/{patientId}(patientId=${patient.patientId})}">
-                <section class="bg-surface-container-lowest border border-border-base rounded-lg overflow-hidden shadow-sm">
-                    <div class="px-lg py-md border-b border-border-base bg-surface-muted/50">
-                        <h2 class="text-small font-semibold flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary">person</span>
-                            Personal Information
-                        </h2>
-                    </div>
-                    <div class="p-lg md:p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="fullName">Full Name</label>
-                            <input id="fullName" name="fullName" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.fullName}" required>
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="dateOfBirth">Date of Birth</label>
-                            <input id="dateOfBirth" name="dateOfBirth" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="date" th:value="${patient.dateOfBirth}" required>
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="gender">Gender</label>
-                            <select id="gender" name="gender" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus bg-white">
-                                <option value="Male" th:selected="${patient.gender == 'Male'}">Male</option>
-                                <option value="Female" th:selected="${patient.gender == 'Female'}">Female</option>
-                                <option value="Non-binary" th:selected="${patient.gender == 'Non-binary'}">Non-binary</option>
-                                <option value="Other" th:selected="${patient.gender == 'Other'}">Other</option>
-                                <option value="Prefer not to say" th:selected="${patient.gender == 'Prefer not to say'}">Prefer not to say</option>
-                            </select>
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="bloodGroup">Blood Group</label>
-                            <select id="bloodGroup" name="bloodGroup" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus bg-white">
-                                <option value="A+" th:selected="${patient.bloodGroup == 'A+'}">A+</option>
-                                <option value="A-" th:selected="${patient.bloodGroup == 'A-'}">A-</option>
-                                <option value="B+" th:selected="${patient.bloodGroup == 'B+'}">B+</option>
-                                <option value="B-" th:selected="${patient.bloodGroup == 'B-'}">B-</option>
-                                <option value="AB+" th:selected="${patient.bloodGroup == 'AB+'}">AB+</option>
-                                <option value="AB-" th:selected="${patient.bloodGroup == 'AB-'}">AB-</option>
-                                <option value="O+" th:selected="${patient.bloodGroup == 'O+'}">O+</option>
-                                <option value="O-" th:selected="${patient.bloodGroup == 'O-'}">O-</option>
-                            </select>
-                        </div>
-                        <div class="space-y-xs md:col-span-2">
-                            <label class="block font-caption text-caption text-text-secondary" for="allergies">Allergies</label>
-                            <textarea id="allergies" name="allergies" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" rows="3" th:text="${patient.allergies}"></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-surface-container-lowest border border-border-base rounded-lg overflow-hidden shadow-sm">
-                    <div class="px-lg py-md border-b border-border-base bg-surface-muted/50">
-                        <h2 class="text-small font-semibold flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary">call</span>
-                            Contact Details
-                        </h2>
-                    </div>
-                    <div class="p-lg md:p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="phoneNumber">Phone Number</label>
-                            <input id="phoneNumber" name="phoneNumber" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="tel" th:value="${patient.phoneNumber}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="emailAddress">Email Address</label>
-                            <input id="emailAddress" name="emailAddress" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="email" th:value="${patient.emailAddress}">
-                        </div>
-                        <div class="space-y-xs md:col-span-2">
-                            <label class="block font-caption text-caption text-text-secondary" for="residentialAddress">Residential Address</label>
-                            <textarea id="residentialAddress" name="residentialAddress" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" rows="3" th:text="${patient.residentialAddress}"></textarea>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-surface-container-lowest border border-border-base rounded-lg overflow-hidden shadow-sm">
-                    <div class="px-lg py-md border-b border-border-base bg-surface-muted/50">
-                        <h2 class="text-small font-semibold flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary">health_and_safety</span>
-                            Insurance Information
-                        </h2>
-                    </div>
-                    <div class="p-lg md:p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="insuranceProvider">Provider Name</label>
-                            <input id="insuranceProvider" name="insuranceProvider" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.insuranceProvider}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="policyNumber">Policy Number</label>
-                            <input id="policyNumber" name="policyNumber" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.policyNumber}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="groupId">Group ID</label>
-                            <input id="groupId" name="groupId" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.groupId}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="insuranceExpirationDate">Expiration Date</label>
-                            <input id="insuranceExpirationDate" name="insuranceExpirationDate" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="month" th:value="${patient.insuranceExpirationDate}">
-                        </div>
-                    </div>
-                </section>
-
-                <section class="bg-surface-container-lowest border border-border-base rounded-lg overflow-hidden shadow-sm">
-                    <div class="px-lg py-md border-b border-border-base bg-surface-muted/50">
-                        <h2 class="text-small font-semibold flex items-center gap-2">
-                            <span class="material-symbols-outlined text-primary">emergency</span>
-                            Emergency Contact
-                        </h2>
-                    </div>
-                    <div class="p-lg md:p-lg grid grid-cols-1 md:grid-cols-3 gap-md">
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="emergencyContactName">Contact Name</label>
-                            <input id="emergencyContactName" name="emergencyContactName" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.emergencyContactName}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="emergencyContactRelationship">Relationship</label>
-                            <input id="emergencyContactRelationship" name="emergencyContactRelationship" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="text" th:value="${patient.emergencyContactRelationship}">
-                        </div>
-                        <div class="space-y-xs">
-                            <label class="block font-caption text-caption text-text-secondary" for="emergencyContactPhone">Emergency Phone</label>
-                            <input id="emergencyContactPhone" name="emergencyContactPhone" class="w-full border border-border-base rounded-lg px-md py-md text-small form-focus" type="tel" th:value="${patient.emergencyContactPhone}">
-                        </div>
-                    </div>
-                </section>
-
-                <div class="flex flex-col-reverse gap-md pt-md pb-xl md:flex-row md:items-center md:justify-end">
-                    <a class="px-lg py-md rounded-lg text-small font-semibold text-text-secondary hover:bg-surface-muted transition-all text-center"
-                       th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}">Cancel</a>
-                    <button class="px-xxl py-lg bg-primary text-on-primary rounded-lg text-small font-semibold shadow-lg hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="saveButton" type="submit">
-                        <span>Save Changes</span>
-                        <span class="material-symbols-outlined text-[20px]">save</span>
-                    </button>
-                </div>
-            </form>
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Reception</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Update Patient Information</h1>
+          <p class="text-[14px] text-text-secondary">Keep clinical and administrative details accurate for care delivery.</p>
         </div>
-    </main>
-    <footer class="w-full bg-surface-container-low border-t border-border-base flex-shrink-0 py-md px-lg md:px-layout-margin">
-        <div class="max-w-[1000px] mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
-            <p class="font-caption text-caption text-text-secondary">© 2024 Tel Health Clinical Systems. All rights reserved.</p>
-            <a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" th:href="@{/reception/patients}">Back to Directory</a>
+        <div class="flex items-center gap-sm">
+          <a th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">Cancel</a>
+          <button id="saveButton" type="submit" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            <span>Save Changes</span>
+          </button>
         </div>
-    </footer>
-    <script>
-        const updateForm = document.getElementById('updateForm');
-        const saveButton = document.getElementById('saveButton');
+      </header>
 
-        if (updateForm && saveButton) {
-            updateForm.addEventListener('submit', () => {
-                saveButton.disabled = true;
-                saveButton.innerHTML = `
-                    <span class="animate-spin material-symbols-outlined text-[20px]">progress_activity</span>
-                    <span>Saving...</span>
-                `;
-            });
-        }
+      <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+        <div class="flex items-center gap-md">
+          <div class="w-14 h-14 rounded-2xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[22px] font-semibold text-primary"
+               th:text="${patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
+          <div class="min-w-0">
+            <h2 class="text-[22px] font-semibold tracking-tight text-text-primary" th:text="${patient.fullName ?: 'Unnamed Patient'}">Patient Name</h2>
+            <p class="text-[12px] text-text-secondary font-mono" th:text="${patient.patientId}">PID-2026-0001</p>
+          </div>
+        </div>
+      </section>
 
-        document.querySelectorAll('input, select, textarea').forEach(input => {
-            input.addEventListener('focus', () => {
-                input.closest('.space-y-xs')?.querySelector('label')?.classList.add('text-primary');
-            });
-            input.addEventListener('blur', () => {
-                input.closest('.space-y-xs')?.querySelector('label')?.classList.remove('text-primary');
-            });
-        });
-    </script>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">person</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Personal Information</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Full Name</span>
+            <input id="fullName" name="fullName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.fullName}" required>
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Date of Birth</span>
+            <input id="dateOfBirth" name="dateOfBirth" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="date" th:value="${patient.dateOfBirth}" required>
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Gender</span>
+            <select id="gender" name="gender" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
+              <option value="Male" th:selected="${patient.gender == 'Male'}">Male</option>
+              <option value="Female" th:selected="${patient.gender == 'Female'}">Female</option>
+              <option value="Non-binary" th:selected="${patient.gender == 'Non-binary'}">Non-binary</option>
+              <option value="Other" th:selected="${patient.gender == 'Other'}">Other</option>
+              <option value="Prefer not to say" th:selected="${patient.gender == 'Prefer not to say'}">Prefer not to say</option>
+            </select>
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Blood Group</span>
+            <select id="bloodGroup" name="bloodGroup" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
+              <option value="A+" th:selected="${patient.bloodGroup == 'A+'}">A+</option>
+              <option value="A-" th:selected="${patient.bloodGroup == 'A-'}">A-</option>
+              <option value="B+" th:selected="${patient.bloodGroup == 'B+'}">B+</option>
+              <option value="B-" th:selected="${patient.bloodGroup == 'B-'}">B-</option>
+              <option value="AB+" th:selected="${patient.bloodGroup == 'AB+'}">AB+</option>
+              <option value="AB-" th:selected="${patient.bloodGroup == 'AB-'}">AB-</option>
+              <option value="O+" th:selected="${patient.bloodGroup == 'O+'}">O+</option>
+              <option value="O-" th:selected="${patient.bloodGroup == 'O-'}">O-</option>
+            </select>
+          </label>
+          <label class="space-y-xs md:col-span-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary flex items-center gap-sm">
+              Allergies
+              <span class="inline-flex items-center rounded-full bg-danger/10 px-sm py-0.5 text-[10px] font-semibold text-danger ring-1 ring-danger/20">High Risk</span>
+            </span>
+            <textarea id="allergies" name="allergies" class="w-full rounded-lg border border-danger/30 bg-danger/5 px-md py-sm text-[14px]" rows="3" th:text="${patient.allergies}"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">call</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Contact Details</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone Number</span>
+            <input id="phoneNumber" name="phoneNumber" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="tel" th:value="${patient.phoneNumber}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Email Address</span>
+            <input id="emailAddress" name="emailAddress" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="email" th:value="${patient.emailAddress}">
+          </label>
+          <label class="space-y-xs md:col-span-2">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Residential Address</span>
+            <textarea id="residentialAddress" name="residentialAddress" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="3" th:text="${patient.residentialAddress}"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">health_and_safety</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Insurance Information</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Provider Name</span>
+            <input id="insuranceProvider" name="insuranceProvider" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.insuranceProvider}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Policy Number</span>
+            <input id="policyNumber" name="policyNumber" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.policyNumber}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Group ID</span>
+            <input id="groupId" name="groupId" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.groupId}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Expiration Date</span>
+            <input id="insuranceExpirationDate" name="insuranceExpirationDate" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="month" th:value="${patient.insuranceExpirationDate}">
+          </label>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">emergency</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Emergency Contact</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 md:grid-cols-3 gap-md">
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Contact Name</span>
+            <input id="emergencyContactName" name="emergencyContactName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.emergencyContactName}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Relationship</span>
+            <input id="emergencyContactRelationship" name="emergencyContactRelationship" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="text" th:value="${patient.emergencyContactRelationship}">
+          </label>
+          <label class="space-y-xs">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Emergency Phone</span>
+            <input id="emergencyContactPhone" name="emergencyContactPhone" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="tel" th:value="${patient.emergencyContactPhone}">
+          </label>
+        </div>
+      </section>
+    </form>
+  </main>
+  <script>
+    const updateForm = document.getElementById('updateForm');
+    const saveButton = document.getElementById('saveButton');
+
+    if (updateForm && saveButton) {
+      updateForm.addEventListener('submit', () => {
+        saveButton.disabled = true;
+        saveButton.innerHTML = `
+          <span class="animate-spin material-symbols-outlined text-[18px]">progress_activity</span>
+          <span>Saving...</span>
+        `;
+      });
+    }
+  </script>
 </div>
 </body>
 </html>

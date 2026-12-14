@@ -8,58 +8,113 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header>
-        <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Leave Management</h1>
-        <p class="text-small text-text-secondary">Submit leave, review coverage impact, and approve or reject requests.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="space-y-xs">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Human Resources</p>
+        <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Leave Management</h1>
+        <p class="text-[14px] text-text-secondary">Submit leave, review coverage impact, and approve or reject requests.</p>
       </header>
 
-      <div th:if="${param.submitted}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Leave request submitted.</div>
-      <div th:if="${param.updated}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Leave decision saved.</div>
+      <div th:if="${param.submitted}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-success text-[20px]">task_alt</span><p class="text-[14px] font-semibold text-success">Leave request submitted.</p></div>
+      </div>
+      <div th:if="${param.updated}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-success text-[20px]">task_alt</span><p class="text-[14px] font-semibold text-success">Leave decision saved.</p></div>
+      </div>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-12">
-        <form class="lg:col-span-4 rounded-lg border border-border-base bg-white p-md shadow-sm space-y-sm" method="post" th:action="@{/hr/leave}">
-          <h2 class="text-base font-semibold text-text-primary">Submit Leave Request</h2>
-          <select name="staffMemberId" class="w-full rounded-md border border-border-base p-sm text-small" required>
-            <option value="">Select staff</option>
-            <option th:each="staff : ${staffMembers}" th:value="${staff.id}" th:text="${(staff.staffId ?: '-') + ' - ' + (staff.fullName ?: 'Unnamed Staff')}">Staff</option>
-          </select>
-          <select name="leaveType" class="w-full rounded-md border border-border-base p-sm text-small"><option>Annual</option><option>Sick</option><option>Personal</option><option>Maternity</option><option>Bereavement</option></select>
-          <div class="grid grid-cols-2 gap-xs">
-            <input name="startDate" type="date" class="rounded-md border border-border-base p-sm text-small" required>
-            <input name="endDate" type="date" class="rounded-md border border-border-base p-sm text-small" required>
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-12">
+        <form class="lg:col-span-4 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden" method="post" th:action="@{/hr/leave}">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Submit Leave Request</h2>
           </div>
-          <textarea name="reason" rows="3" class="w-full rounded-md border border-border-base p-sm text-small" placeholder="Reason"></textarea>
-          <button class="w-full rounded-md bg-primary py-sm font-semibold text-white" type="submit">Submit Request</button>
+          <div class="p-lg space-y-md">
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Staff</span>
+              <select name="staffMemberId" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
+                <option value="">Select staff</option>
+                <option th:each="staff : ${staffMembers}" th:value="${staff.id}" th:text="${(staff.staffId ?: '-') + ' - ' + (staff.fullName ?: 'Unnamed Staff')}">Staff</option>
+              </select>
+            </label>
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Leave Type</span>
+              <select name="leaveType" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"><option>Annual</option><option>Sick</option><option>Personal</option><option>Maternity</option><option>Bereavement</option></select>
+            </label>
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Start</span><input name="startDate" type="date" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required></label>
+              <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">End</span><input name="endDate" type="date" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required></label>
+            </div>
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Reason</span>
+              <textarea name="reason" rows="3" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Reason"></textarea>
+            </label>
+            <button class="w-full inline-flex items-center justify-center h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">Submit Request</button>
+          </div>
         </form>
 
-        <section class="lg:col-span-8 space-y-md">
-          <div class="grid grid-cols-3 gap-sm">
-            <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-warning">Pending</p><p class="text-[22px] font-semibold" th:text="${pendingCount}">0</p></div>
-            <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-success">Approved</p><p class="text-[22px] font-semibold" th:text="${approvedCount}">0</p></div>
-            <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-primary">On Leave Today</p><p class="text-[22px] font-semibold" th:text="${activeLeaveCount}">0</p></div>
+        <section class="lg:col-span-8 space-y-lg">
+          <div class="grid grid-cols-3 gap-lg">
+            <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Pending</p>
+                <div class="w-10 h-10 rounded-xl bg-warning/8 ring-1 ring-warning/10 flex items-center justify-center"><span class="material-symbols-outlined text-warning text-[20px]">hourglass_empty</span></div>
+              </div>
+              <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${pendingCount}">0</p>
+            </div>
+            <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Approved</p>
+                <div class="w-10 h-10 rounded-xl bg-success/8 ring-1 ring-success/10 flex items-center justify-center"><span class="material-symbols-outlined text-success text-[20px]">check_circle</span></div>
+              </div>
+              <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${approvedCount}">0</p>
+            </div>
+            <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">On Leave Today</p>
+                <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[20px]">beach_access</span></div>
+              </div>
+              <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${activeLeaveCount}">0</p>
+            </div>
           </div>
-          <div class="rounded-lg border border-border-base bg-white shadow-sm">
-            <div class="max-h-[calc(100vh-275px)] overflow-auto">
-              <table class="w-full text-left text-small">
-                <thead class="sticky top-0 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
-                <tr><th class="px-md py-sm">Staff</th><th class="px-md py-sm">Type</th><th class="px-md py-sm">Duration</th><th class="px-md py-sm">Status</th><th class="px-md py-sm text-right">Decision</th></tr>
+          <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Leave Requests</h2>
+            </div>
+            <div class="overflow-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                <tr class="bg-slate-50 border-b border-border-base">
+                  <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Staff</th>
+                  <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Type</th>
+                  <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Duration</th>
+                  <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</th>
+                  <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary text-right">Decision</th>
+                </tr>
                 </thead>
-                <tbody class="divide-y divide-border-base">
+                <tbody class="divide-y divide-border-base text-[14px]">
                 <tr th:if="${#lists.isEmpty(leaveRequests)}"><td colspan="5" class="px-md py-lg text-center text-text-secondary">No leave requests yet.</td></tr>
-                <tr th:each="leave : ${leaveRequests}" th:with="staff=${staffById[leave.staffMemberId]}" class="hover:bg-surface-bright">
-                  <td class="px-md py-sm"><p class="font-semibold" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p><p class="text-caption text-text-secondary" th:text="${staff != null ? staff.department : '-'}">Department</p></td>
-                  <td class="px-md py-sm" th:text="${leave.leaveType}">Annual</td>
-                  <td class="px-md py-sm"><p th:text="${leave.startDate + ' - ' + leave.endDate}">Dates</p><p class="text-caption text-text-secondary" th:text="${leave.reason ?: 'No reason'}">Reason</p></td>
-                  <td class="px-md py-sm"><span class="rounded-full bg-warning/10 px-sm py-1 text-[11px] font-bold text-warning" th:classappend="${leave.status == 'APPROVED' ? ' bg-success/10 text-success' : (leave.status == 'REJECTED' ? ' bg-danger/10 text-danger' : '')}" th:text="${leave.status}">PENDING</span></td>
+                <tr th:each="leave : ${leaveRequests}" th:with="staff=${staffById[leave.staffMemberId]}" class="hover:bg-slate-50">
+                  <td class="px-md py-sm">
+                    <p class="text-[14px] font-semibold text-text-primary" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p>
+                    <p class="text-[12px] text-text-secondary" th:text="${staff != null ? staff.department : '-'}">Department</p>
+                  </td>
+                  <td class="px-md py-sm text-text-primary" th:text="${leave.leaveType}">Annual</td>
+                  <td class="px-md py-sm">
+                    <p class="text-[14px] text-text-primary" th:text="${leave.startDate + ' - ' + leave.endDate}">Dates</p>
+                    <p class="text-[12px] text-text-secondary" th:text="${leave.reason ?: 'No reason'}">Reason</p>
+                  </td>
+                  <td class="px-md py-sm">
+                    <span class="inline-flex items-center gap-xs rounded-full bg-warning/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-warning ring-1 ring-warning/20"
+                          th:classappend="${leave.status == 'APPROVED' ? ' bg-success/10 text-success ring-success/20' : (leave.status == 'REJECTED' ? ' bg-danger/10 text-danger ring-danger/20' : '')}">
+                      <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                      <span th:text="${leave.status}">PENDING</span>
+                    </span>
+                  </td>
                   <td class="px-md py-sm text-right">
                     <form th:if="${leave.status == 'PENDING'}" class="inline-flex gap-xs" method="post" th:action="@{/hr/leave/{id}/decision(id=${leave.id})}">
                       <input type="hidden" name="hrComment" value="">
-                      <button name="status" value="APPROVED" class="rounded-md bg-success px-sm py-xs text-caption font-bold text-white" type="submit">Approve</button>
-                      <button name="status" value="REJECTED" class="rounded-md border border-danger px-sm py-xs text-caption font-bold text-danger" type="submit">Reject</button>
+                      <button name="status" value="APPROVED" class="inline-flex items-center h-8 px-sm rounded-lg bg-success text-[12px] font-semibold text-white" type="submit">Approve</button>
+                      <button name="status" value="REJECTED" class="inline-flex items-center h-8 px-sm rounded-lg border border-danger text-[12px] font-semibold text-danger" type="submit">Reject</button>
                     </form>
-                    <span th:if="${leave.status != 'PENDING'}" class="text-caption text-text-secondary" th:text="${leave.decidedAt != null ? #temporals.format(leave.decidedAt, 'MMM dd, hh:mm a') : 'Decided'}">Decided</span>
+                    <span th:if="${leave.status != 'PENDING'}" class="text-[12px] text-text-secondary" th:text="${leave.decidedAt != null ? #temporals.format(leave.decidedAt, 'MMM dd, hh:mm a') : 'Decided'}">Decided</span>
                   </td>
                 </tr>
                 </tbody>

@@ -3,226 +3,233 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Queue Management | Tel Health</title>
+  <meta charset="UTF-8">
+  <title>Queue Management | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-        <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
-            <header class="flex flex-col gap-lg xl:flex-row xl:items-end xl:justify-between">
-                <div class="space-y-xs">
-                    <nav class="flex items-center gap-xs font-caption text-caption text-text-secondary">
-                        <a class="hover:text-primary" th:href="@{/reception/home}">Home</a>
-                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                        <span class="text-primary font-bold">Queue Monitoring</span>
-                    </nav>
-                    <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Live Queue Status</h1>
-                    <p class="text-small text-text-secondary">Real-time patient flow from reception check-in to nurse intake and doctor readiness.</p>
-                </div>
-                <div class="flex flex-wrap gap-sm">
-                    <div class="h-10 bg-white border border-border-base rounded-lg px-md flex items-center gap-sm shadow-sm">
-                        <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
-                        <span class="text-small text-text-primary font-medium">Live Feed Active</span>
-                    </div>
-                    <a th:href="@{/reception/appointment}" class="h-10 bg-white border border-border-base text-text-primary font-bold px-lg rounded-lg inline-flex items-center gap-sm hover:bg-surface-muted transition-all text-small">
-                        <span class="material-symbols-outlined text-[18px]">event</span>
-                        Appointments
-                    </a>
-                    <button id="refresh-view" class="h-10 bg-primary text-white font-bold px-lg rounded-lg inline-flex items-center gap-sm hover:opacity-90 transition-all text-small" type="button">
-                        <span class="material-symbols-outlined text-[18px]">refresh</span>
-                        Refresh
-                    </button>
-                </div>
-            </header>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
 
-            <div th:if="${param.checkedIn}" class="rounded-lg border border-success/30 bg-white p-md text-success font-bold text-small flex items-center gap-sm">
-                <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                Patient sent to nurse queue successfully.
-            </div>
-            <div th:if="${param.completed}" class="rounded-lg border border-success/30 bg-white p-md text-success font-bold text-small flex items-center gap-sm">
-                <span class="material-symbols-outlined text-[18px]">check_circle</span>
-                Consultation completed successfully.
-            </div>
-
-            <section class="grid grid-cols-1 md:grid-cols-4 gap-lg">
-                <div class="bg-white p-lg rounded-lg shadow-sm border-l-4 border-l-primary border border-border-base">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="font-caption text-caption text-text-secondary uppercase tracking-wide font-bold">Awaiting Nurse</p>
-                            <h2 class="text-[26px] leading-8 font-bold text-primary mt-xs" th:text="${waitingCount}">0</h2>
-                        </div>
-                        <span class="bg-primary-fixed w-10 h-10 rounded-lg flex items-center justify-center text-primary material-symbols-outlined">monitor_heart</span>
-                    </div>
-                </div>
-                <div class="bg-white p-lg rounded-lg shadow-sm border-l-4 border-l-success border border-border-base">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="font-caption text-caption text-text-secondary uppercase tracking-wide font-bold">Ready For Doctor</p>
-                            <h2 class="text-[26px] leading-8 font-bold text-success mt-xs" th:text="${readyForDoctorCount}">0</h2>
-                        </div>
-                        <span class="bg-success/10 w-10 h-10 rounded-lg flex items-center justify-center text-success material-symbols-outlined">stethoscope</span>
-                    </div>
-                </div>
-                <div class="bg-white p-lg rounded-lg shadow-sm border-l-4 border-l-warning border border-border-base">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="font-caption text-caption text-text-secondary uppercase tracking-wide font-bold">Called</p>
-                            <h2 class="text-[26px] leading-8 font-bold text-warning mt-xs" th:text="${calledCount}">0</h2>
-                        </div>
-                        <span class="bg-warning/10 w-10 h-10 rounded-lg flex items-center justify-center text-warning material-symbols-outlined">campaign</span>
-                    </div>
-                </div>
-                <div class="bg-white p-lg rounded-lg shadow-sm border-l-4 border-l-secondary border border-border-base">
-                    <div class="flex justify-between items-start">
-                        <div>
-                            <p class="font-caption text-caption text-text-secondary uppercase tracking-wide font-bold">Served</p>
-                            <h2 class="text-[26px] leading-8 font-bold text-text-primary mt-xs" th:text="${servedCount}">0</h2>
-                        </div>
-                        <span class="bg-secondary/10 w-10 h-10 rounded-lg flex items-center justify-center text-secondary material-symbols-outlined">done_all</span>
-                    </div>
-                </div>
-            </section>
-
-            <section class="bg-white rounded-lg shadow-sm overflow-hidden border border-border-base">
-                <div class="p-md border-b border-border-base flex flex-col md:flex-row justify-between items-start md:items-center gap-md bg-surface-container-lowest">
-                    <div>
-                        <h2 class="font-card-heading text-card-heading">Active Queue</h2>
-                        <p id="visible-queue-count" class="text-caption text-text-secondary" th:text="${#lists.size(queueEntries)} + ' patient(s)'">0 patient(s)</p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm w-full md:w-auto">
-                        <div class="relative flex-1 md:w-72">
-                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
-                            <input id="queue-search" class="w-full pl-10 pr-4 py-sm border border-border-base rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none text-small" placeholder="Search token or name..." type="text">
-                        </div>
-                        <select id="status-filter" class="py-sm border border-border-base rounded-lg text-small bg-white focus:ring-primary focus:border-primary">
-                            <option value="">All Statuses</option>
-                            <option value="waiting_for_nurse">Awaiting Nurse</option>
-                            <option value="ready_for_doctor">Ready For Doctor</option>
-                            <option value="called">Called</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="max-h-[60vh] overflow-auto">
-                    <table class="w-full table-fixed text-left border-collapse">
-                        <thead>
-                        <tr class="bg-surface-muted border-b border-border-base">
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider w-[10%]">Token</th>
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider w-[23%]">Patient</th>
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider w-[22%]">Assigned Doctor</th>
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider text-center w-[10%]">Wait</th>
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider w-[12%]">Priority</th>
-                            <th class="px-md py-sm font-bold text-caption text-text-secondary uppercase tracking-wider w-[12%]">Status</th>
-                        </tr>
-                        </thead>
-                        <tbody class="divide-y divide-border-base bg-white text-small">
-                        <tr th:if="${#lists.isEmpty(queueEntries)}">
-                            <td colspan="7" class="px-md py-lg text-center text-text-secondary">No active queue entries yet.</td>
-                        </tr>
-                        <tr th:each="entry : ${queueEntries}" class="queue-row hover:bg-surface-bright transition-colors group"
-                            th:with="patient=${patientsById[entry.patientId]}, appointment=${appointmentsById[entry.appointmentId]},
-                                     priority=${appointment != null && appointment.priority != null ? appointment.priority : 'Routine'},
-                                     priorityKey=${#strings.toLowerCase(priority)},
-                                     statusKey=${#strings.toLowerCase(entry.status)}"
-                            th:attr="data-search=${#strings.toLowerCase((entry.token ?: '') + ' ' + (patient != null ? patient.fullName : '') + ' ' + (patient != null ? patient.patientId : '') + ' ' + (appointment != null ? appointment.department : '') + ' ' + (appointment != null ? appointment.provider : '') + ' ' + priority + ' ' + entry.status)},
-                                     data-status=${statusKey},
-                                     data-queued-at=${entry.queuedAt}">
-                            <td class="px-md py-sm truncate">
-                                <span class="font-bold text-primary" th:text="${entry.token}">#OP-001</span>
-                            </td>
-                            <td class="px-md py-sm">
-                                <div class="flex items-center gap-sm min-w-0">
-                                    <div class="w-7 h-7 rounded-full bg-primary-fixed text-primary flex shrink-0 items-center justify-center font-bold text-[11px]"
-                                         th:text="${patient != null && patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
-                                    <div class="min-w-0">
-                                        <p class="font-bold text-text-primary truncate" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                                        <p class="font-caption text-caption text-text-secondary truncate" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
-                                    </div>
-                                </div>
-                            </td>
-                            <td class="px-md py-sm">
-                                <p class="text-small text-text-primary truncate" th:text="${appointment != null ? appointment.provider : '-'}">Doctor</p>
-                                <p class="font-caption text-caption text-text-secondary truncate">
-                                    <span th:text="${appointment != null ? appointment.department : '-'}">Department</span>
-                                    <span> | </span>
-                                    <span th:text="${appointment != null ? appointment.visitType : '-'}">Visit</span>
-                                </p>
-                            </td>
-                            <td class="px-md py-sm text-center">
-                                <span class="wait-duration font-bold text-text-secondary">-</span>
-                            </td>
-                            <td class="px-md py-sm">
-                                <span class="inline-flex items-center gap-xs px-md py-xs rounded-full font-bold text-caption"
-                                      th:classappend="${priorityKey == 'emergency'} ? ' bg-error-container text-danger' : (${priorityKey == 'urgent'} ? ' bg-warning/10 text-warning' : ' bg-surface-container text-text-secondary')">
-                                    <span th:if="${priorityKey == 'emergency'}" class="material-symbols-outlined text-[14px]">priority_high</span>
-                                    <span th:text="${priority}">Routine</span>
-                                </span>
-                            </td>
-                            <td class="px-md py-sm">
-                                <span class="inline-flex items-center gap-xs font-bold text-caption uppercase"
-                                      th:classappend="${entry.status == 'READY_FOR_DOCTOR'} ? ' text-success' : (${entry.status == 'CALLED'} ? ' text-primary' : ' text-text-secondary')">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    <span th:text="${entry.status}">WAITING</span>
-                                </span>
-                            </td>
-                        </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Reception</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Live Queue Status</h1>
+          <p class="text-[14px] text-text-secondary">Real-time patient flow from reception check-in to nurse intake and doctor readiness.</p>
         </div>
-    </main>
-    <script>
-        const search = document.getElementById('queue-search');
-        const statusFilter = document.getElementById('status-filter');
-        const rows = Array.from(document.querySelectorAll('.queue-row'));
-        const refresh = document.getElementById('refresh-view');
-        const visibleCount = document.getElementById('visible-queue-count');
+        <div class="flex flex-wrap gap-sm">
+          <div class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px]">
+            <span class="w-2 h-2 rounded-full bg-success animate-pulse"></span>
+            <span class="text-text-primary font-medium">Live Feed</span>
+          </div>
+          <a th:href="@{/reception/appointment}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">event</span>
+            Appointments
+          </a>
+          <button id="refresh-view" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="button">
+            <span class="material-symbols-outlined text-[18px]">refresh</span>
+            Refresh
+          </button>
+        </div>
+      </header>
 
-        function minutesSince(value) {
-            if (!value) return null;
-            const queuedAt = new Date(value);
-            if (Number.isNaN(queuedAt.getTime())) return null;
-            return Math.max(0, Math.floor((Date.now() - queuedAt.getTime()) / 60000));
-        }
+      <div th:if="${param.checkedIn}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Patient sent to nurse queue successfully.</p>
+        </div>
+      </div>
+      <div th:if="${param.completed}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Consultation completed successfully.</p>
+        </div>
+      </div>
 
-        function updateDurations() {
-            rows.forEach(row => {
-                const target = row.querySelector('.wait-duration');
-                const wait = minutesSince(row.dataset.queuedAt);
-                if (!target || wait === null) return;
-                target.textContent = `${wait}m`;
-                target.classList.toggle('text-danger', wait >= 45);
-                target.classList.toggle('text-warning', wait >= 20 && wait < 45);
-                target.classList.toggle('text-text-secondary', wait < 20);
-            });
-        }
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-4">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Awaiting Nurse</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${waitingCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">stethoscope</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Ready For Doctor</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-success" th:text="${readyForDoctorCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">campaign</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Called</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-warning" th:text="${calledCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">done_all</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Served</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${servedCount}">0</p>
+        </article>
+      </section>
 
-        function applyFilters() {
-            const query = (search?.value || '').trim().toLowerCase();
-            const status = (statusFilter?.value || '').trim().toLowerCase();
-            let shown = 0;
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="flex flex-col gap-md border-b border-border-base px-lg py-md md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Active Queue</h2>
+            <p id="visible-queue-count" class="text-[13px] text-text-secondary mt-0.5" th:text="${#lists.size(queueEntries)} + ' patient(s)'">0 patient(s)</p>
+          </div>
+          <div class="flex flex-col gap-sm sm:flex-row sm:items-center">
+            <div class="relative w-full sm:w-72">
+              <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-secondary">search</span>
+              <input id="queue-search" class="w-full rounded-lg border border-border-base pl-10 pr-sm py-sm text-[14px] bg-white" placeholder="Search token or name..." type="text">
+            </div>
+            <select id="status-filter" class="rounded-lg border border-border-base px-md py-sm text-[14px] bg-white">
+              <option value="">All Statuses</option>
+              <option value="waiting_for_nurse">Awaiting Nurse</option>
+              <option value="ready_for_doctor">Ready For Doctor</option>
+              <option value="called">Called</option>
+            </select>
+          </div>
+        </div>
+        <div class="max-h-[calc(100vh-380px)] overflow-auto">
+          <table class="w-full text-left text-[14px]">
+            <thead class="sticky top-0 z-10 bg-slate-50 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
+            <tr>
+              <th class="px-lg py-md">Token</th>
+              <th class="px-lg py-md">Patient</th>
+              <th class="px-lg py-md">Assigned Doctor</th>
+              <th class="px-lg py-md text-center">Wait</th>
+              <th class="px-lg py-md">Priority</th>
+              <th class="px-lg py-md">Status</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-border-base">
+            <tr th:if="${#lists.isEmpty(queueEntries)}">
+              <td colspan="6" class="px-lg py-xl text-center">
+                <div class="flex flex-col items-center gap-sm text-text-secondary">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px] text-slate-400">groups</span>
+                  </div>
+                  <p class="text-[14px]">No active queue entries yet.</p>
+                </div>
+              </td>
+            </tr>
+            <tr th:each="entry : ${queueEntries}" class="queue-row hover:bg-slate-50/60"
+                th:with="patient=${patientsById[entry.patientId]}, appointment=${appointmentsById[entry.appointmentId]},
+                         priority=${appointment != null && appointment.priority != null ? appointment.priority : 'Routine'},
+                         priorityKey=${#strings.toLowerCase(priority)},
+                         statusKey=${#strings.toLowerCase(entry.status)}"
+                th:attr="data-search=${#strings.toLowerCase((entry.token ?: '') + ' ' + (patient != null ? patient.fullName : '') + ' ' + (patient != null ? patient.patientId : '') + ' ' + (appointment != null ? appointment.department : '') + ' ' + (appointment != null ? appointment.provider : '') + ' ' + priority + ' ' + entry.status)},
+                         data-status=${statusKey},
+                         data-queued-at=${entry.queuedAt}">
+              <td class="px-lg py-md">
+                <span class="font-semibold text-primary" th:text="${entry.token}">#OP-001</span>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary"
+                       th:text="${patient != null && patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-text-primary truncate" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                    <p class="text-[12px] text-text-secondary truncate" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-lg py-md">
+                <p class="text-[13px] text-text-primary truncate" th:text="${appointment != null ? appointment.provider : '-'}">Doctor</p>
+                <p class="text-[12px] text-text-secondary truncate">
+                  <span th:text="${appointment != null ? appointment.department : '-'}">Department</span>
+                  <span> · </span>
+                  <span th:text="${appointment != null ? appointment.visitType : '-'}">Visit</span>
+                </p>
+              </td>
+              <td class="px-lg py-md text-center">
+                <span class="wait-duration font-semibold text-text-secondary tabular-nums">-</span>
+              </td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-slate-100 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary ring-1 ring-slate-200"
+                      th:classappend="${priorityKey == 'emergency'} ? ' bg-danger/10 text-danger ring-danger/20' : (${priorityKey == 'urgent'} ? ' bg-warning/10 text-warning ring-warning/20' : '')">
+                  <span th:if="${priorityKey == 'emergency'}" class="material-symbols-outlined text-[14px]">priority_high</span>
+                  <span th:unless="${priorityKey == 'emergency'}" class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${priority}">Routine</span>
+                </span>
+              </td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-slate-100 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary ring-1 ring-slate-200"
+                      th:classappend="${entry.status == 'READY_FOR_DOCTOR'} ? ' bg-success/10 text-success ring-success/20' : (${entry.status == 'CALLED'} ? ' bg-primary/10 text-primary ring-primary/20' : '')">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${entry.status}">WAITING</span>
+                </span>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const search = document.getElementById('queue-search');
+    const statusFilter = document.getElementById('status-filter');
+    const rows = Array.from(document.querySelectorAll('.queue-row'));
+    const refresh = document.getElementById('refresh-view');
+    const visibleCount = document.getElementById('visible-queue-count');
 
-            rows.forEach(row => {
-                const show = (!query || (row.dataset.search || '').includes(query))
-                    && (!status || (row.dataset.status || '') === status);
-                row.classList.toggle('hidden', !show);
-                if (show) shown += 1;
-            });
+    function minutesSince(value) {
+      if (!value) return null;
+      const queuedAt = new Date(value);
+      if (Number.isNaN(queuedAt.getTime())) return null;
+      return Math.max(0, Math.floor((Date.now() - queuedAt.getTime()) / 60000));
+    }
 
-            if (visibleCount) {
-                visibleCount.textContent = `${shown} patient${shown === 1 ? '' : 's'}`;
-            }
-        }
+    function updateDurations() {
+      rows.forEach(row => {
+        const target = row.querySelector('.wait-duration');
+        const wait = minutesSince(row.dataset.queuedAt);
+        if (!target || wait === null) return;
+        target.textContent = `${wait}m`;
+        target.classList.toggle('text-danger', wait >= 45);
+        target.classList.toggle('text-warning', wait >= 20 && wait < 45);
+        target.classList.toggle('text-text-secondary', wait < 20);
+      });
+    }
 
-        if (search) search.addEventListener('input', applyFilters);
-        if (statusFilter) statusFilter.addEventListener('change', applyFilters);
-        if (refresh) refresh.addEventListener('click', () => window.location.reload());
+    function applyFilters() {
+      const query = (search?.value || '').trim().toLowerCase();
+      const status = (statusFilter?.value || '').trim().toLowerCase();
+      let shown = 0;
+      rows.forEach(row => {
+        const show = (!query || (row.dataset.search || '').includes(query))
+          && (!status || (row.dataset.status || '') === status);
+        row.classList.toggle('hidden', !show);
+        if (show) shown += 1;
+      });
+      if (visibleCount) {
+        visibleCount.textContent = `${shown} patient${shown === 1 ? '' : 's'}`;
+      }
+    }
 
-        updateDurations();
-        applyFilters();
-        setInterval(updateDurations, 60000);
-    </script>
+    if (search) search.addEventListener('input', applyFilters);
+    if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+    if (refresh) refresh.addEventListener('click', () => window.location.reload());
+
+    updateDurations();
+    applyFilters();
+    setInterval(updateDurations, 60000);
+  </script>
 </div>
 </body>
 </html>

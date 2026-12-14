@@ -3,154 +3,113 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Patient Profile | Tel Health</title>
+  <meta charset="UTF-8">
+  <title>Patient Profile | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md">
-      <nav class="flex items-center gap-xs font-caption text-caption text-text-secondary">
-        <a class="hover:text-primary" th:href="@{/reception/home}">Home</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <a class="hover:text-primary" th:href="@{/reception/patients}">Patients</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <span class="text-text-primary font-bold" th:text="${patient.patientId}">PID-2026-0001</span>
-      </nav>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
 
-      <div th:if="${param.updated}" class="rounded-lg border border-success/30 bg-white p-lg text-success font-card-heading">
-        Patient record updated successfully.
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Reception</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Patient Profile</h1>
+          <p class="text-[14px] text-text-secondary">Full identity, contact, insurance, and clinical history snapshot.</p>
+        </div>
+        <a th:href="@{/reception/patients/{patientId}/edit(patientId=${patient.patientId})}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+          <span class="material-symbols-outlined text-[18px]">edit</span>
+          Update Patient Details
+        </a>
+      </header>
+
+      <div th:if="${param.updated}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Patient record updated successfully.</p>
+        </div>
       </div>
 
-      <section class="bg-surface-container-lowest border border-border-base rounded-lg p-md shadow-sm">
-        <div class="flex flex-col gap-lg md:flex-row md:items-center md:justify-between">
-          <div class="flex items-center gap-lg">
-            <div class="w-12 h-12 rounded-lg bg-primary-fixed text-primary flex items-center justify-center text-[22px] font-bold"
-                 th:text="${patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
-            <div>
-              <h1 class="font-section-heading text-section-heading text-text-primary" th:text="${patient.fullName ?: 'Unnamed Patient'}">Patient Name</h1>
-              <p class="font-caption text-caption text-text-secondary">
-                <span th:text="${patient.patientId}">PID-2026-0001</span>
-                <span class="mx-sm text-border-base">|</span>
-                <span th:text="${patient.gender ?: 'Gender not set'}">Gender</span>
-                <span class="mx-sm text-border-base">|</span>
-                <span th:text="${patient.dateOfBirth != null ? T(java.time.Period).between(patient.dateOfBirth, T(java.time.LocalDate).now()).years + ' Years' : 'Age not set'}">Age</span>
-              </p>
-            </div>
+      <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+        <div class="flex items-center gap-md">
+          <div class="w-14 h-14 rounded-2xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[22px] font-semibold text-primary"
+               th:text="${patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
+          <div class="min-w-0">
+            <h2 class="text-[22px] font-semibold tracking-tight text-text-primary" th:text="${patient.fullName ?: 'Unnamed Patient'}">Patient Name</h2>
+            <p class="text-[12px] text-text-secondary">
+              <span th:text="${patient.patientId}">PID-2026-0001</span>
+              <span class="mx-sm text-border-base">·</span>
+              <span th:text="${patient.gender ?: 'Gender not set'}">Gender</span>
+              <span class="mx-sm text-border-base">·</span>
+              <span th:text="${patient.dateOfBirth != null ? T(java.time.Period).between(patient.dateOfBirth, T(java.time.LocalDate).now()).years + ' Years' : 'Age not set'}">Age</span>
+            </p>
           </div>
-          <a th:href="@{/reception/patients/{patientId}/edit(patientId=${patient.patientId})}" class="flex items-center justify-center gap-sm bg-primary text-on-primary px-lg py-sm rounded-lg text-small font-semibold hover:bg-primary/90 transition-all shadow-md">
-            <span class="material-symbols-outlined">edit</span>
-            Update Patient Details
-          </a>
         </div>
       </section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
-        <section class="bg-surface-container-lowest border border-border-base rounded-lg p-md shadow-sm">
-          <h2 class="text-small font-semibold text-text-primary mb-md">Personal Information</h2>
-          <div class="space-y-lg">
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Full Name</p>
-              <p class="text-small font-medium" th:text="${patient.fullName ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Date of Birth</p>
-              <p class="text-small font-medium" th:text="${patient.dateOfBirth ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Gender</p>
-              <p class="text-small font-medium" th:text="${patient.gender ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Blood Group</p>
-              <p class="text-small font-medium" th:text="${patient.bloodGroup ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Allergies</p>
-              <p class="text-small font-medium whitespace-pre-line" th:text="${patient.allergies ?: 'None reported'}">None reported</p>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Personal Information</h2>
           </div>
+          <dl class="p-lg space-y-md">
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Full Name</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.fullName ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Date of Birth</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.dateOfBirth ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Gender</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.gender ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Blood Group</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.bloodGroup ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Allergies</dt><dd class="mt-xs text-[14px] font-medium whitespace-pre-line" th:text="${patient.allergies ?: 'None reported'}">None reported</dd></div>
+          </dl>
         </section>
 
-        <section class="bg-surface-container-lowest border border-border-base rounded-lg p-md shadow-sm">
-          <h2 class="text-small font-semibold text-text-primary mb-md">Contact Details</h2>
-          <div class="space-y-lg">
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Phone Number</p>
-              <p class="text-small font-medium" th:text="${patient.phoneNumber ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Email Address</p>
-              <p class="text-small font-medium" th:text="${patient.emailAddress ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Residential Address</p>
-              <p class="text-small font-medium whitespace-pre-line" th:text="${patient.residentialAddress ?: '-'}">-</p>
-            </div>
+        <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Contact Details</h2>
           </div>
+          <dl class="p-lg space-y-md">
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone Number</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.phoneNumber ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Email Address</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.emailAddress ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Residential Address</dt><dd class="mt-xs text-[14px] font-medium whitespace-pre-line" th:text="${patient.residentialAddress ?: '-'}">-</dd></div>
+          </dl>
         </section>
 
-        <section class="bg-surface-container-lowest border border-border-base rounded-lg p-md shadow-sm">
-          <h2 class="text-small font-semibold text-text-primary mb-md">Emergency Contact</h2>
-          <div class="space-y-lg">
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Contact Name</p>
-              <p class="text-small font-medium" th:text="${patient.emergencyContactName ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Relationship</p>
-              <p class="text-small font-medium" th:text="${patient.emergencyContactRelationship ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Contact Phone</p>
-              <p class="text-small font-medium" th:text="${patient.emergencyContactPhone ?: '-'}">-</p>
-            </div>
+        <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Emergency Contact</h2>
           </div>
+          <dl class="p-lg space-y-md">
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Contact Name</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.emergencyContactName ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Relationship</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.emergencyContactRelationship ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Contact Phone</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.emergencyContactPhone ?: '-'}">-</dd></div>
+          </dl>
         </section>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
-        <section class="bg-surface-container-lowest border border-border-base rounded-lg p-md shadow-sm lg:col-span-1">
-          <h2 class="text-small font-semibold text-text-primary mb-md">Insurance Details</h2>
-          <div class="space-y-lg">
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Provider</p>
-              <p class="text-small font-medium" th:text="${patient.insuranceProvider ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Policy Number</p>
-              <p class="text-small font-medium" th:text="${patient.policyNumber ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Group ID</p>
-              <p class="text-small font-medium" th:text="${patient.groupId ?: '-'}">-</p>
-            </div>
-            <div>
-              <p class="font-caption text-caption text-text-secondary">Expiration Date</p>
-              <p class="text-small font-medium" th:text="${patient.insuranceExpirationDate ?: '-'}">-</p>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+        <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden lg:col-span-1">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Insurance Details</h2>
           </div>
+          <dl class="p-lg space-y-md">
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Provider</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.insuranceProvider ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Policy Number</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.policyNumber ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Group ID</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.groupId ?: '-'}">-</dd></div>
+            <div><dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Expiration Date</dt><dd class="mt-xs text-[14px] font-medium" th:text="${patient.insuranceExpirationDate ?: '-'}">-</dd></div>
+          </dl>
         </section>
 
-        <section class="bg-surface-container-lowest border border-border-base rounded-lg shadow-sm overflow-hidden lg:col-span-2">
+        <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden lg:col-span-2">
           <div class="border-b border-border-base px-lg py-md">
-            <h2 class="text-small font-semibold text-text-primary">Appointments</h2>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Appointments</h2>
           </div>
-          <div class="p-md">
-            <div class="rounded-lg border border-dashed border-border-base bg-surface-muted/40 px-lg py-md text-center">
-              <p class="text-small text-text-secondary">No appointment data is connected yet.</p>
+          <div class="p-lg">
+            <div class="rounded-xl border border-dashed border-border-base bg-slate-50 px-lg py-md text-center">
+              <p class="text-[13px] text-text-secondary">No appointment data is connected yet.</p>
             </div>
           </div>
         </section>
       </div>
     </div>
   </main>
-  <footer class="w-full bg-surface-container-low border-t border-border-base flex-shrink-0 py-md px-lg md:px-layout-margin">
-    <div class="max-w-[1180px] mx-auto flex flex-col md:flex-row justify-between items-center gap-md">
-      <p class="font-caption text-caption text-text-secondary">© 2024 Tel Health Clinical Systems. All rights reserved.</p>
-      <a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" th:href="@{/reception/patients}">Back to Directory</a>
-    </div>
-  </footer>
 </div>
 </body>
 </html>

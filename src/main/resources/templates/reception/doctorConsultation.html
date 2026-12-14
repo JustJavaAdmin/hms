@@ -10,15 +10,13 @@
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
   <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
     <div class="mx-auto flex w-full max-w-[1220px] flex-col gap-md text-small">
-      <nav class="flex items-center gap-xs text-caption text-text-secondary">
-        <a class="hover:text-primary" th:href="@{/doctor/dashboard}">Dashboard</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <a class="hover:text-primary" th:href="@{/doctor/queue}">Queue</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <span class="font-semibold text-primary">Consultation</span>
-      </nav>
+      <div class="space-y-xs">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Doctor</p>
+        <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Active Consultation</h1>
+        <p class="text-[14px] text-text-secondary">SOAP notes, diagnosis, prescriptions and investigation requests.</p>
+      </div>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
+      <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
         <div class="flex flex-col gap-md lg:flex-row lg:items-center lg:justify-between">
           <div class="min-w-0">
             <p class="text-[11px] font-bold uppercase text-text-secondary">Active Consultation</p>
@@ -71,11 +69,11 @@
       <div th:if="${resultsReadyForReview}" class="rounded-md border border-primary/30 bg-primary/5 px-md py-sm text-small font-semibold text-primary">Investigation results are ready for doctor review.</div>
 
       <section class="grid grid-cols-2 gap-sm md:grid-cols-4">
-        <div class="rounded-lg border border-border-base bg-white p-sm shadow-sm">
+        <div class="rounded-2xl border border-border-base bg-white p-md shadow-sm">
           <p class="text-[11px] font-bold uppercase text-text-secondary">Blood Pressure</p>
           <p class="font-semibold text-text-primary" th:text="${queueEntry.bloodPressure ?: '-'}">-</p>
         </div>
-        <div class="rounded-lg border border-border-base bg-white p-sm shadow-sm">
+        <div class="rounded-2xl border border-border-base bg-white p-md shadow-sm">
           <p class="text-[11px] font-bold uppercase text-text-secondary">Pulse / SpO2</p>
           <p class="font-semibold text-text-primary">
             <span th:text="${queueEntry.pulseRate ?: '-'}">-</span>
@@ -83,7 +81,7 @@
             <span th:text="${queueEntry.oxygenSaturation ?: '-'}">-</span>
           </p>
         </div>
-        <div class="rounded-lg border border-border-base bg-white p-sm shadow-sm">
+        <div class="rounded-2xl border border-border-base bg-white p-md shadow-sm">
           <p class="text-[11px] font-bold uppercase text-text-secondary">Temp / Resp</p>
           <p class="font-semibold text-text-primary">
             <span th:text="${queueEntry.temperature ?: '-'}">-</span>
@@ -91,7 +89,7 @@
             <span th:text="${queueEntry.respiratoryRate ?: '-'}">-</span>
           </p>
         </div>
-        <div class="rounded-lg border border-border-base bg-white p-sm shadow-sm">
+        <div class="rounded-2xl border border-border-base bg-white p-md shadow-sm">
           <p class="text-[11px] font-bold uppercase text-text-secondary">Pain / BMI</p>
           <p class="font-semibold text-text-primary">
             <span th:text="${queueEntry.painScore ?: '-'}">-</span>
@@ -102,7 +100,7 @@
       </section>
 
       <div class="grid grid-cols-1 gap-md xl:grid-cols-12">
-        <section class="xl:col-span-8 rounded-lg border border-border-base bg-white p-md shadow-sm">
+        <section class="xl:col-span-8 rounded-2xl border border-border-base bg-white p-lg shadow-sm">
           <form id="consultation-form" class="space-y-md" method="post" th:action="@{/doctor/consultation/{id}/save(id=${queueEntry.id})}">
             <div class="flex items-center justify-between gap-sm">
               <div>
@@ -115,43 +113,43 @@
             <div class="grid grid-cols-1 gap-sm md:grid-cols-2">
               <div class="md:col-span-2 space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="symptoms">Symptoms / Presenting Complaint</label>
-                <textarea id="symptoms" name="symptoms" rows="2" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:border-primary focus:ring-primary"
+                <textarea id="symptoms" name="symptoms" rows="2" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:border-primary focus:ring-primary"
                           th:text="${consultation.symptoms}" placeholder="Patient reported symptoms"></textarea>
               </div>
               <div class="space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="subjectiveNotes">Subjective</label>
-                <textarea id="subjectiveNotes" name="subjectiveNotes" rows="4" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                <textarea id="subjectiveNotes" name="subjectiveNotes" rows="4" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                           th:text="${consultation.subjectiveNotes}"></textarea>
               </div>
               <div class="space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="objectiveNotes">Objective</label>
-                <textarea id="objectiveNotes" name="objectiveNotes" rows="4" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                <textarea id="objectiveNotes" name="objectiveNotes" rows="4" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                           th:text="${consultation.objectiveNotes}"></textarea>
               </div>
               <div class="space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="assessment">Assessment</label>
-                <textarea id="assessment" name="assessment" rows="4" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                <textarea id="assessment" name="assessment" rows="4" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                           th:text="${consultation.assessment}"></textarea>
               </div>
               <div class="space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="diagnosis">Diagnosis / ICD-10</label>
-                <textarea id="diagnosis" name="diagnosis" rows="4" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                <textarea id="diagnosis" name="diagnosis" rows="4" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                           th:text="${consultation.diagnosis}" placeholder="Working or final diagnosis"></textarea>
               </div>
               <div class="space-y-xs">
                 <label class="block text-caption font-bold uppercase text-text-secondary" for="treatmentPlan">Treatment Plan</label>
-                <textarea id="treatmentPlan" name="treatmentPlan" rows="4" class="required-clinical-field w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                <textarea id="treatmentPlan" name="treatmentPlan" rows="4" class="required-clinical-field w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                           th:text="${consultation.treatmentPlan}"></textarea>
               </div>
               <div class="grid grid-cols-1 gap-sm">
                 <div class="space-y-xs">
                   <label class="block text-caption font-bold uppercase text-text-secondary" for="followUpDate">Follow-up Date</label>
-                  <input id="followUpDate" name="followUpDate" class="w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                  <input id="followUpDate" name="followUpDate" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                          type="date" th:value="${consultation.followUpDate}">
                 </div>
                 <div class="space-y-xs">
                   <label class="block text-caption font-bold uppercase text-text-secondary" for="doctorNotes">Doctor Notes</label>
-                  <textarea id="doctorNotes" name="doctorNotes" rows="2" class="w-full rounded-md border border-border-base p-sm text-small focus:ring-primary"
+                  <textarea id="doctorNotes" name="doctorNotes" rows="2" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] focus:ring-primary"
                             th:text="${consultation.doctorNotes}"></textarea>
                 </div>
               </div>
@@ -164,7 +162,7 @@
         </section>
 
         <aside class="xl:col-span-4 space-y-md">
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
+          <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
             <h2 class="text-base font-semibold text-text-primary">Nurse Intake</h2>
             <div class="mt-sm space-y-sm">
               <div>
@@ -182,17 +180,17 @@
             </div>
           </section>
 
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
+          <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
             <h2 class="text-base font-semibold text-text-primary">Prescription</h2>
             <form id="prescription-form" class="mt-sm space-y-sm" method="post" th:action="@{/doctor/consultation/{id}/prescriptions(id=${queueEntry.id})}">
-              <input name="medicationName" class="prescription-field w-full rounded-md border border-border-base p-sm text-small" placeholder="Medication">
+              <input name="medicationName" class="prescription-field w-full rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Medication">
               <div class="grid grid-cols-2 gap-xs">
-                <input name="dosage" class="prescription-field rounded-md border border-border-base p-sm text-small" placeholder="Dosage">
-                <input name="frequency" class="prescription-field rounded-md border border-border-base p-sm text-small" placeholder="Frequency">
-                <input name="duration" class="prescription-field rounded-md border border-border-base p-sm text-small" placeholder="Duration">
-                <input name="route" class="prescription-field rounded-md border border-border-base p-sm text-small" placeholder="Route">
+                <input name="dosage" class="prescription-field rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Dosage">
+                <input name="frequency" class="prescription-field rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Frequency">
+                <input name="duration" class="prescription-field rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Duration">
+                <input name="route" class="prescription-field rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Route">
               </div>
-              <textarea name="instructions" class="prescription-field w-full rounded-md border border-border-base p-sm text-small" rows="2" placeholder="Instructions"></textarea>
+              <textarea name="instructions" class="prescription-field w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="2" placeholder="Instructions"></textarea>
               <button id="add-prescription-button" class="w-full rounded-md bg-primary py-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50" type="submit" disabled>Add Prescription</button>
               <p id="prescription-requirement" class="hidden text-caption text-warning">Complete all prescription fields before adding.</p>
             </form>
@@ -205,20 +203,20 @@
             </div>
           </section>
 
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
+          <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
             <h2 class="text-base font-semibold text-text-primary">Lab / Radiology</h2>
             <form class="mt-sm space-y-sm" method="post" th:action="@{/doctor/consultation/{id}/investigations(id=${queueEntry.id})}">
-              <select name="requestType" class="w-full rounded-md border border-border-base p-sm text-small">
+              <select name="requestType" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
                 <option>Laboratory</option>
                 <option>Radiology</option>
               </select>
-              <input name="testName" class="w-full rounded-md border border-border-base p-sm text-small" placeholder="Test name" required>
-              <select name="priority" class="w-full rounded-md border border-border-base p-sm text-small">
+              <input name="testName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="Test name" required>
+              <select name="priority" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
                 <option>Routine</option>
                 <option>Urgent</option>
                 <option>Emergency</option>
               </select>
-              <textarea name="notes" class="w-full rounded-md border border-border-base p-sm text-small" rows="2" placeholder="Reason / notes"></textarea>
+              <textarea name="notes" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="2" placeholder="Reason / notes"></textarea>
               <button class="w-full rounded-md bg-secondary py-sm font-semibold text-white" type="submit">Request Test</button>
             </form>
             <div class="mt-sm max-h-32 space-y-xs overflow-auto">

@@ -8,83 +8,154 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Billing and Finance</h1>
-          <p class="text-small text-text-secondary">Charges generated from OPD consultation, laboratory, radiology, and pharmacy.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Finance workspace</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Billing and Finance</h1>
+          <p class="text-[14px] text-text-secondary">Charges generated from OPD consultation, laboratory, radiology, and pharmacy.</p>
         </div>
         <div class="flex flex-wrap gap-sm">
-          <a th:href="@{/billing/invoices}" class="rounded-md border border-primary px-md py-sm font-semibold text-primary">Invoices</a>
-          <a th:href="@{/billing/payments}" class="rounded-md border border-primary px-md py-sm font-semibold text-primary">Payments</a>
-          <a th:href="@{/billing/reports}" class="rounded-md bg-primary px-md py-sm font-semibold text-white">Reports</a>
+          <a th:href="@{/billing/invoices}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">receipt_long</span>
+            Invoices
+          </a>
+          <a th:href="@{/billing/payments}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">payments</span>
+            Payments
+          </a>
+          <a th:href="@{/billing/reports}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+            <span class="material-symbols-outlined text-[18px]">query_stats</span>
+            Reports
+          </a>
         </div>
       </header>
 
-      <div th:if="${param.paid}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Payment recorded.</div>
+      <!-- Flash -->
+      <div th:if="${param.paid}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Payment recorded.</p>
+        </div>
+      </div>
 
-      <section class="grid grid-cols-2 gap-sm lg:grid-cols-4">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Unpaid Items</p><p class="text-[22px] font-semibold" th:text="${unpaidCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Paid Items</p><p class="text-[22px] font-semibold" th:text="${paidCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Outstanding</p><p class="text-[22px] font-semibold" th:text="${#numbers.formatDecimal(unpaidTotal, 1, 'COMMA', 2, 'POINT')}">0.00</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Collected</p><p class="text-[22px] font-semibold" th:text="${#numbers.formatDecimal(paidTotal, 1, 'COMMA', 2, 'POINT')}">0.00</p></div>
+      <!-- Stat cards -->
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-4">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">pending_actions</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Unpaid Items</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${unpaidCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Paid Items</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${paidCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-danger text-[20px]">request_quote</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Outstanding</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${#numbers.formatDecimal(unpaidTotal, 1, 'COMMA', 2, 'POINT')}">0.00</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">payments</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Collected</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${#numbers.formatDecimal(paidTotal, 1, 'COMMA', 2, 'POINT')}">0.00</p>
+        </article>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white shadow-sm">
-        <div class="flex flex-col gap-sm border-b border-border-base px-md py-sm md:flex-row md:items-center md:justify-between">
+      <!-- Billable items table -->
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="flex flex-col gap-md border-b border-border-base px-lg py-md md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 class="text-base font-semibold text-text-primary">Billable Items</h2>
-            <p class="text-caption text-text-secondary">Settle generated charges after services are completed or dispensed.</p>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Billable Items</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Settle generated charges after services are completed or dispensed.</p>
           </div>
-          <input id="billing-search" class="w-full rounded-md border border-border-base px-sm py-xs text-small md:max-w-xs" placeholder="Search patient or service" type="text">
+          <div class="relative w-full md:max-w-xs">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-secondary">search</span>
+            <input id="billing-search" class="w-full rounded-lg border border-border-base pl-10 pr-sm py-sm text-[14px] bg-white"
+                   placeholder="Search patient or service" type="text">
+          </div>
         </div>
-        <div class="max-h-[calc(100vh-305px)] overflow-auto">
-          <table class="w-full text-left text-small">
-            <thead class="sticky top-0 z-10 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
+        <div class="max-h-[calc(100vh-340px)] overflow-auto">
+          <table class="w-full text-left text-[14px]">
+            <thead class="sticky top-0 z-10 bg-slate-50 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
             <tr>
-              <th class="px-md py-sm">Patient</th>
-              <th class="px-md py-sm">Service</th>
-              <th class="px-md py-sm">Source</th>
-              <th class="px-md py-sm text-right">Amount</th>
-              <th class="px-md py-sm">Status</th>
-              <th class="px-md py-sm text-right">Action</th>
+              <th class="px-lg py-md">Patient</th>
+              <th class="px-lg py-md">Service</th>
+              <th class="px-lg py-md">Source</th>
+              <th class="px-lg py-md text-right">Amount</th>
+              <th class="px-lg py-md">Status</th>
+              <th class="px-lg py-md text-right">Action</th>
             </tr>
             </thead>
             <tbody class="divide-y divide-border-base">
             <tr th:if="${#lists.isEmpty(records)}">
-              <td colspan="6" class="px-md py-lg text-center text-text-secondary">No billable records yet.</td>
+              <td colspan="6" class="px-lg py-xl text-center">
+                <div class="flex flex-col items-center gap-sm text-text-secondary">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px] text-slate-400">receipt_long</span>
+                  </div>
+                  <p class="text-[14px]">No billable records yet.</p>
+                </div>
+              </td>
             </tr>
-            <tr th:each="record : ${records}" class="billing-row hover:bg-surface-bright"
+            <tr th:each="record : ${records}" class="billing-row hover:bg-slate-50/60"
                 th:with="patient=${patientsById[record.patientId]}"
                 th:attr="data-search=${#strings.toLowerCase((patient != null ? patient.fullName : '') + ' ' + (patient != null ? patient.patientId : '') + ' ' + (record.description ?: '') + ' ' + (record.sourceType ?: '') + ' ' + (record.status ?: ''))}">
-              <td class="px-md py-sm">
-                <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
-              </td>
-              <td class="px-md py-sm" th:text="${record.description ?: '-'}">Service</td>
-              <td class="px-md py-sm">
-                <span class="rounded-full bg-surface-container-high px-sm py-1 text-[11px] font-bold text-text-secondary" th:text="${record.sourceType}">Source</span>
-              </td>
-              <td class="px-md py-sm text-right font-semibold" th:text="${#numbers.formatDecimal(record.totalAmount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
-              <td class="px-md py-sm">
-                <span class="rounded-full bg-warning/10 px-sm py-1 text-[11px] font-bold text-warning"
-                      th:classappend="${record.status == 'PAID'} ? ' bg-success/10 text-success' : ''"
-                      th:text="${record.status}">UNPAID</span>
-              </td>
-              <td class="px-md py-sm text-right">
-                <div class="flex flex-wrap justify-end gap-xs">
-                  <a th:href="@{/billing/invoices/{id}(id=${record.id})}" class="rounded-md border border-primary px-sm py-xs text-caption font-bold text-primary">Invoice</a>
-                  <a th:if="${record.status != 'PAID'}" th:href="@{/billing/payments/{id}(id=${record.id})}" class="rounded-md bg-primary px-sm py-xs text-caption font-bold text-white">Payment</a>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary"
+                       th:text="${patient != null ? #strings.substring(patient.fullName, 0, 1) : '?'}">A</div>
+                  <div>
+                    <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                    <p class="text-[12px] text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                  </div>
                 </div>
-                <span th:if="${record.status == 'PAID'}" class="text-caption text-text-secondary"
+              </td>
+              <td class="px-lg py-md text-text-secondary" th:text="${record.description ?: '-'}">Service</td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-slate-100 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-slate-600 ring-1 ring-slate-200" th:text="${record.sourceType}">Source</span>
+              </td>
+              <td class="px-lg py-md text-right tabular-nums font-medium text-text-primary" th:text="${#numbers.formatDecimal(record.totalAmount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-warning/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-warning ring-1 ring-warning/20"
+                      th:classappend="${record.status == 'PAID'} ? ' bg-success/10 text-success ring-success/20' : ''">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${record.status}">UNPAID</span>
+                </span>
+              </td>
+              <td class="px-lg py-md text-right">
+                <div class="inline-flex gap-xs">
+                  <a th:href="@{/billing/invoices/{id}(id=${record.id})}" class="inline-flex items-center h-8 px-sm rounded-lg border border-border-base bg-white text-[12px] font-semibold text-text-primary">Invoice</a>
+                  <a th:if="${record.status != 'PAID'}" th:href="@{/billing/payments/{id}(id=${record.id})}" class="inline-flex items-center h-8 px-sm rounded-lg bg-primary text-[12px] font-semibold text-white">Payment</a>
+                </div>
+                <span th:if="${record.status == 'PAID'}" class="block mt-xs text-[12px] text-text-secondary"
                       th:text="${record.paidAt != null ? #temporals.format(record.paidAt, 'MMM dd, hh:mm a') : 'Paid'}">Paid</span>
               </td>
             </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </div>
   </main>
   <script>

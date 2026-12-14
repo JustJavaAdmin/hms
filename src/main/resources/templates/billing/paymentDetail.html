@@ -8,59 +8,72 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden bg-surface-muted px-md py-md md:px-lg">
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
     <form id="payment-form"
-          class="mx-auto flex w-full max-w-[1040px] flex-col gap-md text-small"
+          class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg"
           method="post"
           enctype="multipart/form-data"
           th:action="@{/billing/records/{id}/pay(id=${record.id})}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Record Payment</h1>
-          <p class="text-small text-text-secondary">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Billing</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Record Payment</h1>
+          <p class="text-[14px] text-text-secondary">
             Confirm payment evidence for
             <span class="font-semibold text-text-primary" th:text="${record.invoiceNumber ?: ('INV-' + record.id)}">INV</span>
           </p>
         </div>
         <div class="flex flex-wrap gap-sm">
-          <a th:href="@{/billing/payments}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Back</a>
-          <a th:href="@{/billing/invoices/{id}(id=${record.id})}" class="rounded-md border border-primary px-md py-sm font-semibold text-primary">View Invoice</a>
-          <button class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit"
-                  th:text="${record.status == 'PAID' ? 'Update Confirmation' : 'Confirm Payment'}">Confirm Payment</button>
+          <a th:href="@{/billing/payments}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back
+          </a>
+          <a th:href="@{/billing/invoices/{id}(id=${record.id})}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-primary text-[14px] font-semibold text-primary">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            View Invoice
+          </a>
+          <button class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>
+            <span th:text="${record.status == 'PAID' ? 'Update Confirmation' : 'Confirm Payment'}">Confirm Payment</span>
+          </button>
         </div>
       </header>
 
-      <section th:if="${param.paid}" class="rounded-lg border border-green-200 bg-green-50 px-md py-sm text-small font-semibold text-green-800">
+      <section th:if="${param.paid}" class="rounded-xl border border-success/20 bg-success/10 px-lg py-md text-[14px] font-semibold text-success">
         Payment confirmation saved successfully.
       </section>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-[1fr_320px]">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm">
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-[1fr_320px]">
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
           <div class="grid grid-cols-1 gap-md md:grid-cols-3">
-            <div>
-              <p class="text-caption font-bold uppercase text-text-secondary">Patient</p>
-              <p class="mt-xs font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-              <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+            <div class="rounded-xl bg-slate-50 p-md">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient</p>
+              <p class="mt-xs text-[14px] font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+              <p class="text-[12px] text-text-secondary font-mono" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
             </div>
-            <div>
-              <p class="text-caption font-bold uppercase text-text-secondary">Invoice Total</p>
-              <p class="mt-xs text-xl font-semibold text-text-primary" th:text="${#numbers.formatDecimal(record.totalAmount ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</p>
-              <p class="text-caption text-text-secondary" th:text="${record.description ?: 'Clinical service'}">Service</p>
+            <div class="rounded-xl bg-slate-50 p-md">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Invoice Total</p>
+              <p class="mt-xs text-[20px] font-semibold tracking-tight text-text-primary" th:text="${#numbers.formatDecimal(record.totalAmount ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</p>
+              <p class="text-[12px] text-text-secondary" th:text="${record.description ?: 'Clinical service'}">Service</p>
             </div>
-            <div>
-              <p class="text-caption font-bold uppercase text-text-secondary">Current Status</p>
-              <span class="mt-xs inline-flex rounded-full bg-primary/10 px-md py-xs text-caption font-bold text-primary" th:text="${record.status ?: 'UNPAID'}">UNPAID</span>
-              <p class="mt-xs text-caption text-text-secondary" th:text="${record.paidAt != null ? 'Confirmed ' + #temporals.format(record.paidAt, 'MMM dd, yyyy hh:mm a') : 'Awaiting confirmation'}">Awaiting confirmation</p>
+            <div class="rounded-xl bg-slate-50 p-md">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Current Status</p>
+              <span class="mt-xs inline-flex items-center gap-xs rounded-full bg-primary/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary ring-1 ring-primary/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                <span th:text="${record.status ?: 'UNPAID'}">UNPAID</span>
+              </span>
+              <p class="mt-xs text-[12px] text-text-secondary" th:text="${record.paidAt != null ? 'Confirmed ' + #temporals.format(record.paidAt, 'MMM dd, yyyy hh:mm a') : 'Awaiting confirmation'}">Awaiting confirmation</p>
             </div>
           </div>
         </div>
 
-        <aside class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <p class="text-caption font-bold uppercase text-text-secondary">Confirmation Audit</p>
-          <div class="mt-sm space-y-xs text-caption text-text-secondary">
-            <p><span class="font-bold text-text-primary">Confirmed by:</span> <span th:text="${record.receivedBy != null ? record.receivedBy : (currentOfficer != null ? currentOfficer : '-')}">Officer</span></p>
-            <p><span class="font-bold text-text-primary">Confirmed at:</span> <span th:text="${record.paidAt != null ? #temporals.format(record.paidAt, 'MMM dd, yyyy hh:mm a') : 'On submit'}">On submit</span></p>
-            <p><span class="font-bold text-text-primary">Stored proof:</span>
+        <aside class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Confirmation Audit</p>
+          <div class="mt-sm space-y-xs text-[12px] text-text-secondary">
+            <p><span class="font-semibold text-text-primary">Confirmed by:</span> <span th:text="${record.receivedBy != null ? record.receivedBy : (currentOfficer != null ? currentOfficer : '-')}">Officer</span></p>
+            <p><span class="font-semibold text-text-primary">Confirmed at:</span> <span th:text="${record.paidAt != null ? #temporals.format(record.paidAt, 'MMM dd, yyyy hh:mm a') : 'On submit'}">On submit</span></p>
+            <p><span class="font-semibold text-text-primary">Stored proof:</span>
               <a th:if="${record.receiptProofPath != null}" th:href="${record.receiptProofPath}" class="font-semibold text-primary" target="_blank">Open receipt</a>
               <span th:unless="${record.receiptProofPath != null}">Not uploaded</span>
             </p>
@@ -69,35 +82,35 @@
       </section>
 
       <section th:if="${record.paymentSubmittedAt != null || record.patientPaymentNote != null || record.receiptProofPath != null}"
-               class="rounded-lg border border-warning/20 bg-warning/10 p-lg shadow-sm">
+               class="rounded-2xl border border-warning/20 bg-warning/10 p-lg shadow-sm">
         <div class="mb-md">
-          <h2 class="text-base font-semibold text-text-primary">Patient Payment Submission</h2>
-          <p class="text-caption text-text-secondary">Review the patient-submitted evidence before confirming the invoice.</p>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Patient Payment Submission</h2>
+          <p class="text-[12px] text-text-secondary">Review the patient-submitted evidence before confirming the invoice.</p>
         </div>
-        <div class="grid grid-cols-1 gap-sm text-caption text-text-secondary md:grid-cols-3">
-          <p><span class="font-bold text-text-primary">Submitted:</span> <span th:text="${record.paymentSubmittedAt != null ? #temporals.format(record.paymentSubmittedAt, 'MMM dd, yyyy hh:mm a') : '-'}">-</span></p>
-          <p><span class="font-bold text-text-primary">Amount:</span> <span th:text="${#numbers.formatDecimal(record.amountPaid ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
-          <p><span class="font-bold text-text-primary">Reference:</span> <span th:text="${record.paymentReference ?: '-'}">-</span></p>
-          <p><span class="font-bold text-text-primary">Method:</span> <span th:text="${record.paymentMethod ?: '-'}">-</span></p>
-          <p><span class="font-bold text-text-primary">Paid by:</span> <span th:text="${record.paidBy ?: '-'}">-</span></p>
-          <p><span class="font-bold text-text-primary">Proof:</span>
+        <div class="grid grid-cols-1 gap-md text-[12px] text-text-secondary md:grid-cols-3">
+          <p><span class="font-semibold text-text-primary">Submitted:</span> <span th:text="${record.paymentSubmittedAt != null ? #temporals.format(record.paymentSubmittedAt, 'MMM dd, yyyy hh:mm a') : '-'}">-</span></p>
+          <p><span class="font-semibold text-text-primary">Amount:</span> <span th:text="${#numbers.formatDecimal(record.amountPaid ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</span></p>
+          <p><span class="font-semibold text-text-primary">Reference:</span> <span th:text="${record.paymentReference ?: '-'}">-</span></p>
+          <p><span class="font-semibold text-text-primary">Method:</span> <span th:text="${record.paymentMethod ?: '-'}">-</span></p>
+          <p><span class="font-semibold text-text-primary">Paid by:</span> <span th:text="${record.paidBy ?: '-'}">-</span></p>
+          <p><span class="font-semibold text-text-primary">Proof:</span>
             <a th:if="${record.receiptProofPath != null}" th:href="${record.receiptProofPath}" class="font-semibold text-primary" target="_blank">Open submitted proof</a>
             <span th:unless="${record.receiptProofPath != null}">Not uploaded</span>
           </p>
         </div>
-        <p class="mt-sm rounded-md bg-white/70 p-sm text-caption text-text-secondary" th:text="${record.patientPaymentNote ?: 'No patient note provided.'}">No patient note provided.</p>
+        <p class="mt-md rounded-xl bg-white/70 p-md text-[12px] text-text-secondary" th:text="${record.patientPaymentNote ?: 'No patient note provided.'}">No patient note provided.</p>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white p-lg shadow-sm">
-        <div class="mb-md">
-          <h2 class="text-base font-semibold text-text-primary">Payment Evidence</h2>
-          <p class="text-caption text-text-secondary">Use bank, POS, cash receipt, gateway, or insurance authorization details to verify the payment before confirming.</p>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Payment Evidence</h2>
+          <p class="text-[12px] text-text-secondary">Use bank, POS, cash receipt, gateway, or insurance authorization details to verify the payment before confirming.</p>
         </div>
 
-        <div class="grid grid-cols-1 gap-md md:grid-cols-2">
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-2">
           <label class="space-y-xs">
-            <span class="text-caption font-bold uppercase text-text-secondary">Payment Method</span>
-            <select name="paymentMethod" required class="w-full rounded-md border border-border-base bg-white px-sm py-sm text-small focus:border-primary focus:outline-none">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Payment Method</span>
+            <select name="paymentMethod" required class="w-full h-10 rounded-lg border border-border-base bg-white px-md text-[14px] focus:border-primary focus:outline-none">
               <option value="Cash" th:selected="${record.paymentMethod == null || record.paymentMethod == 'Cash'}">Cash</option>
               <option value="Card" th:selected="${record.paymentMethod == 'Card'}">Card / POS</option>
               <option value="Bank Transfer" th:selected="${record.paymentMethod == 'Bank Transfer'}">Bank Transfer</option>
@@ -108,49 +121,49 @@
           </label>
 
           <label class="space-y-xs">
-            <span class="text-caption font-bold uppercase text-text-secondary">Amount Paid</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Amount Paid</span>
             <input name="amountPaid" required type="number" min="0" step="0.01"
-                   class="w-full rounded-md border border-border-base px-sm py-sm text-small focus:border-primary focus:outline-none"
+                   class="w-full h-10 rounded-lg border border-border-base px-md text-[14px] focus:border-primary focus:outline-none"
                    th:value="${defaultPaymentAmount}">
           </label>
 
           <label class="space-y-xs">
-            <span class="text-caption font-bold uppercase text-text-secondary">Payment Reference</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Payment Reference</span>
             <input name="paymentReference" required
-                   class="w-full rounded-md border border-border-base px-sm py-sm text-small focus:border-primary focus:outline-none"
+                   class="w-full h-10 rounded-lg border border-border-base px-md text-[14px] focus:border-primary focus:outline-none"
                    placeholder="Receipt, POS, transfer, gateway, or HMO reference"
                    th:value="${record.paymentReference}">
           </label>
 
           <label class="space-y-xs">
-            <span class="text-caption font-bold uppercase text-text-secondary">Paid By</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Paid By</span>
             <input name="paidBy" required
-                   class="w-full rounded-md border border-border-base px-sm py-sm text-small focus:border-primary focus:outline-none"
+                   class="w-full h-10 rounded-lg border border-border-base px-md text-[14px] focus:border-primary focus:outline-none"
                    placeholder="Patient, guardian, company, insurer, or payer name"
                    th:value="${record.paidBy ?: (patient != null ? patient.fullName : '')}">
           </label>
 
           <label class="space-y-xs md:col-span-2">
-            <span class="text-caption font-bold uppercase text-text-secondary">Confirmation Note</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Confirmation Note</span>
             <textarea name="confirmationNote" rows="4" required
-                      class="w-full resize-y rounded-md border border-border-base px-sm py-sm text-small leading-5 focus:border-primary focus:outline-none"
+                      class="w-full resize-y rounded-lg border border-border-base px-md py-sm text-[14px] leading-5 focus:border-primary focus:outline-none"
                       placeholder="Example: Verified bank transfer in account statement, POS slip matched terminal batch, or cash counted at desk."
                       th:text="${record.confirmationNote}"></textarea>
           </label>
         </div>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white p-lg shadow-sm">
-        <div class="grid grid-cols-1 gap-md md:grid-cols-[1fr_280px] md:items-center">
+      <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+        <div class="grid grid-cols-1 gap-lg md:grid-cols-[1fr_280px] md:items-center">
           <div>
-            <h2 class="text-base font-semibold text-text-primary">Receipt or Proof Upload</h2>
-            <p class="mt-xs text-caption text-text-secondary">Optional supporting evidence from POS, transfer alert, third-party gateway, insurance authorization, or patient receipt.</p>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Receipt or Proof Upload</h2>
+            <p class="mt-xs text-[12px] text-text-secondary">Optional supporting evidence from POS, transfer alert, third-party gateway, insurance authorization, or patient receipt.</p>
           </div>
-          <label class="flex min-h-[132px] cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-primary/50 bg-primary/5 px-md py-md text-center transition hover:bg-primary/10">
+          <label class="flex min-h-[132px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-primary/50 bg-primary/5 px-md py-md text-center transition hover:bg-primary/10">
             <input id="receiptProof" name="receiptProof" type="file" class="sr-only" accept="image/png,image/jpeg,image/webp,application/pdf">
             <span class="material-symbols-outlined text-[30px] text-primary">cloud_upload</span>
-            <span class="mt-xs block max-w-full text-small font-semibold text-text-primary">Upload payment proof</span>
-            <span id="receipt-proof-label" class="mt-xs block max-w-full truncate text-caption text-text-secondary">PDF, JPG, PNG, or WEBP</span>
+            <span class="mt-xs block max-w-full text-[14px] font-semibold text-text-primary">Upload payment proof</span>
+            <span id="receipt-proof-label" class="mt-xs block max-w-full truncate text-[12px] text-text-secondary">PDF, JPG, PNG, or WEBP</span>
           </label>
         </div>
       </section>

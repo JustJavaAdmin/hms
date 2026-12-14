@@ -8,59 +8,69 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden bg-surface-muted px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Payment Processing</h1>
-          <p class="text-small text-text-secondary">Review patient submissions, verify evidence, and confirm payments.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Billing</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Payment Processing</h1>
+          <p class="text-[14px] text-text-secondary">Review patient submissions, verify evidence, and confirm payments.</p>
         </div>
-        <a th:href="@{/billing/home}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Billing Home</a>
+        <a th:href="@{/billing/home}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+          <span class="material-symbols-outlined text-[18px]">home</span>
+          Billing Home
+        </a>
       </header>
 
-      <section class="rounded-lg border border-border-base bg-white shadow-sm">
-        <div class="max-h-[calc(100vh-245px)] overflow-auto">
-          <table class="w-full min-w-[900px] text-left text-small" data-page-size="12">
-            <thead class="sticky top-0 z-10 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
-            <tr>
-              <th class="px-md py-sm">Patient</th>
-              <th class="px-md py-sm">Invoice</th>
-              <th class="px-md py-sm text-right">Amount</th>
-              <th class="px-md py-sm">Submission</th>
-              <th class="px-md py-sm">Status</th>
-              <th class="px-md py-sm text-right">Action</th>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Payment Records</h2>
+        </div>
+        <div class="overflow-auto">
+          <table class="w-full min-w-[900px] text-left border-collapse" data-page-size="12">
+            <thead>
+            <tr class="bg-slate-50 border-b border-border-base">
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Invoice</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary text-right">Amount</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Submission</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary text-right">Action</th>
             </tr>
             </thead>
-            <tbody class="divide-y divide-border-base">
+            <tbody class="divide-y divide-border-base text-[14px]">
             <tr th:if="${#lists.isEmpty(records)}">
               <td colspan="6" class="px-md py-lg text-center text-text-secondary">No payment records.</td>
             </tr>
-            <tr th:each="record : ${records}"
+            <tr th:each="record : ${records}" class="hover:bg-slate-50"
                 th:with="patient=${patientsById[record.patientId]}, submitted=${#strings.contains(record.status ?: '', 'SUBMITTED')}">
               <td class="px-md py-sm">
-                <p class="font-semibold" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                <p class="text-[14px] font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                <p class="text-[12px] text-text-secondary font-mono" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
               </td>
               <td class="px-md py-sm">
-                <p class="font-semibold" th:text="${record.invoiceNumber ?: ('INV-' + record.id)}">INV</p>
-                <p class="text-caption text-text-secondary" th:text="${record.paymentMethod ?: 'No method yet'}">Method</p>
+                <p class="text-[14px] font-semibold text-text-primary" th:text="${record.invoiceNumber ?: ('INV-' + record.id)}">INV</p>
+                <p class="text-[12px] text-text-secondary" th:text="${record.paymentMethod ?: 'No method yet'}">Method</p>
               </td>
               <td class="px-md py-sm text-right">
-                <p class="font-semibold" th:text="${#numbers.formatDecimal(record.totalAmount ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</p>
-                <p class="text-caption text-text-secondary" th:if="${record.amountPaid != null}" th:text="${'Submitted: ' + #numbers.formatDecimal(record.amountPaid, 1, 'COMMA', 2, 'POINT')}">Submitted</p>
+                <p class="text-[14px] font-semibold text-text-primary" th:text="${#numbers.formatDecimal(record.totalAmount ?: 0, 1, 'COMMA', 2, 'POINT')}">0.00</p>
+                <p class="text-[12px] text-text-secondary" th:if="${record.amountPaid != null}" th:text="${'Submitted: ' + #numbers.formatDecimal(record.amountPaid, 1, 'COMMA', 2, 'POINT')}">Submitted</p>
               </td>
               <td class="px-md py-sm">
-                <p th:text="${record.paymentSubmittedAt != null ? #temporals.format(record.paymentSubmittedAt, 'dd MMM yyyy hh:mm a') : '-'}">-</p>
-                <p class="text-caption text-text-secondary" th:text="${record.paymentReference ?: 'No reference'}">Reference</p>
+                <p class="text-[14px] text-text-primary" th:text="${record.paymentSubmittedAt != null ? #temporals.format(record.paymentSubmittedAt, 'dd MMM yyyy hh:mm a') : '-'}">-</p>
+                <p class="text-[12px] text-text-secondary" th:text="${record.paymentReference ?: 'No reference'}">Reference</p>
               </td>
               <td class="px-md py-sm">
-                <span class="rounded-full px-sm py-[2px] text-caption font-bold"
-                      th:classappend="${record.status == 'PAID'} ? ' bg-success/10 text-success' : (${submitted} ? ' bg-warning/10 text-warning' : ' bg-danger/10 text-danger')"
-                      th:text="${record.status ?: 'UNPAID'}">UNPAID</span>
+                <span class="inline-flex items-center gap-xs rounded-full px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] ring-1"
+                      th:classappend="${record.status == 'PAID'} ? ' bg-success/10 text-success ring-success/20' : (${submitted} ? ' bg-warning/10 text-warning ring-warning/20' : ' bg-danger/10 text-danger ring-danger/20')">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${record.status ?: 'UNPAID'}">UNPAID</span>
+                </span>
               </td>
               <td class="px-md py-sm text-right">
-                <a th:if="${record.status != 'PAID'}" th:href="@{/billing/payments/{id}(id=${record.id})}" class="rounded-md bg-primary px-sm py-xs text-caption font-bold text-white" th:text="${submitted ? 'Review' : 'Record'}">Review</a>
-                <span th:if="${record.status == 'PAID'}" class="text-caption text-success" th:text="${record.paymentMethod ?: 'Paid'}">Paid</span>
+                <a th:if="${record.status != 'PAID'}" th:href="@{/billing/payments/{id}(id=${record.id})}" class="inline-flex items-center h-8 px-sm rounded-lg bg-primary text-[12px] font-semibold text-white" th:text="${submitted ? 'Review' : 'Record'}">Review</a>
+                <span th:if="${record.status == 'PAID'}" class="text-[12px] font-semibold text-success" th:text="${record.paymentMethod ?: 'Paid'}">Paid</span>
               </td>
             </tr>
             </tbody>

@@ -13,61 +13,65 @@
             theme: {
                 extend: {
                     "colors": {
-                        "primary": "#004ac6",
-                        "surface-dim": "#d8dadc",
+                        "primary": "#1D4ED8",
+                        "surface-dim": "#E2E8F0",
                         "on-tertiary": "#ffffff",
-                        "on-secondary-container": "#006f64",
-                        "primary-fixed-dim": "#b4c5ff",
-                        "on-primary-fixed-variant": "#003ea8",
-                        "on-primary-fixed": "#00174b",
-                        "warning": "#F59E0B",
-                        "inverse-primary": "#b4c5ff",
-                        "success": "#16A34A",
-                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-container": "#064E3B",
+                        "primary-fixed-dim": "#93C5FD",
+                        "on-primary-fixed-variant": "#1E3A8A",
+                        "on-primary-fixed": "#0B1A4A",
+                        "warning": "#D97706",
+                        "inverse-primary": "#BFDBFE",
+                        "success": "#059669",
+                        "surface-container-highest": "#E2E8F0",
                         "surface-muted": "#F1F5F9",
                         "text-secondary": "#475569",
-                        "tertiary": "#46566c",
-                        "surface-container-high": "#e6e8ea",
-                        "primary-container": "#2563eb",
-                        "surface-container-low": "#f2f4f6",
-                        "on-tertiary-fixed-variant": "#38485d",
-                        "on-surface-variant": "#434655",
-                        "background": "#f7f9fb",
-                        "secondary-container": "#6df5e1",
-                        "on-secondary-fixed": "#00201c",
-                        "on-tertiary-container": "#e9f0ff",
-                        "surface": "#f7f9fb",
+                        "tertiary": "#334155",
+                        "surface-container-high": "#E9EEF4",
+                        "primary-container": "#1D4ED8",
+                        "surface-container-low": "#F1F5F9",
+                        "on-tertiary-fixed-variant": "#334155",
+                        "on-surface-variant": "#475569",
+                        "background": "#F8FAFC",
+                        "secondary-container": "#D1FAE5",
+                        "on-secondary-fixed": "#022C22",
+                        "on-tertiary-container": "#E2E8F0",
+                        "surface": "#FFFFFF",
                         "danger": "#DC2626",
-                        "primary-fixed": "#dbe1ff",
-                        "on-secondary-fixed-variant": "#005048",
-                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed": "#DBEAFE",
+                        "on-secondary-fixed-variant": "#065F46",
+                        "tertiary-fixed-dim": "#CBD5E1",
                         "on-secondary": "#ffffff",
-                        "inverse-on-surface": "#eff1f3",
-                        "secondary-fixed": "#71f8e4",
-                        "surface-variant": "#e0e3e5",
-                        "on-background": "#191c1e",
-                        "inverse-surface": "#2d3133",
-                        "outline-variant": "#c3c6d7",
-                        "on-primary-container": "#eeefff",
-                        "tertiary-container": "#5e6e85",
+                        "inverse-on-surface": "#F8FAFC",
+                        "secondary-fixed": "#A7F3D0",
+                        "surface-variant": "#F1F5F9",
+                        "on-background": "#0F172A",
+                        "inverse-surface": "#0F172A",
+                        "outline-variant": "#CBD5E1",
+                        "on-primary-container": "#EFF6FF",
+                        "tertiary-container": "#334155",
                         "text-primary": "#0F172A",
-                        "secondary-fixed-dim": "#4fdbc8",
-                        "surface-tint": "#0053db",
+                        "secondary-fixed-dim": "#6EE7B7",
+                        "surface-tint": "#1D4ED8",
                         "border-base": "#E2E8F0",
-                        "error-container": "#ffdad6",
+                        "error-container": "#FEE2E2",
                         "surface-container-lowest": "#ffffff",
                         "on-error": "#ffffff",
-                        "on-error-container": "#93000a",
+                        "on-error-container": "#7F1D1D",
                         "on-primary": "#ffffff",
-                        "surface-container": "#eceef0",
-                        "secondary": "#006b5f",
-                        "outline": "#737686",
+                        "surface-container": "#F1F5F9",
+                        "secondary": "#047857",
+                        "outline": "#64748B",
                         "critical": "#991B1B",
-                        "error": "#ba1a1a",
-                        "on-tertiary-fixed": "#0b1c30",
-                        "surface-bright": "#f7f9fb",
-                        "tertiary-fixed": "#d3e4fe",
-                        "on-surface": "#191c1e"
+                        "error": "#DC2626",
+                        "on-tertiary-fixed": "#0F172A",
+                        "surface-bright": "#FFFFFF",
+                        "tertiary-fixed": "#E2E8F0",
+                        "on-surface": "#0F172A",
+                        "sidebar": "#0B1220",
+                        "sidebar-surface": "#111B2E",
+                        "sidebar-muted": "#94A3B8",
+                        "sidebar-border": "rgba(148, 163, 184, 0.12)"
                     },
                     "borderRadius": {
                         "DEFAULT": "8px",
@@ -119,18 +123,283 @@
     <meta name="_csrf_header" th:content="${_csrf.headerName}" />
 
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        :root {
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --ring-focus: 0 0 0 3px rgba(29, 78, 216, 0.18);
+        }
+        html, body {
+            font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            font-feature-settings: 'cv11', 'ss01', 'ss03';
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        body {
+            background-image:
+                radial-gradient(circle at 20% -10%, rgba(29, 78, 216, 0.04), transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(29, 78, 216, 0.03), transparent 45%);
+        }
+        h1, h2, h3, h4, h5 { letter-spacing: -0.01em; }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
             vertical-align: middle;
         }
+
+        /* Sidebar — refined deep slate instead of loud blue */
         .sidebar-gradient {
-            background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+            background:
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.12), transparent 55%),
+                linear-gradient(180deg, #0B1220 0%, #0F172A 60%, #0B1220 100%);
+            border-right: 1px solid rgba(148, 163, 184, 0.08);
         }
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        #main-sidebar nav a,
+        #main-sidebar nav button {
+            color: #CBD5E1;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+        }
+        #main-sidebar nav a .material-symbols-outlined,
+        #main-sidebar nav button .material-symbols-outlined {
+            color: #94A3B8;
+            transition: color 180ms ease;
+        }
+        #main-sidebar nav a:hover,
+        #main-sidebar nav button:hover {
+            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        #main-sidebar nav a:hover .material-symbols-outlined,
+        #main-sidebar nav button:hover .material-symbols-outlined {
+            color: #DBEAFE;
+        }
+        .sidebar-item-active {
+            background: linear-gradient(90deg, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0.06) 100%) !important;
+            color: #FFFFFF !important;
+            box-shadow: inset 2px 0 0 #60A5FA, 0 1px 0 rgba(255, 255, 255, 0.02);
+        }
+        .sidebar-item-active .material-symbols-outlined {
+            color: #93C5FD !important;
+        }
+
+        /* Scrollbars */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
-        .sidebar-item-active { background-color: rgba(255, 255, 255, 0.15); box-shadow: inset 4px 0 0 #ffffff; }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.18);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.32); }
+        main::-webkit-scrollbar { width: 10px; height: 10px; }
+        main::-webkit-scrollbar-track { background: transparent; }
+        main::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.22);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        main::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.4); background-clip: padding-box; }
+
+        /* Base control polish — picked up by existing utility classes */
+        .shadow-sm { box-shadow: var(--shadow-sm) !important; }
+        .shadow-md { box-shadow: var(--shadow-md) !important; }
+        .shadow-lg { box-shadow: var(--shadow-lg) !important; }
+        button, a, input, select, textarea { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease; }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: none;
+            box-shadow: var(--ring-focus);
+        }
+        /* Inputs: subtle, consistent */
+        input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+        input[type="number"], input[type="tel"], input[type="date"], input[type="time"],
+        input[type="datetime-local"], select, textarea {
+            background-color: #FFFFFF;
+            border-color: #E2E8F0;
+        }
+        input::placeholder, textarea::placeholder { color: #94A3B8; }
+
+        /* Tables inherit cleaner defaults */
+        table thead th { color: #475569; font-weight: 600; letter-spacing: 0.02em; }
+        table tbody tr { transition: background-color 120ms ease; }
+
+        /* Subtle lift on card hover without needing to touch each template */
+        .shadow-sm.hover\:shadow-md:hover { box-shadow: var(--shadow-md) !important; }
+
+        /* =========================================================
+           CONTENT SYSTEM — upgrades existing utility-class patterns
+           used across every dashboard, without template edits.
+           Compound selectors (0,2,0+) beat single utilities (0,1,0).
+           ========================================================= */
+
+        /* Page shell: softer background with faint ambient color */
+        main.bg-background { background-color: #F6F8FB; }
+
+        /* Cards — the ubiquitous .rounded-lg.border.border-border-base.bg-white.shadow-sm pattern */
+        .bg-white.rounded-lg {
+            border-radius: 14px !important;
+            background-image: linear-gradient(180deg, #FFFFFF 0%, #FCFDFE 100%);
+        }
+        .bg-white.rounded-lg.border-border-base,
+        .bg-white.border-border-base.rounded-lg {
+            border-color: #E6EAF0 !important;
+        }
+        .bg-white.rounded-lg.shadow-sm {
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+        }
+
+        /* Primary buttons — gradient + crisp shadow, no template changes */
+        a.bg-primary, button.bg-primary,
+        a.bg-primary-container, button.bg-primary-container {
+            background-image: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+            box-shadow: 0 1px 2px rgba(29, 78, 216, 0.25), 0 2px 6px -1px rgba(29, 78, 216, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            color: #FFFFFF !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.005em;
+        }
+        a.bg-primary:hover, button.bg-primary:hover,
+        a.bg-primary-container:hover, button.bg-primary-container:hover {
+            background-image: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+            box-shadow: 0 2px 4px rgba(29, 78, 216, 0.3), 0 6px 14px -2px rgba(29, 78, 216, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+        a.bg-primary:active, button.bg-primary:active { transform: translateY(0); }
+
+        /* Secondary / ghost buttons — the common .bg-white.border-border-base button pattern */
+        a.bg-white.border-border-base, button.bg-white.border-border-base {
+            background-color: #FFFFFF;
+            border-color: #E2E8F0 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+            font-weight: 600;
+            color: #0F172A !important;
+        }
+        a.bg-white.border-border-base:hover, button.bg-white.border-border-base:hover {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1 !important;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Danger buttons/badges */
+        a.bg-danger, button.bg-danger, a.bg-error, button.bg-error {
+            background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+            box-shadow: 0 1px 2px rgba(220, 38, 38, 0.25), 0 2px 6px -1px rgba(220, 38, 38, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            color: #FFFFFF !important;
+        }
+
+        /* Section labels and uppercase captions — tighten and cool them down */
+        .text-caption.uppercase,
+        .text-\[11px\].uppercase,
+        .text-\[10px\].uppercase {
+            letter-spacing: 0.08em !important;
+            font-weight: 600 !important;
+            color: #64748B !important;
+        }
+
+        /* Page title block (h1 at 22px) — inherit refined type */
+        h1.text-\[22px\], h1.text-\[24px\], h1.text-\[26px\], h1.text-\[28px\] {
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            color: #0F172A;
+        }
+
+        /* Stat numerals — tabular, tight */
+        p.text-\[22px\].font-semibold, p.text-\[24px\].font-semibold,
+        p.text-\[26px\].font-bold, p.text-\[28px\].font-semibold,
+        h2.text-\[26px\].font-bold, h2.text-\[24px\].font-bold {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.025em;
+            color: #0F172A !important;
+        }
+
+        /* Tables — zebra, clean header, row hover */
+        table thead {
+            background-color: #F8FAFC !important;
+        }
+        table thead th {
+            color: #64748B !important;
+            font-weight: 600 !important;
+            font-size: 11px !important;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding-top: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E6EAF0;
+        }
+        table tbody tr { border-color: #EEF2F6 !important; }
+        table tbody tr:hover { background-color: #F8FAFC; }
+        table tbody tr:hover td { color: inherit; }
+
+        /* Inputs across the app — refined, consistent.
+           Vertical padding only; horizontal padding stays controlled by
+           per-page utility classes (pl-10 for leading icons, etc.). */
+        input[type="text"], input[type="email"], input[type="password"], input[type="search"],
+        input[type="number"], input[type="tel"], input[type="date"], input[type="time"],
+        input[type="datetime-local"], select, textarea {
+            border-radius: 10px !important;
+            border-color: #E2E8F0 !important;
+            background-color: #FFFFFF;
+            font-size: 14px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        input[type="text"]:hover, input[type="email"]:hover, input[type="search"]:hover,
+        select:hover, textarea:hover { border-color: #CBD5E1 !important; }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus,
+        input[type="search"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1D4ED8 !important;
+            box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+        }
+
+        /* Icon tiles — the "p-2 bg-primary/10 rounded-lg material-symbols-outlined" pattern */
+        .material-symbols-outlined.bg-primary\/10,
+        .material-symbols-outlined.bg-secondary\/10,
+        .material-symbols-outlined.bg-warning\/10,
+        .material-symbols-outlined.bg-success\/10,
+        .material-symbols-outlined.bg-danger\/10 {
+            border-radius: 10px !important;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Status pills — common .rounded-full.text-\[10px\].font-bold pattern */
+        .rounded-full.font-bold,
+        .rounded-full.font-semibold {
+            letter-spacing: 0.02em;
+            font-weight: 600 !important;
+        }
+
+        /* Breadcrumbs — subtle */
+        nav .material-symbols-outlined.text-\[14px\] { opacity: 0.5; }
+
+        /* Alert / notice blocks: .border-warning/30.bg-warning/10 style */
+        .bg-warning\/10.border-warning\/30,
+        .bg-success\/10.border-success\/30,
+        .bg-danger\/10.border-danger\/30,
+        .bg-error\/10.border-error\/30 {
+            border-radius: 14px !important;
+            backdrop-filter: saturate(1.1);
+        }
+
+        /* Rounded-md action buttons used in dashboards — upgrade to 10px */
+        .rounded-md { border-radius: 10px !important; }
+
+        /* Subtle breadcrumb link hover restraint */
+        nav a.hover\:text-primary:hover { color: #1D4ED8; }
+
+        /* Divider lines softer */
+        .divide-border-base > :not([hidden]) ~ :not([hidden]) { border-color: #EEF2F6 !important; }
+        .border-border-base { border-color: #E6EAF0 !important; }
+
+        /* Lift on content header action bar */
+        header .inline-flex.rounded-md.bg-primary,
+        header .inline-flex.rounded-lg.bg-primary { font-weight: 600; }
+
+        /* Skeleton-friendly focus ring for any rounded element */
+        [role="button"]:focus-visible, .cursor-pointer:focus-visible { box-shadow: var(--ring-focus); outline: none; }
     </style>
 </head>
 <body class="overflow-hidden flex h-screen text-on-surface">

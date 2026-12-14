@@ -8,30 +8,42 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <form class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small" method="post" th:action="@{/doctor/schedule}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Manage Schedule</h1>
-          <p class="text-small text-text-secondary">Set availability used by reception when booking appointments.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="@{/doctor/schedule}">
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Doctor</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Manage Schedule</h1>
+          <p class="text-[14px] text-text-secondary">Set availability used by reception when booking appointments.</p>
         </div>
         <div class="flex flex-wrap gap-sm">
-          <a th:href="@{/doctor/dashboard}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Dashboard</a>
-          <button id="save-schedule" class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Save Schedule</button>
+          <a th:href="@{/doctor/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">dashboard</span>
+            Dashboard
+          </a>
+          <button id="save-schedule" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            Save Schedule
+          </button>
         </div>
       </header>
 
-      <div th:if="${param.saved}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Schedule saved successfully.</div>
+      <div th:if="${param.saved}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Schedule saved successfully.</p>
+        </div>
+      </div>
 
-      <div class="grid grid-cols-1 gap-md xl:grid-cols-12">
-        <section class="xl:col-span-8 rounded-lg border border-border-base bg-white shadow-sm">
-          <div class="border-b border-border-base px-md py-sm">
-            <h2 class="text-base font-semibold text-text-primary">Weekly Availability</h2>
-            <p class="text-caption text-text-secondary">Unavailable days remain visible but will not be offered to reception.</p>
+      <div class="grid grid-cols-1 gap-lg xl:grid-cols-12">
+        <section class="xl:col-span-8 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Weekly Availability</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Unavailable days remain visible but will not be offered to reception.</p>
           </div>
           <div class="divide-y divide-border-base">
             <div th:each="day : ${days}" th:with="schedule=${scheduleByDay[day]}"
-                 class="schedule-row grid grid-cols-1 gap-sm px-md py-sm md:grid-cols-12 md:items-center">
+                 class="schedule-row grid grid-cols-1 gap-md px-lg py-md md:grid-cols-12 md:items-center">
               <input type="hidden" name="days" th:value="${day}">
               <label class="flex items-center gap-sm md:col-span-3">
                 <input class="day-toggle h-4 w-4 rounded border-border-base text-primary focus:ring-primary"
@@ -40,41 +52,57 @@
                 <span class="font-semibold text-text-primary" th:text="${day}">Monday</span>
               </label>
               <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-xs md:col-span-5">
-                <input class="schedule-time rounded-md border-border-base px-sm py-xs text-small focus:border-primary focus:ring-primary"
+                <input class="schedule-time rounded-lg border border-border-base px-md py-sm text-[13px]"
                        name="startTimes" type="time"
                        th:value="${schedule != null && schedule.startTime != null ? schedule.startTime : '09:00'}">
-                <span class="text-caption text-text-secondary">to</span>
-                <input class="schedule-time rounded-md border-border-base px-sm py-xs text-small focus:border-primary focus:ring-primary"
+                <span class="text-[12px] text-text-secondary">to</span>
+                <input class="schedule-time rounded-lg border border-border-base px-md py-sm text-[13px]"
                        name="endTimes" type="time"
                        th:value="${schedule != null && schedule.endTime != null ? schedule.endTime : '17:00'}">
               </div>
               <div class="md:col-span-4">
-                <span class="availability-label rounded-full bg-success/10 px-sm py-1 text-[11px] font-bold text-success">Available</span>
+                <span class="availability-label inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-success ring-1 ring-success/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span class="availability-text">Available</span>
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        <aside class="xl:col-span-4 space-y-md">
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-            <h2 class="text-base font-semibold text-text-primary">Booking Guidance</h2>
-            <div class="mt-sm space-y-sm text-text-secondary">
+        <aside class="xl:col-span-4 flex flex-col gap-lg">
+          <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Booking Guidance</h2>
+              <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-[20px]">info</span>
+              </div>
+            </div>
+            <div class="p-lg space-y-sm text-[13px] text-text-secondary leading-relaxed">
               <p>Reception uses this schedule to present doctors and availability on appointment booking.</p>
               <p>Patients booked to you are the only patients shown in your doctor queue after nurse intake.</p>
             </div>
           </section>
 
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-            <h2 class="text-base font-semibold text-text-primary">Default Break</h2>
-            <div class="mt-sm rounded-md border border-border-base bg-surface-container-low p-sm">
-              <p class="font-semibold text-text-primary">Lunch Break</p>
-              <p class="text-caption text-text-secondary">12:00 PM - 01:00 PM</p>
+          <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Default Break</h2>
+            </div>
+            <div class="p-lg">
+              <div class="rounded-xl bg-slate-50 p-md">
+                <p class="font-semibold text-text-primary">Lunch Break</p>
+                <p class="text-[12px] text-text-secondary mt-xs">12:00 PM - 01:00 PM</p>
+              </div>
             </div>
           </section>
 
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-            <h2 class="text-base font-semibold text-text-primary">Schedule Status</h2>
-            <p id="schedule-summary" class="mt-sm text-text-secondary">Review your available days, then save.</p>
+          <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Schedule Status</h2>
+            </div>
+            <div class="p-lg">
+              <p id="schedule-summary" class="text-[13px] text-text-secondary">Review your available days, then save.</p>
+            </div>
           </section>
         </aside>
       </div>
@@ -92,16 +120,19 @@
       rows.forEach(row => {
         const toggle = row.querySelector('.day-toggle');
         const label = row.querySelector('.availability-label');
+        const text = row.querySelector('.availability-text');
         const times = row.querySelectorAll('.schedule-time');
         const available = Boolean(toggle && toggle.checked);
         row.classList.toggle('opacity-60', !available);
         times.forEach(input => input.disabled = !available);
-        if (label) {
-          label.textContent = available ? 'Available' : 'Unavailable';
+        if (label && text) {
+          text.textContent = available ? 'Available' : 'Unavailable';
           label.classList.toggle('bg-success/10', available);
           label.classList.toggle('text-success', available);
-          label.classList.toggle('bg-surface-container-high', !available);
+          label.classList.toggle('ring-success/20', available);
+          label.classList.toggle('bg-slate-100', !available);
           label.classList.toggle('text-text-secondary', !available);
+          label.classList.toggle('ring-slate-200', !available);
         }
       });
     };
@@ -114,7 +145,6 @@
       saveButton.closest('form').addEventListener('submit', () => {
         rows.forEach(row => row.querySelectorAll('.schedule-time').forEach(input => input.disabled = false));
         saveButton.disabled = true;
-        saveButton.textContent = 'Saving...';
       });
     }
   </script>

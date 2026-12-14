@@ -8,27 +8,35 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <form class="mx-auto flex w-full max-w-[980px] flex-col gap-md text-small" method="post" th:action="${formAction}" th:object="${staffMember}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary" th:text="${formTitle}">Staff Record</h1>
-          <p class="text-small text-text-secondary">Capture employment, module role, credential, shift, and payroll details.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="${formAction}" th:object="${staffMember}">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Human Resources</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight" th:text="${formTitle}">Staff Record</h1>
+          <p class="text-[14px] text-text-secondary">Capture employment, module role, credential, shift, and payroll details.</p>
         </div>
         <div class="flex gap-sm">
-          <a th:href="@{/hr/staff}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Cancel</a>
-          <button class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Save Staff</button>
+          <a th:href="@{/hr/staff}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">Cancel</a>
+          <button class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            Save Staff
+          </button>
         </div>
       </header>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <h2 class="mb-md text-base font-semibold text-text-primary">Identity</h2>
-        <div class="grid grid-cols-1 gap-sm md:grid-cols-2">
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Full Name</span><input th:field="*{fullName}" class="w-full rounded-md border border-border-base p-sm text-small" required></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Email</span><input th:field="*{email}" class="w-full rounded-md border border-border-base p-sm text-small" type="email" required></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Phone</span><input th:field="*{phoneNumber}" class="w-full rounded-md border border-border-base p-sm text-small"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Status</span>
-            <select th:field="*{status}" class="w-full rounded-md border border-border-base p-sm text-small">
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Identity</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-2">
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Full Name</span><input th:field="*{fullName}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Email</span><input th:field="*{email}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="email" required></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone</span><input th:field="*{phoneNumber}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</span>
+            <select th:field="*{status}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
               <option value="ACTIVE">ACTIVE</option>
               <option value="ON_LEAVE">ON_LEAVE</option>
               <option value="DISABLED">DISABLED</option>
@@ -37,11 +45,14 @@
         </div>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <h2 class="mb-md text-base font-semibold text-text-primary">Employment</h2>
-        <div class="grid grid-cols-1 gap-sm md:grid-cols-3">
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Department / Clinical Unit</span>
-            <select th:field="*{department}" class="w-full rounded-md border border-border-base p-sm text-small" required>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">work</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Employment</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-3">
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Department / Clinical Unit</span>
+            <select th:field="*{department}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
               <option value="">Select department</option>
               <option value="Reception / Front Desk">Reception / Front Desk</option>
               <option value="OPD Registration">OPD Registration</option>
@@ -91,8 +102,8 @@
               <option value="Other / Cross-functional">Other / Cross-functional</option>
             </select>
           </label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Application Access Role</span>
-            <select th:field="*{staffRole}" class="w-full rounded-md border border-border-base p-sm text-small" required>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Application Access Role</span>
+            <select th:field="*{staffRole}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
               <option value="">Select role</option>
               <option value="RECEPTIONIST">RECEPTIONIST</option>
               <option value="NURSE">NURSE</option>
@@ -105,17 +116,17 @@
               <option value="DEPARTMENT_MANAGER">DEPARTMENT_MANAGER</option>
             </select>
           </label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Job Title</span><input th:field="*{jobTitle}" class="w-full rounded-md border border-border-base p-sm text-small" required></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Employment Type</span>
-            <select th:field="*{employmentType}" class="w-full rounded-md border border-border-base p-sm text-small">
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Job Title</span><input th:field="*{jobTitle}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Employment Type</span>
+            <select th:field="*{employmentType}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
               <option value="Full-time">Full-time</option>
               <option value="Part-time">Part-time</option>
               <option value="Contract">Contract</option>
               <option value="Locum">Locum</option>
             </select>
           </label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Shift</span>
-            <select th:field="*{shift}" class="w-full rounded-md border border-border-base p-sm text-small">
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Shift</span>
+            <select th:field="*{shift}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
               <option value="Unassigned">Unassigned</option>
               <option value="Morning">Morning</option>
               <option value="Afternoon">Afternoon</option>
@@ -124,18 +135,21 @@
               <option value="Administrative">Administrative</option>
             </select>
           </label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Hire Date</span><input th:field="*{hireDate}" class="w-full rounded-md border border-border-base p-sm text-small" type="date"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Credential Expiry</span><input th:field="*{credentialExpiryDate}" class="w-full rounded-md border border-border-base p-sm text-small" type="date"></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Hire Date</span><input th:field="*{hireDate}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="date"></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Credential Expiry</span><input th:field="*{credentialExpiryDate}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" type="date"></label>
         </div>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <h2 class="mb-md text-base font-semibold text-text-primary">Payroll</h2>
-        <div class="grid grid-cols-1 gap-sm md:grid-cols-3">
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Base Salary</span><input th:field="*{baseSalary}" class="w-full rounded-md border border-border-base p-sm text-small" min="0" step="0.01" type="number"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Allowances</span><input th:field="*{allowances}" class="w-full rounded-md border border-border-base p-sm text-small" min="0" step="0.01" type="number"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Deductions</span><input th:field="*{deductions}" class="w-full rounded-md border border-border-base p-sm text-small" min="0" step="0.01" type="number"></label>
-          <label class="space-y-xs md:col-span-3"><span class="text-caption font-bold uppercase text-text-secondary">HR Notes</span><textarea th:field="*{notes}" class="w-full rounded-md border border-border-base p-sm text-small" rows="3"></textarea></label>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-primary text-[20px]">payments</span>
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Payroll</h2>
+        </div>
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-3">
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Base Salary</span><input th:field="*{baseSalary}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" min="0" step="0.01" type="number"></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Allowances</span><input th:field="*{allowances}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" min="0" step="0.01" type="number"></label>
+          <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Deductions</span><input th:field="*{deductions}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" min="0" step="0.01" type="number"></label>
+          <label class="space-y-xs md:col-span-3"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">HR Notes</span><textarea th:field="*{notes}" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="3"></textarea></label>
         </div>
       </section>
     </form>

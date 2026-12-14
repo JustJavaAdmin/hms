@@ -1,9 +1,79 @@
 <!DOCTYPE html>
-<html class="light" lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout}">
+<html class="light" lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head><meta charset="utf-8"><title>Message Care Team | Tel Health</title></head>
-<body><div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width"><main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg"><section class="mx-auto flex w-full max-w-[980px] flex-col gap-md text-small">
-  <header><h1 class="text-[22px] font-semibold text-text-primary">Message Care Team</h1><p class="text-small text-text-secondary">Send non-emergency messages to your care team. For emergencies, attend the hospital or call emergency services.</p></header>
-  <div th:if="${successMessage}" class="rounded-md border border-success/20 bg-success/10 px-md py-sm font-semibold text-success" th:text="${successMessage}">Sent.</div>
-  <section class="grid grid-cols-1 gap-md lg:grid-cols-3"><form class="rounded-lg border border-border-base bg-white p-md shadow-sm" method="post" th:action="@{/patient/messages}"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><h2 class="text-base font-semibold text-text-primary">New Message</h2><div class="mt-sm space-y-sm"><label class="block space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Subject</span><input name="subject" class="w-full rounded-md border border-border-base p-sm text-small" required></label><label class="block space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Message</span><textarea name="message" rows="6" class="w-full rounded-md border border-border-base p-sm text-small" required></textarea></label><button class="w-full rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Send Message</button></div></form>
-  <article class="rounded-lg border border-border-base bg-white shadow-sm lg:col-span-2"><div class="border-b border-border-base p-md"><h2 class="text-base font-semibold text-text-primary">Message History</h2></div><div class="max-h-[calc(100vh-280px)] overflow-auto p-md"><div th:each="message : ${messages}" class="mb-sm rounded-md bg-surface-muted p-sm"><div class="flex items-center justify-between gap-sm"><p class="font-semibold text-text-primary" th:text="${message.subject}">Subject</p><span class="rounded-full bg-primary/10 px-sm py-[2px] text-caption font-bold text-primary" th:text="${message.status}">SENT</span></div><p class="mt-xs whitespace-pre-line text-caption text-text-secondary" th:text="${message.message}">Message</p><p class="mt-xs text-caption text-text-secondary" th:text="${message.createdAt != null ? #temporals.format(message.createdAt, 'dd MMM yyyy hh:mm a') : '-'}">Date</p></div><p th:if="${#lists.isEmpty(messages)}" class="text-center text-text-secondary">No messages sent yet.</p></div></article></section>
-</section></main></div></body></html>
+<body>
+<div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Patient</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Message Care Team</h1>
+          <p class="text-[14px] text-text-secondary">Send non-emergency messages to your care team. For emergencies, attend the hospital or call emergency services.</p>
+        </div>
+      </header>
+
+      <div th:if="${successMessage}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success" th:text="${successMessage}">Sent.</p>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-3">
+        <form class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden" method="post" th:action="@{/patient/messages}">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">New Message</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Reach your care team.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">mail</span>
+            </div>
+          </div>
+          <div class="p-lg space-y-md">
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Subject</span>
+              <input name="subject" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
+            </label>
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Message</span>
+              <textarea name="message" rows="6" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required></textarea>
+            </label>
+            <button class="w-full inline-flex items-center justify-center gap-sm h-10 rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+              Send Message
+            </button>
+          </div>
+        </form>
+
+        <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden lg:col-span-2">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Message History</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">All messages you have sent.</p>
+          </div>
+          <div class="max-h-[calc(100vh-320px)] overflow-auto p-lg space-y-md">
+            <div th:each="message : ${messages}" class="rounded-xl bg-slate-50 p-md">
+              <div class="flex items-center justify-between gap-sm">
+                <p class="font-semibold text-text-primary" th:text="${message.subject}">Subject</p>
+                <span class="inline-flex items-center gap-xs rounded-full bg-primary/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary ring-1 ring-primary/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${message.status}">SENT</span>
+                </span>
+              </div>
+              <p class="mt-sm whitespace-pre-line text-[13px] text-text-secondary leading-relaxed" th:text="${message.message}">Message</p>
+              <p class="mt-sm text-[11px] text-text-secondary" th:text="${message.createdAt != null ? #temporals.format(message.createdAt, 'dd MMM yyyy hh:mm a') : '-'}">Date</p>
+            </div>
+            <p th:if="${#lists.isEmpty(messages)}" class="text-[13px] text-text-secondary text-center py-lg">No messages sent yet.</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

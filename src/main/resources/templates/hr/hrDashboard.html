@@ -8,70 +8,131 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">HR Management</h1>
-          <p class="text-small text-text-secondary">Workforce records, attendance, leave approvals, credentials, and payroll exports.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Human resources</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">HR Management</h1>
+          <p class="text-[14px] text-text-secondary">Workforce records, attendance, leave approvals, credentials, and payroll exports.</p>
         </div>
-        <a th:href="@{/hr/staff/new}" class="inline-flex items-center gap-xs rounded-md bg-primary px-md py-sm font-semibold text-white">
-          <span class="material-symbols-outlined text-[18px]">person_add</span>
-          New Staff
-        </a>
+        <div class="flex flex-wrap gap-sm">
+          <a th:href="@{/hr/staff/new}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            New Staff
+          </a>
+        </div>
       </header>
 
-      <section class="grid grid-cols-2 gap-sm lg:grid-cols-5">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Total Staff</p><p class="text-[22px] font-semibold" th:text="${totalStaff}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Active</p><p class="text-[22px] font-semibold" th:text="${activeStaff}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">On Duty</p><p class="text-[22px] font-semibold" th:text="${onDutyCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-warning">Pending Leave</p><p class="text-[22px] font-semibold" th:text="${pendingLeaveCount}">0</p></div>
-        <div class="rounded-lg border border-danger/20 bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-danger">Credentials Due</p><p class="text-[22px] font-semibold" th:text="${credentialDueCount}">0</p></div>
+      <!-- Stat cards -->
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-5">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Total Staff</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${totalStaff}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">verified_user</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Active</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${activeStaff}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">how_to_reg</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">On Duty</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${onDutyCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">event_busy</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Pending Leave</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${pendingLeaveCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-danger text-[20px]">warning</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Credentials Due</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${credentialDueCount}">0</p>
+        </article>
       </section>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-12">
-        <div class="lg:col-span-7 rounded-lg border border-border-base bg-white shadow-sm">
-          <div class="border-b border-border-base px-md py-sm">
-            <h2 class="text-base font-semibold text-text-primary">Department Coverage</h2>
-            <p class="text-caption text-text-secondary">Staff count by operational department.</p>
+      <!-- Main grid -->
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-12">
+
+        <!-- Department Coverage -->
+        <div class="lg:col-span-7 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Department Coverage</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Staff count by operational department.</p>
           </div>
-          <div class="grid grid-cols-1 gap-sm p-md sm:grid-cols-2">
-            <div th:if="${#maps.isEmpty(departmentCounts)}" class="rounded-md bg-surface-muted p-md text-text-secondary">No staff records yet.</div>
-            <div th:each="entry : ${departmentCounts}" class="rounded-md border border-border-base p-sm">
-              <div class="flex items-center justify-between gap-sm">
-                <p class="font-semibold text-text-primary" th:text="${entry.key}">Department</p>
-                <span class="rounded-full bg-primary/10 px-sm py-1 text-caption font-bold text-primary" th:text="${entry.value}">0</span>
+          <div class="p-lg">
+            <div class="grid grid-cols-1 gap-sm sm:grid-cols-2">
+              <div th:if="${#maps.isEmpty(departmentCounts)}" class="rounded-lg border border-dashed border-border-base bg-slate-50 p-md text-[14px] text-text-secondary">No staff records yet.</div>
+              <div th:each="entry : ${departmentCounts}" class="rounded-lg border border-border-base bg-white p-md">
+                <div class="flex items-center justify-between gap-sm">
+                  <p class="text-[14px] font-semibold text-text-primary" th:text="${entry.key}">Department</p>
+                  <span class="inline-flex items-center rounded-full bg-primary/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary ring-1 ring-primary/20" th:text="${entry.value}">0</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <aside class="lg:col-span-5 space-y-md">
-          <section class="rounded-lg border border-border-base bg-white shadow-sm">
-            <div class="border-b border-border-base px-md py-sm">
-              <h2 class="text-base font-semibold text-text-primary">Recent Staff</h2>
+        <!-- Aside -->
+        <aside class="lg:col-span-5 space-y-lg">
+          <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Recent Staff</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Latest onboarded team members.</p>
             </div>
             <div class="max-h-64 overflow-auto divide-y divide-border-base">
-              <div th:if="${#lists.isEmpty(recentStaff)}" class="p-md text-text-secondary">No staff records available.</div>
-              <div th:each="staff : ${recentStaff}" class="flex items-center justify-between gap-sm p-sm">
-                <div class="min-w-0">
-                  <p class="truncate font-semibold text-text-primary" th:text="${staff.fullName ?: 'Unnamed Staff'}">Staff</p>
-                  <p class="truncate text-caption text-text-secondary" th:text="${(staff.department ?: '-') + ' | ' + (staff.jobTitle ?: '-')}">Department</p>
+              <div th:if="${#lists.isEmpty(recentStaff)}" class="px-lg py-md text-[14px] text-text-secondary">No staff records available.</div>
+              <div th:each="staff : ${recentStaff}" class="flex items-center justify-between gap-md px-lg py-md hover:bg-slate-50/60">
+                <div class="flex items-center gap-md min-w-0">
+                  <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary shrink-0"
+                       th:text="${staff.fullName != null and !#strings.isEmpty(staff.fullName) ? #strings.substring(staff.fullName, 0, 1) : '?'}">S</div>
+                  <div class="min-w-0">
+                    <p class="truncate text-[14px] font-semibold text-text-primary" th:text="${staff.fullName ?: 'Unnamed Staff'}">Staff</p>
+                    <p class="truncate text-[12px] text-text-secondary" th:text="${(staff.department ?: '-') + ' | ' + (staff.jobTitle ?: '-')}">Department</p>
+                  </div>
                 </div>
-                <span class="rounded-full bg-success/10 px-sm py-1 text-[11px] font-bold text-success" th:classappend="${staff.status == 'DISABLED'} ? ' bg-danger/10 text-danger' : ''" th:text="${staff.status}">ACTIVE</span>
+                <span class="inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-success ring-1 ring-success/20 shrink-0" th:classappend="${staff.status == 'DISABLED'} ? ' bg-danger/10 text-danger ring-danger/20' : ''">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${staff.status}">ACTIVE</span>
+                </span>
               </div>
             </div>
           </section>
 
-          <section class="rounded-lg border border-border-base bg-white shadow-sm">
-            <div class="border-b border-border-base px-md py-sm">
-              <h2 class="text-base font-semibold text-text-primary">Pending Leave</h2>
+          <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+            <div class="border-b border-border-base px-lg py-md">
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Pending Leave</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Requests awaiting HR decision.</p>
             </div>
             <div class="max-h-48 overflow-auto divide-y divide-border-base">
-              <div th:if="${#lists.isEmpty(recentLeaves)}" class="p-md text-text-secondary">No leave requests.</div>
-              <div th:each="leave : ${recentLeaves}" th:with="staff=${staffById[leave.staffMemberId]}" class="p-sm">
-                <p class="font-semibold text-text-primary" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p>
-                <p class="text-caption text-text-secondary" th:text="${leave.leaveType + ' | ' + leave.startDate + ' - ' + leave.endDate}">Leave</p>
+              <div th:if="${#lists.isEmpty(recentLeaves)}" class="px-lg py-md text-[14px] text-text-secondary">No leave requests.</div>
+              <div th:each="leave : ${recentLeaves}" th:with="staff=${staffById[leave.staffMemberId]}" class="px-lg py-md hover:bg-slate-50/60">
+                <p class="text-[14px] font-semibold text-text-primary" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p>
+                <p class="text-[12px] text-text-secondary mt-0.5" th:text="${leave.leaveType + ' | ' + leave.startDate + ' - ' + leave.endDate}">Leave</p>
               </div>
             </div>
           </section>

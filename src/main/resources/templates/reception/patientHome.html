@@ -3,101 +3,104 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="UTF-8">
-    <title>Patient Directory | Tel Health</title>
+  <meta charset="UTF-8">
+  <title>Patient Directory | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md">
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
       <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
         <div class="space-y-xs">
-          <nav class="flex items-center gap-xs font-caption text-caption text-text-secondary">
-            <a class="hover:text-primary" th:href="@{/reception/home}">Home</a>
-            <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-            <span class="text-text-primary font-bold">Patients</span>
-          </nav>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Patient Directory</h1>
-          <p class="text-small text-text-secondary">Search, review, and update registered patient records.</p>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Reception</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Patient Directory</h1>
+          <p class="text-[14px] text-text-secondary">Search, review, and update registered patient records.</p>
         </div>
-        <a th:href="@{/reception/registration}" class="h-10 bg-primary hover:bg-primary/90 text-white px-lg rounded-lg text-small font-bold flex items-center gap-sm transition-all shadow-sm">
+        <a th:href="@{/reception/registration}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
           <span class="material-symbols-outlined text-[18px]">person_add</span>
           Register New Patient
         </a>
       </header>
 
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-md">
-        <div class="bg-primary-container p-md rounded-lg text-white shadow-sm flex items-center justify-between min-h-24">
-          <div>
-            <h2 class="font-caption text-caption uppercase tracking-wider opacity-75">Total Patients</h2>
-            <p class="text-[26px] leading-8 font-bold" th:text="${totalPatients}">0</p>
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Total Patients</p>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">group</span>
+            </div>
           </div>
-          <span class="material-symbols-outlined text-[26px] opacity-80" style="font-variation-settings: 'FILL' 1;">group</span>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${totalPatients}">0</p>
         </div>
-        <div class="bg-surface-container-lowest p-md rounded-lg border border-border-base shadow-sm flex items-center justify-between min-h-24">
-          <div>
-            <h2 class="font-caption text-caption text-text-secondary uppercase tracking-wider">New This Year</h2>
-            <p class="text-[26px] leading-8 font-bold text-text-primary" th:text="${newPatientsThisYear}">0</p>
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">New This Year</p>
+            <div class="w-10 h-10 rounded-xl bg-success/8 ring-1 ring-success/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">person_add</span>
+            </div>
           </div>
-          <span class="material-symbols-outlined text-success text-[26px]">person_add</span>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${newPatientsThisYear}">0</p>
         </div>
-        <div class="bg-surface-container-lowest p-md rounded-lg border border-border-base shadow-sm flex items-center justify-between min-h-24">
-          <div>
-            <h2 class="font-caption text-caption text-text-secondary uppercase tracking-wider">Unprocessed Forms</h2>
-            <p class="text-[26px] leading-8 font-bold text-text-primary" th:text="${unprocessedForms}">0</p>
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Unprocessed Forms</p>
+            <div class="w-10 h-10 rounded-xl bg-warning/8 ring-1 ring-warning/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">pending_actions</span>
+            </div>
           </div>
-          <span class="material-symbols-outlined text-warning text-[26px]">pending_actions</span>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${unprocessedForms}">0</p>
         </div>
       </section>
 
-      <section class="bg-surface-container-lowest rounded-lg border border-border-base p-md shadow-sm">
-        <div class="relative w-full max-w-xl group">
-          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary group-focus-within:text-primary">search</span>
-          <input id="patient-search" class="w-full bg-surface-muted border-none rounded-lg pl-10 pr-4 py-2 font-small text-small focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search patients by PID, name, phone, or email..." type="text"/>
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md flex flex-col gap-sm md:flex-row md:items-center md:justify-between">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Patients</h2>
+          <div class="relative w-full md:max-w-sm">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+            <input id="patient-search" class="w-full rounded-lg border border-border-base pl-9 pr-md py-sm text-[14px]" placeholder="Search by PID, name, phone, or email..." type="text"/>
+          </div>
         </div>
-      </section>
-
-      <section class="bg-surface-container-lowest rounded-lg border border-border-base shadow-sm overflow-hidden">
-        <div class="max-h-[56vh] overflow-auto">
-          <table class="w-full text-left border-collapse table-fixed">
+        <div class="overflow-auto">
+          <table class="w-full text-left border-collapse">
             <thead>
-            <tr class="bg-surface-muted border-b border-border-base">
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider w-[18%]">Patient ID</th>
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider w-[34%]">Patient</th>
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider w-[12%]">Gender</th>
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider w-[10%]">Age</th>
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider w-[18%]">Phone</th>
-              <th class="px-md py-sm font-caption text-caption text-text-secondary uppercase tracking-wider text-right w-[8%]">Actions</th>
+            <tr class="bg-slate-50 border-b border-border-base">
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient ID</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Gender</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Age</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Phone</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary text-right">Actions</th>
             </tr>
             </thead>
-            <tbody id="patient-table-body" class="divide-y divide-border-base text-small">
+            <tbody id="patient-table-body" class="divide-y divide-border-base text-[14px]">
             <tr th:if="${#lists.isEmpty(patients)}">
               <td colspan="6" class="px-md py-lg text-center text-text-secondary">No patients have been registered yet.</td>
             </tr>
-            <tr th:each="patient : ${patients}" class="patient-row hover:bg-background transition-colors group"
+            <tr th:each="patient : ${patients}" class="patient-row hover:bg-slate-50"
                 th:attr="data-search=${#strings.toLowerCase((patient.patientId ?: '') + ' ' + (patient.fullName ?: '') + ' ' + (patient.phoneNumber ?: '') + ' ' + (patient.emailAddress ?: ''))}">
-              <td class="px-md py-sm truncate">
-                <a th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" class="font-small text-small text-primary font-bold hover:underline" th:text="${patient.patientId}">PID-2026-0001</a>
+              <td class="px-md py-sm">
+                <a th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" class="text-[13px] font-semibold text-primary hover:underline font-mono" th:text="${patient.patientId}">PID-2026-0001</a>
               </td>
               <td class="px-md py-sm">
                 <div class="flex items-center gap-sm min-w-0">
-                  <div class="w-7 h-7 rounded-full bg-primary-fixed text-primary flex shrink-0 items-center justify-center font-bold text-[11px]"
+                  <div class="w-8 h-8 rounded-full bg-primary/8 ring-1 ring-primary/10 text-primary flex shrink-0 items-center justify-center font-semibold text-[12px]"
                        th:text="${patient.fullName != null && !#strings.isEmpty(patient.fullName) ? #strings.substring(patient.fullName,0,1) : '?'}">P</div>
                   <div class="min-w-0">
-                    <p class="text-small text-text-primary font-semibold truncate" th:text="${patient.fullName ?: 'Unnamed Patient'}">Patient Name</p>
-                    <p class="text-caption text-text-secondary truncate" th:text="${patient.emailAddress ?: '-'}">email@example.com</p>
+                    <p class="text-[14px] font-semibold text-text-primary truncate" th:text="${patient.fullName ?: 'Unnamed Patient'}">Patient Name</p>
+                    <p class="text-[12px] text-text-secondary truncate" th:text="${patient.emailAddress ?: '-'}">email@example.com</p>
                   </div>
                 </div>
               </td>
-              <td class="px-md py-sm" th:text="${patient.gender ?: '-'}">-</td>
-              <td class="px-md py-sm" th:text="${patient.dateOfBirth != null ? T(java.time.Period).between(patient.dateOfBirth, T(java.time.LocalDate).now()).years : '-'}">-</td>
-              <td class="px-md py-sm text-text-secondary truncate" th:text="${patient.phoneNumber ?: '-'}">-</td>
+              <td class="px-md py-sm text-text-primary" th:text="${patient.gender ?: '-'}">-</td>
+              <td class="px-md py-sm text-text-primary" th:text="${patient.dateOfBirth != null ? T(java.time.Period).between(patient.dateOfBirth, T(java.time.LocalDate).now()).years : '-'}">-</td>
+              <td class="px-md py-sm text-text-secondary" th:text="${patient.phoneNumber ?: '-'}">-</td>
               <td class="px-md py-sm text-right">
                 <div class="flex items-center justify-end gap-xs">
-                  <a th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" class="p-1.5 text-primary hover:bg-primary-fixed rounded transition-all" title="View Profile" aria-label="View Profile">
+                  <a th:href="@{/reception/patients/{patientId}(patientId=${patient.patientId})}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-primary hover:bg-primary/8" title="View Profile">
                     <span class="material-symbols-outlined text-[18px]">visibility</span>
                   </a>
-                  <a th:href="@{/reception/patients/{patientId}/edit(patientId=${patient.patientId})}" class="p-1.5 text-text-secondary hover:bg-surface-muted rounded transition-all" title="Edit Patient" aria-label="Edit Patient">
+                  <a th:href="@{/reception/patients/{patientId}/edit(patientId=${patient.patientId})}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-text-secondary hover:bg-slate-100" title="Edit Patient">
                     <span class="material-symbols-outlined text-[18px]">edit</span>
                   </a>
                 </div>
@@ -106,47 +109,32 @@
             </tbody>
           </table>
         </div>
-        <div class="px-md py-sm border-t border-border-base bg-surface-container-lowest flex flex-col gap-xs md:flex-row md:items-center md:justify-between">
-          <p class="font-caption text-caption text-text-secondary">
-            Showing <span id="visible-count" class="font-bold text-text-primary" th:text="${totalPatients}">0</span>
-            of <span class="font-bold text-text-primary" th:text="${totalPatients}">0</span> entries
+        <div class="border-t border-border-base px-lg py-md flex flex-col gap-xs md:flex-row md:items-center md:justify-between">
+          <p class="text-[12px] text-text-secondary">
+            Showing <span id="visible-count" class="font-semibold text-text-primary" th:text="${totalPatients}">0</span>
+            of <span class="font-semibold text-text-primary" th:text="${totalPatients}">0</span> entries
           </p>
-          <p class="font-caption text-caption text-text-secondary">Pagination will be added when the directory grows.</p>
+          <p class="text-[12px] text-text-secondary">Pagination will be added when the directory grows.</p>
         </div>
       </section>
     </div>
   </main>
-  <footer class="w-full bg-surface-container-low border-t border-border-base flex-shrink-0 py-sm px-lg md:px-layout-margin">
-    <div class="max-w-[1180px] mx-auto flex flex-col md:flex-row justify-between items-center gap-sm">
-      <p class="font-caption text-caption text-text-secondary">© 2024 Tel Health Clinical Systems. All rights reserved.</p>
-      <div class="flex items-center gap-md">
-        <a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
-        <a class="font-caption text-caption text-text-secondary hover:text-primary transition-colors" href="#">Support</a>
-      </div>
-    </div>
-  </footer>
   <script>
     const searchInput = document.getElementById('patient-search');
     const rows = Array.from(document.querySelectorAll('.patient-row'));
     const visibleCount = document.getElementById('visible-count');
 
     if (searchInput) {
-        searchInput.addEventListener('input', () => {
-            const query = searchInput.value.trim().toLowerCase();
-            let shown = 0;
-
-            rows.forEach(row => {
-                const matches = row.dataset.search.includes(query);
-                row.classList.toggle('hidden', !matches);
-                if (matches) {
-                    shown += 1;
-                }
-            });
-
-            if (visibleCount) {
-                visibleCount.textContent = shown.toString();
-            }
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach(row => {
+          const matches = row.dataset.search.includes(query);
+          row.classList.toggle('hidden', !matches);
+          if (matches) shown += 1;
         });
+        if (visibleCount) visibleCount.textContent = shown.toString();
+      });
     }
   </script>
 </div>

@@ -8,36 +8,78 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <form class="mx-auto flex w-full max-w-[1060px] flex-col gap-md text-small" method="post" th:action="@{/laboratory/requests/{id}/result(id=${request.id})}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Result Entry</h1>
-          <p class="text-small text-text-secondary" th:text="${request.testName + ' | Sample: ' + (request.sampleType ?: '-')}">Test</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="@{/laboratory/requests/{id}/result(id=${request.id})}">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Laboratory workflow</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Result Entry</h1>
+          <p class="text-[14px] text-text-secondary" th:text="${request.testName + ' | Sample: ' + (request.sampleType ?: '-')}">Test</p>
         </div>
-        <div class="flex gap-sm">
-          <a th:href="@{/laboratory/dashboard}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Back</a>
-          <button class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Save Result</button>
+        <div class="flex flex-wrap gap-sm">
+          <a th:href="@{/laboratory/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+            Back
+          </a>
+          <button class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            Save Result
+          </button>
         </div>
       </header>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <h2 class="text-base font-semibold text-text-primary">Structured Parameters</h2>
-        <p class="mb-sm text-caption text-text-secondary">Use rows only when the test has measurable parameters. Leave blank for summary-only tests.</p>
-        <div id="result-rows" class="space-y-xs">
-          <div th:each="i : ${#numbers.sequence(1, 5)}" class="grid grid-cols-2 gap-xs lg:grid-cols-5">
-            <input class="rounded-md border border-border-base p-sm text-small" name="parameterName" placeholder="Parameter">
-            <input class="rounded-md border border-border-base p-sm text-small" name="parameterValue" placeholder="Result">
-            <input class="rounded-md border border-border-base p-sm text-small" name="parameterUnit" placeholder="Unit">
-            <input class="rounded-md border border-border-base p-sm text-small" name="referenceRange" placeholder="Reference range">
-            <select class="rounded-md border border-border-base p-sm text-small" name="resultFlag"><option>Normal</option><option>Low</option><option>High</option><option>Critical</option></select>
+      <!-- Structured parameters -->
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Structured Parameters</h2>
+          <p class="text-[13px] text-text-secondary mt-0.5">Use rows only when the test has measurable parameters. Leave blank for summary-only tests.</p>
+        </div>
+        <div class="p-lg">
+          <div id="result-rows" class="flex flex-col gap-md">
+            <div th:each="i : ${#numbers.sequence(1, 5)}" class="grid grid-cols-1 gap-sm md:grid-cols-5">
+              <div>
+                <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Parameter</label>
+                <input class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" name="parameterName" placeholder="Parameter">
+              </div>
+              <div>
+                <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Result</label>
+                <input class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" name="parameterValue" placeholder="Result">
+              </div>
+              <div>
+                <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Unit</label>
+                <input class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" name="parameterUnit" placeholder="Unit">
+              </div>
+              <div>
+                <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Reference Range</label>
+                <input class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" name="referenceRange" placeholder="Reference range">
+              </div>
+              <div>
+                <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Flag</label>
+                <select class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" name="resultFlag">
+                  <option>Normal</option>
+                  <option>Low</option>
+                  <option>High</option>
+                  <option>Critical</option>
+                </select>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <label class="space-y-xs block"><span class="text-caption font-bold uppercase text-text-secondary">Result Summary and Interpretation</span><textarea name="resultSummary" class="w-full rounded-md border border-border-base p-sm text-small" rows="7" th:text="${request.resultSummary}" placeholder="Narrative report, interpretation, comments"></textarea></label>
-      </section>
+      <!-- Result summary -->
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Result Summary and Interpretation</h2>
+          <p class="text-[13px] text-text-secondary mt-0.5">Narrative report with interpretation and clinician comments.</p>
+        </div>
+        <div class="p-lg">
+          <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Result Summary</label>
+          <textarea name="resultSummary" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" rows="7" th:text="${request.resultSummary}" placeholder="Narrative report, interpretation, comments"></textarea>
+        </div>
+      </div>
     </form>
   </main>
 </div>

@@ -3,52 +3,71 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="utf-8">
-    <title>Department Workload | Tel Health</title>
+  <meta charset="utf-8">
+  <title>Department Workload | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-        <section class="mx-auto flex w-full max-w-[1080px] flex-col gap-md text-small">
-            <header>
-                <nav class="mb-xs flex items-center gap-xs text-caption text-text-secondary">
-                    <a class="hover:text-primary" th:href="@{/department-management/dashboard}">Department Admin</a>
-                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                    <span class="font-bold text-primary">Workload</span>
-                </nav>
-                <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Monitor Department Workload</h1>
-                <p class="text-small text-text-secondary">Track coverage pressure using staff role mix and shift distribution.</p>
-            </header>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
 
-            <section class="grid grid-cols-1 gap-md lg:grid-cols-2">
-                <article class="rounded-lg border border-border-base bg-white shadow-sm">
-                    <div class="border-b border-border-base p-md">
-                        <h2 class="text-base font-semibold text-text-primary">Staff by Role</h2>
-                    </div>
-                    <div class="space-y-sm p-md">
-                        <div th:each="entry : ${roleCounts}" class="flex items-center justify-between rounded-md bg-surface-muted p-sm">
-                            <span class="font-semibold text-text-primary" th:text="${entry.key}">Role</span>
-                            <span class="rounded-full bg-primary/10 px-sm py-[2px] text-caption font-bold text-primary" th:text="${entry.value}">0</span>
-                        </div>
-                        <p th:if="${#maps.isEmpty(roleCounts)}" class="text-text-secondary">No role data available.</p>
-                    </div>
-                </article>
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Department Admin</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Monitor Department Workload</h1>
+          <p class="text-[14px] text-text-secondary">Track coverage pressure using staff role mix and shift distribution.</p>
+        </div>
+        <a th:href="@{/department-management/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+          Dashboard
+        </a>
+      </header>
 
-                <article class="rounded-lg border border-border-base bg-white shadow-sm">
-                    <div class="border-b border-border-base p-md">
-                        <h2 class="text-base font-semibold text-text-primary">Staff by Shift</h2>
-                    </div>
-                    <div class="space-y-sm p-md">
-                        <div th:each="entry : ${shiftCounts}" class="flex items-center justify-between rounded-md bg-surface-muted p-sm">
-                            <span class="font-semibold text-text-primary" th:text="${entry.key}">Shift</span>
-                            <span class="rounded-full bg-success/10 px-sm py-[2px] text-caption font-bold text-success" th:text="${entry.value}">0</span>
-                        </div>
-                        <p th:if="${#maps.isEmpty(shiftCounts)}" class="text-text-secondary">No shift data available.</p>
-                    </div>
-                </article>
-            </section>
-        </section>
-    </main>
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-2">
+        <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Staff by Role</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Headcount per clinical role.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+            </div>
+          </div>
+          <div class="p-lg space-y-sm">
+            <div th:each="entry : ${roleCounts}" class="flex items-center justify-between rounded-xl bg-slate-50 px-md py-sm">
+              <span class="font-semibold text-text-primary" th:text="${entry.key}">Role</span>
+              <span class="inline-flex items-center gap-xs rounded-full bg-primary/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary ring-1 ring-primary/20">
+                <span class="tabular-nums" th:text="${entry.value}">0</span>
+              </span>
+            </div>
+            <p th:if="${#maps.isEmpty(roleCounts)}" class="text-[13px] text-text-secondary text-center py-lg">No role data available.</p>
+          </div>
+        </article>
+
+        <article class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Staff by Shift</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Current shift distribution.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">schedule</span>
+            </div>
+          </div>
+          <div class="p-lg space-y-sm">
+            <div th:each="entry : ${shiftCounts}" class="flex items-center justify-between rounded-xl bg-slate-50 px-md py-sm">
+              <span class="font-semibold text-text-primary" th:text="${entry.key}">Shift</span>
+              <span class="inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-success ring-1 ring-success/20">
+                <span class="tabular-nums" th:text="${entry.value}">0</span>
+              </span>
+            </div>
+            <p th:if="${#maps.isEmpty(shiftCounts)}" class="text-[13px] text-text-secondary text-center py-lg">No shift data available.</p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
 </div>
 </body>
 </html>

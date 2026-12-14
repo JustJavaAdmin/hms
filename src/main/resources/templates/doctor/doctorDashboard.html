@@ -8,91 +8,137 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Doctor Dashboard</h1>
-          <p class="text-small text-text-secondary">Today's appointments, nurse-ready patients, and active consultations.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Clinical workspace</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Doctor Dashboard</h1>
+          <p class="text-[14px] text-text-secondary">Today&rsquo;s appointments, nurse-ready patients, and active consultations.</p>
         </div>
         <div class="flex flex-wrap gap-sm">
-          <a th:href="@{/doctor/schedule}" class="inline-flex items-center gap-xs rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">
-            <span class="material-symbols-outlined text-[18px]">event</span>
+          <a th:href="@{/doctor/schedule}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">event</span>
             Schedule
           </a>
-          <a th:href="@{/doctor/queue}" class="inline-flex items-center gap-xs rounded-md bg-primary px-md py-sm font-semibold text-white shadow-sm">
+          <a th:href="@{/doctor/queue}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
             <span class="material-symbols-outlined text-[18px]">groups</span>
             Patient Queue
           </a>
         </div>
       </header>
 
-      <section class="grid grid-cols-2 gap-sm lg:grid-cols-4">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <p class="text-[11px] font-bold uppercase text-text-secondary">Ready for Doctor</p>
-          <p class="mt-xs text-[22px] font-semibold leading-7 text-text-primary" th:text="${waitingCount}">0</p>
-        </div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <p class="text-[11px] font-bold uppercase text-text-secondary">Called</p>
-          <p class="mt-xs text-[22px] font-semibold leading-7 text-text-primary" th:text="${calledCount}">0</p>
-        </div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-          <p class="text-[11px] font-bold uppercase text-primary">Results Ready</p>
-          <p class="mt-xs text-[22px] font-semibold leading-7 text-text-primary" th:text="${resultsReadyCount}">0</p>
-        </div>
-        <div class="rounded-lg border border-danger/30 bg-white p-md shadow-sm">
-          <p class="text-[11px] font-bold uppercase text-text-secondary">Completed Today</p>
-          <p class="mt-xs text-[22px] font-semibold leading-7 text-text-primary" th:text="${completedToday}">0</p>
-        </div>
+      <!-- Stat cards -->
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-4">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">hourglass_top</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Ready for Doctor</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${waitingCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">campaign</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Called</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${calledCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">lab_profile</span>
+            </div>
+            <span class="inline-flex items-center gap-xs px-sm py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.06em] bg-primary/10 text-primary ring-1 ring-primary/20">New</span>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Results Ready</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${resultsReadyCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Completed Today</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${completedToday}">0</p>
+        </article>
       </section>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-3">
-        <div class="lg:col-span-2 rounded-lg border border-border-base bg-white shadow-sm">
-          <div class="flex flex-col gap-sm border-b border-border-base px-md py-sm md:flex-row md:items-center md:justify-between">
+      <!-- Main grid: queue + alerts -->
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-3">
+
+        <!-- Clinical queue -->
+        <div class="lg:col-span-2 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="flex flex-col gap-md border-b border-border-base px-lg py-md md:flex-row md:items-center md:justify-between">
             <div>
-              <h2 class="text-base font-semibold text-text-primary">Today's Clinical Queue</h2>
-              <p class="text-caption text-text-secondary">Patients appear here after nurse vitals are captured.</p>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Today&rsquo;s Clinical Queue</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Patients appear here after nurse vitals are captured.</p>
             </div>
-            <input id="queue-search" class="w-full rounded-md border border-border-base px-sm py-xs text-small md:max-w-xs"
-                   placeholder="Search patient, status, reason" type="text">
+            <div class="relative w-full md:max-w-xs">
+              <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-secondary">search</span>
+              <input id="queue-search" class="w-full rounded-lg border border-border-base pl-10 pr-sm py-sm text-[14px] bg-white"
+                     placeholder="Search patient, status, reason" type="text">
+            </div>
           </div>
-          <div class="max-h-[calc(100vh-310px)] overflow-auto">
-            <table class="w-full text-left text-small">
-              <thead class="sticky top-0 z-10 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
+          <div class="max-h-[calc(100vh-340px)] overflow-auto">
+            <table class="w-full text-left text-[14px]">
+              <thead class="sticky top-0 z-10 bg-slate-50 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
               <tr>
-                <th class="px-md py-sm">Patient</th>
-                <th class="px-md py-sm">Ready</th>
-                <th class="px-md py-sm">Reason</th>
-                <th class="px-md py-sm">Status</th>
-                <th class="px-md py-sm text-right">Action</th>
+                <th class="px-lg py-md">Patient</th>
+                <th class="px-lg py-md">Ready</th>
+                <th class="px-lg py-md">Reason</th>
+                <th class="px-lg py-md">Status</th>
+                <th class="px-lg py-md text-right">Action</th>
               </tr>
               </thead>
               <tbody class="divide-y divide-border-base">
               <tr th:if="${#lists.isEmpty(queueEntries)}">
-                <td colspan="5" class="px-md py-lg text-center text-text-secondary">No nurse-ready patients for your queue.</td>
+                <td colspan="5" class="px-lg py-xl text-center">
+                  <div class="flex flex-col items-center gap-sm text-text-secondary">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[22px] text-slate-400">groups</span>
+                    </div>
+                    <p class="text-[14px]">No nurse-ready patients for your queue.</p>
+                  </div>
+                </td>
               </tr>
-              <tr th:each="entry : ${queueEntries}" class="queue-row hover:bg-surface-bright"
+              <tr th:each="entry : ${queueEntries}" class="queue-row hover:bg-slate-50/60"
                   th:with="patient=${patientsById[entry.patientId]}, appointment=${appointmentsById[entry.appointmentId]}"
                   th:attr="data-search=${#strings.toLowerCase((patient != null ? patient.fullName : '') + ' ' + (appointment != null ? appointment.reason : '') + ' ' + (entry.status ?: ''))}">
-                <td class="px-md py-sm">
-                  <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                  <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                <td class="px-lg py-md">
+                  <div class="flex items-center gap-md">
+                    <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary"
+                         th:text="${patient != null ? #strings.substring(patient.fullName, 0, 1) : '?'}">A</div>
+                    <div>
+                      <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                      <p class="text-[12px] text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                    </div>
+                  </div>
                 </td>
-                <td class="px-md py-sm" th:text="${entry.vitalsCapturedAt != null ? #temporals.format(entry.vitalsCapturedAt, 'hh:mm a') : (entry.queuedAt != null ? #temporals.format(entry.queuedAt, 'hh:mm a') : '-')}">-</td>
-                <td class="px-md py-sm">
+                <td class="px-lg py-md text-text-secondary tabular-nums" th:text="${entry.vitalsCapturedAt != null ? #temporals.format(entry.vitalsCapturedAt, 'hh:mm a') : (entry.queuedAt != null ? #temporals.format(entry.queuedAt, 'hh:mm a') : '-')}">-</td>
+                <td class="px-lg py-md">
                   <span class="line-clamp-2 text-text-secondary" th:text="${appointment != null && appointment.reason != null ? appointment.reason : (entry.chiefComplaint ?: '-')}">Reason</span>
                 </td>
-                <td class="px-md py-sm">
-                  <span class="rounded-full bg-warning/10 px-sm py-1 text-[11px] font-bold text-warning"
-                        th:classappend="${entry.status == 'IN_PROGRESS' ? ' bg-success/10 text-success' : (entry.status == 'CALLED' || entry.status == 'RESULTS_READY' ? ' bg-primary/10 text-primary' : '')}"
-                        th:text="${entry.status}">READY</span>
+                <td class="px-lg py-md">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-warning/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-warning ring-1 ring-warning/20"
+                        th:classappend="${entry.status == 'IN_PROGRESS' ? ' bg-success/10 text-success ring-success/20' : (entry.status == 'CALLED' || entry.status == 'RESULTS_READY' ? ' bg-primary/10 text-primary ring-primary/20' : '')}">
+                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                    <span th:text="${entry.status}">READY</span>
+                  </span>
                 </td>
-                <td class="px-md py-sm text-right">
+                <td class="px-lg py-md text-right">
                   <div class="inline-flex gap-xs">
                     <a th:href="@{/doctor/patients/{id}/history(id=${entry.patientId}, queueEntryId=${entry.id})}"
-                       class="rounded-md border border-primary px-sm py-xs text-caption font-bold text-primary">History</a>
+                       class="inline-flex items-center h-8 px-sm rounded-lg border border-border-base bg-white text-[12px] font-semibold text-text-primary">History</a>
                     <a th:href="@{/doctor/consultation/{id}(id=${entry.id})}"
-                       class="rounded-md bg-primary px-sm py-xs text-caption font-bold text-white"
+                       class="inline-flex items-center h-8 px-sm rounded-lg bg-primary text-[12px] font-semibold text-white"
                        th:text="${entry.status == 'IN_PROGRESS' ? 'Continue' : (entry.status == 'RESULTS_READY' ? 'Review Results' : 'Start')}">Start</a>
                   </div>
                 </td>
@@ -102,13 +148,56 @@
           </div>
         </div>
 
-        <aside class="space-y-md">
-          <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-            <h2 class="text-base font-semibold text-text-primary">Clinical Alerts</h2>
-            <p class="mt-sm text-small text-text-secondary">
-              <span th:text="${criticalCount}">0</span>
-              emergency-priority patient(s) need attention in your active queue.
+        <!-- Aside: clinical alerts -->
+        <aside class="space-y-lg">
+          <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+            <div class="flex items-start justify-between gap-md">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-danger">Clinical alerts</p>
+                <h2 class="text-[17px] font-semibold tracking-tight text-text-primary mt-xs">Urgent attention</h2>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-danger text-[20px]">crisis_alert</span>
+              </div>
+            </div>
+            <div class="mt-lg flex items-baseline gap-sm">
+              <p class="text-[36px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${criticalCount}">0</p>
+              <p class="text-[13px] text-text-secondary">emergency-priority patient(s)</p>
+            </div>
+            <p class="mt-xs text-[13px] text-text-secondary leading-relaxed">
+              Review and prioritize critical cases currently in your active queue.
             </p>
+            <a th:href="@{/doctor/queue}" class="mt-md inline-flex items-center gap-xs text-[13px] font-semibold text-primary">
+              Open queue
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+          </section>
+
+          <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Quick actions</p>
+            <div class="mt-md flex flex-col gap-xs">
+              <a th:href="@{/doctor/medical-history}" class="inline-flex items-center gap-md px-sm py-sm rounded-lg hover:bg-slate-50 text-[14px] text-text-primary">
+                <span class="w-8 h-8 rounded-lg bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-primary text-[18px]">folder_shared</span>
+                </span>
+                <span class="flex-1">Medical records</span>
+                <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+              </a>
+              <a th:href="@{/doctor/prescriptions}" class="inline-flex items-center gap-md px-sm py-sm rounded-lg hover:bg-slate-50 text-[14px] text-text-primary">
+                <span class="w-8 h-8 rounded-lg bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-primary text-[18px]">prescriptions</span>
+                </span>
+                <span class="flex-1">Prescriptions</span>
+                <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+              </a>
+              <a th:href="@{/doctor/schedule}" class="inline-flex items-center gap-md px-sm py-sm rounded-lg hover:bg-slate-50 text-[14px] text-text-primary">
+                <span class="w-8 h-8 rounded-lg bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-primary text-[18px]">calendar_month</span>
+                </span>
+                <span class="flex-1">My schedule</span>
+                <span class="material-symbols-outlined text-[16px] text-text-secondary">chevron_right</span>
+              </a>
+            </div>
           </section>
         </aside>
       </section>

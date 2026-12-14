@@ -3,56 +3,80 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="utf-8">
-    <title>Department Reports | Tel Health</title>
+  <meta charset="utf-8">
+  <title>Department Reports | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-        <section class="mx-auto flex w-full max-w-[1080px] flex-col gap-md text-small">
-            <header>
-                <nav class="mb-xs flex items-center gap-xs text-caption text-text-secondary">
-                    <a class="hover:text-primary" th:href="@{/department-management/dashboard}">Department Admin</a>
-                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                    <span class="font-bold text-primary">Reports</span>
-                </nav>
-                <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Review Department Reports</h1>
-                <p class="text-small text-text-secondary">Operational summary for assigned departments.</p>
-            </header>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Department Admin</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Review Department Reports</h1>
+          <p class="text-[14px] text-text-secondary">Operational summary for assigned departments.</p>
+        </div>
+        <a th:href="@{/department-management/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+          Dashboard
+        </a>
+      </header>
 
-            <section class="grid grid-cols-1 gap-sm md:grid-cols-4">
-                <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-                    <p class="text-caption font-bold uppercase text-text-secondary">Staff</p>
-                    <p class="mt-xs text-[24px] font-semibold" th:text="${totalStaff}">0</p>
-                </article>
-                <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-                    <p class="text-caption font-bold uppercase text-text-secondary">Active</p>
-                    <p class="mt-xs text-[24px] font-semibold text-success" th:text="${activeStaff}">0</p>
-                </article>
-                <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-                    <p class="text-caption font-bold uppercase text-text-secondary">Unscheduled</p>
-                    <p class="mt-xs text-[24px] font-semibold text-warning" th:text="${unassignedSchedules}">0</p>
-                </article>
-                <article class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-                    <p class="text-caption font-bold uppercase text-text-secondary">Escalation Notes</p>
-                    <p class="mt-xs text-[24px] font-semibold text-danger" th:text="${openEscalations}">0</p>
-                </article>
-            </section>
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-4">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">groups</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Staff</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${totalStaff}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">verified_user</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Active</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${activeStaff}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">event_busy</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Unscheduled</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${unassignedSchedules}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-danger text-[20px]">report</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Escalation Notes</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${openEscalations}">0</p>
+        </article>
+      </section>
 
-            <section class="rounded-lg border border-border-base bg-white shadow-sm">
-                <div class="border-b border-border-base p-md">
-                    <h2 class="text-base font-semibold text-text-primary">Department Report Notes</h2>
-                </div>
-                <div class="max-h-[calc(100vh-300px)] overflow-auto p-md">
-                    <div th:each="department : ${managedDepartments}" class="mb-sm rounded-md bg-surface-muted p-sm">
-                        <p class="font-semibold text-text-primary" th:text="${department.name}">Department</p>
-                        <p class="text-caption text-text-secondary">Administrator: <span th:text="${department.administrator != null ? department.administrator.fullName : 'Unassigned'}">Admin</span></p>
-                        <p class="mt-xs whitespace-pre-line text-caption text-text-secondary" th:text="${department.notes ?: 'No operational notes yet.'}">Notes</p>
-                    </div>
-                </div>
-            </section>
-        </section>
-    </main>
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Department Report Notes</h2>
+          <p class="text-[13px] text-text-secondary mt-0.5">Operational commentary logged against each department.</p>
+        </div>
+        <div class="max-h-[calc(100vh-380px)] overflow-auto p-lg space-y-md">
+          <div th:each="department : ${managedDepartments}" class="rounded-xl bg-slate-50 p-md">
+            <p class="font-semibold text-text-primary" th:text="${department.name}">Department</p>
+            <p class="text-[12px] text-text-secondary mt-xs">Administrator: <span class="font-medium text-text-primary" th:text="${department.administrator != null ? department.administrator.fullName : 'Unassigned'}">Admin</span></p>
+            <p class="mt-sm whitespace-pre-line text-[13px] text-text-secondary leading-relaxed" th:text="${department.notes ?: 'No operational notes yet.'}">Notes</p>
+          </div>
+          <p th:if="${#lists.isEmpty(managedDepartments)}" class="text-[13px] text-text-secondary text-center py-lg">No departments assigned.</p>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>
 </body>
 </html>

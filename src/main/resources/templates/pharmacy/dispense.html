@@ -8,97 +8,160 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden bg-surface-muted px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Prescription Dispensing</h1>
-          <p class="text-small text-text-secondary">Dispense prescriptions from approved inventory and send priced charges to billing.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Pharmacy</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Prescription Dispensing</h1>
+          <p class="text-[14px] text-text-secondary">Dispense prescriptions from approved inventory and send priced charges to billing.</p>
         </div>
         <div class="flex flex-wrap gap-sm">
-          <a th:href="@{/pharmacy/inventory}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Inventory</a>
-          <a th:href="@{/pharmacy/billing}" class="rounded-md border border-primary px-md py-sm font-semibold text-primary">Pharmacy Billing</a>
+          <a th:href="@{/pharmacy/inventory}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">inventory_2</span>
+            Inventory
+          </a>
+          <a th:href="@{/pharmacy/billing}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            Pharmacy Billing
+          </a>
         </div>
       </header>
 
-      <div th:if="${param.dispensed}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Medication dispensed, stock updated, and pharmacy bill created.</div>
+      <div th:if="${param.dispensed}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success">Medication dispensed, stock updated, and pharmacy bill created.</p>
+        </div>
+      </div>
 
-      <section class="grid grid-cols-2 gap-sm md:grid-cols-4">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Prescriptions</p><p class="text-[22px] font-semibold" th:text="${totalCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Pending</p><p class="text-[22px] font-semibold" th:text="${pendingCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Dispensed</p><p class="text-[22px] font-semibold" th:text="${dispensedCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Available Stock</p><p class="text-[22px] font-semibold" th:text="${availableStockCount}">0</p></div>
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-4">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">prescriptions</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Prescriptions</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${totalCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">hourglass_top</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Pending</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${pendingCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Dispensed</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${dispensedCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">inventory</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Available Stock</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${availableStockCount}">0</p>
+        </article>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white shadow-sm">
-        <div class="flex flex-col gap-sm border-b border-border-base px-md py-sm md:flex-row md:items-center md:justify-between">
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="flex flex-col gap-md border-b border-border-base px-lg py-md md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 class="text-base font-semibold text-text-primary">Prescription Queue</h2>
-            <p class="text-caption text-text-secondary">Select stock item, quantity, and dispense note before billing.</p>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Prescription Queue</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Select stock item, quantity, and dispense note before billing.</p>
           </div>
-          <input id="rx-search" class="w-full rounded-md border border-border-base px-sm py-xs text-small md:max-w-xs" placeholder="Search patient or medication" type="text">
+          <div class="relative w-full md:max-w-xs">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-secondary">search</span>
+            <input id="rx-search" class="w-full rounded-lg border border-border-base pl-10 pr-sm py-sm text-[14px] bg-white" placeholder="Search patient or medication" type="text">
+          </div>
         </div>
-        <div class="max-h-[calc(100vh-300px)] overflow-auto">
-          <table class="w-full min-w-[980px] text-left text-small" data-page-size="10">
-            <thead class="sticky top-0 z-10 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
+        <div class="max-h-[calc(100vh-380px)] overflow-auto">
+          <table class="w-full text-left text-[14px]" data-page-size="10">
+            <thead class="sticky top-0 z-10 bg-slate-50 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
             <tr>
-              <th class="px-md py-sm">Patient</th>
-              <th class="px-md py-sm">Medication</th>
-              <th class="px-md py-sm">Directions</th>
-              <th class="px-md py-sm">Stock Selection</th>
-              <th class="px-md py-sm">Status</th>
-              <th class="px-md py-sm text-right">Completed</th>
+              <th class="px-lg py-md">Patient</th>
+              <th class="px-lg py-md">Medication</th>
+              <th class="px-lg py-md">Directions</th>
+              <th class="px-lg py-md">Stock Selection</th>
+              <th class="px-lg py-md">Status</th>
+              <th class="px-lg py-md text-right">Completed</th>
             </tr>
             </thead>
             <tbody class="divide-y divide-border-base">
             <tr th:if="${#lists.isEmpty(prescriptions)}">
-              <td colspan="6" class="px-md py-lg text-center text-text-secondary">No prescriptions are available for dispensing.</td>
+              <td colspan="6" class="px-lg py-xl text-center">
+                <div class="flex flex-col items-center gap-sm text-text-secondary">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px] text-slate-400">prescriptions</span>
+                  </div>
+                  <p class="text-[14px]">No prescriptions are available for dispensing.</p>
+                </div>
+              </td>
             </tr>
-            <tr th:each="prescription : ${prescriptions}" class="rx-row hover:bg-surface-bright"
+            <tr th:each="prescription : ${prescriptions}" class="rx-row hover:bg-slate-50/60"
                 th:with="patient=${patientsById[prescription.patientId]}"
                 th:attr="data-search=${#strings.toLowerCase((patient != null ? patient.fullName : '') + ' ' + (patient != null ? patient.patientId : '') + ' ' + (prescription.medicationName ?: '') + ' ' + (prescription.status ?: ''))}">
-              <td class="px-md py-sm">
-                <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary"
+                       th:text="${patient != null ? #strings.substring(patient.fullName, 0, 1) : '?'}">A</div>
+                  <div>
+                    <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                    <p class="text-[12px] text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                  </div>
+                </div>
               </td>
-              <td class="px-md py-sm">
-                <p class="font-semibold" th:text="${prescription.medicationName}">Medication</p>
-                <p class="text-caption text-text-secondary" th:text="${prescription.dosage ?: '-'}">Dose</p>
+              <td class="px-lg py-md">
+                <p class="font-semibold text-text-primary" th:text="${prescription.medicationName}">Medication</p>
+                <p class="text-[12px] text-text-secondary" th:text="${prescription.dosage ?: '-'}">Dose</p>
               </td>
-              <td class="px-md py-sm text-text-secondary">
+              <td class="px-lg py-md text-[12px] text-text-secondary">
                 <span th:text="${(prescription.frequency ?: '-') + ' | ' + (prescription.duration ?: '-') + ' | ' + (prescription.route ?: '-')}">Directions</span>
               </td>
-              <td class="px-md py-sm">
-                <form th:if="${prescription.status != 'DISPENSED'}" class="grid grid-cols-1 gap-xs" method="post" th:action="@{/pharmacy/prescriptions/{id}/dispense(id=${prescription.id})}">
+              <td class="px-lg py-md">
+                <form th:if="${prescription.status != 'DISPENSED'}" class="flex flex-col gap-xs" method="post" th:action="@{/pharmacy/prescriptions/{id}/dispense(id=${prescription.id})}">
                   <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                  <select name="inventoryItemId" class="w-full rounded-md border border-border-base bg-white px-sm py-xs text-caption" required>
+                  <select name="inventoryItemId" class="w-full rounded-lg border border-border-base px-sm py-xs text-[12px]" required>
                     <option value="">Select stock item</option>
                     <option th:each="item : ${activeInventoryItems}"
                             th:value="${item.id}"
                             th:text="${item.medicationName + ' ' + (item.strength ?: '') + ' | Stock: ' + item.quantityOnHand + ' | Price: ' + #numbers.formatDecimal(item.sellingPrice ?: 0, 1, 'COMMA', 2, 'POINT')}">Item</option>
                   </select>
                   <div class="grid grid-cols-[90px_1fr] gap-xs">
-                    <input name="quantityDispensed" class="rounded-md border border-border-base px-sm py-xs text-caption" type="number" min="1" value="1" required>
-                    <input name="pharmacistNote" class="rounded-md border border-border-base px-sm py-xs text-caption" placeholder="Dispense note">
+                    <input name="quantityDispensed" class="rounded-lg border border-border-base px-sm py-xs text-[12px]" type="number" min="1" value="1" required>
+                    <input name="pharmacistNote" class="rounded-lg border border-border-base px-sm py-xs text-[12px]" placeholder="Dispense note">
                   </div>
-                  <button class="rounded-md bg-primary px-sm py-xs text-caption font-bold text-white" type="submit">Dispense and Bill</button>
+                  <button class="inline-flex items-center justify-center h-8 rounded-lg bg-primary text-[12px] font-semibold text-white" type="submit">Dispense and Bill</button>
                 </form>
-                <p th:if="${prescription.status == 'DISPENSED'}" class="text-caption text-text-secondary">Billed from dispense transaction.</p>
+                <p th:if="${prescription.status == 'DISPENSED'}" class="text-[12px] text-text-secondary">Billed from dispense transaction.</p>
               </td>
-              <td class="px-md py-sm">
-                <span class="rounded-full bg-warning/10 px-sm py-1 text-[11px] font-bold text-warning"
-                      th:classappend="${prescription.status == 'DISPENSED'} ? ' bg-success/10 text-success' : ''"
-                      th:text="${prescription.status ?: 'PENDING'}">PENDING</span>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-warning/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-warning ring-1 ring-warning/20"
+                      th:classappend="${prescription.status == 'DISPENSED' ? ' bg-success/10 text-success ring-success/20' : ''}">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${prescription.status ?: 'PENDING'}">PENDING</span>
+                </span>
               </td>
-              <td class="px-md py-sm text-right">
-                <span th:if="${prescription.status == 'DISPENSED'}" class="text-caption text-text-secondary"
+              <td class="px-lg py-md text-right text-[12px] text-text-secondary">
+                <span th:if="${prescription.status == 'DISPENSED'}"
                       th:text="${prescription.dispensedAt != null ? #temporals.format(prescription.dispensedAt, 'dd MMM yyyy hh:mm a') : 'Done'}">Done</span>
               </td>
             </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </div>
   </main>
   <script>

@@ -3,71 +3,91 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <meta charset="utf-8">
-    <title>Department Resources | Tel Health</title>
+  <meta charset="utf-8">
+  <title>Department Resources | Tel Health</title>
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-        <section class="mx-auto flex w-full max-w-[1080px] flex-col gap-md text-small">
-            <header>
-                <nav class="mb-xs flex items-center gap-xs text-caption text-text-secondary">
-                    <a class="hover:text-primary" th:href="@{/department-management/dashboard}">Department Admin</a>
-                    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                    <span class="font-bold text-primary">Resources</span>
-                </nav>
-                <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Manage Department Resources</h1>
-                <p class="text-small text-text-secondary">Record resource status, stock pressure, equipment concerns, and operational notes.</p>
-            </header>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Department Admin</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Manage Department Resources</h1>
+          <p class="text-[14px] text-text-secondary">Record resource status, stock pressure, equipment concerns, and operational notes.</p>
+        </div>
+        <a th:href="@{/department-management/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+          Dashboard
+        </a>
+      </header>
 
-            <div th:if="${successMessage}" class="rounded-md border border-success/20 bg-success/10 px-md py-sm font-semibold text-success" th:text="${successMessage}">Saved.</div>
+      <div th:if="${successMessage}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+          <p class="text-[14px] font-semibold text-success" th:text="${successMessage}">Saved.</p>
+        </div>
+      </div>
 
-            <section class="grid grid-cols-1 gap-md lg:grid-cols-3">
-                <form class="rounded-lg border border-border-base bg-white p-md shadow-sm lg:col-span-1" method="post" th:action="@{/department-management/resources}">
-                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                    <h2 class="text-base font-semibold text-text-primary">Resource Update</h2>
-                    <div class="mt-sm space-y-sm">
-                        <label class="block space-y-xs">
-                            <span class="text-caption font-bold uppercase text-text-secondary">Department</span>
-                            <select name="departmentId" class="w-full rounded-md border border-border-base p-sm text-small" required>
-                                <option th:each="department : ${managedDepartments}" th:value="${department.id}" th:text="${department.name}">Department</option>
-                            </select>
-                        </label>
-                        <label class="block space-y-xs">
-                            <span class="text-caption font-bold uppercase text-text-secondary">Resource</span>
-                            <input name="resourceName" class="w-full rounded-md border border-border-base p-sm text-small" placeholder="e.g. ECG machine, IV fluids" required>
-                        </label>
-                        <label class="block space-y-xs">
-                            <span class="text-caption font-bold uppercase text-text-secondary">Status</span>
-                            <select name="status" class="w-full rounded-md border border-border-base p-sm text-small">
-                                <option value="AVAILABLE">AVAILABLE</option>
-                                <option value="LOW_STOCK">LOW_STOCK</option>
-                                <option value="MAINTENANCE">MAINTENANCE</option>
-                                <option value="UNAVAILABLE">UNAVAILABLE</option>
-                            </select>
-                        </label>
-                        <label class="block space-y-xs">
-                            <span class="text-caption font-bold uppercase text-text-secondary">Note</span>
-                            <textarea name="note" class="w-full rounded-md border border-border-base p-sm text-small" rows="4" placeholder="Quantity, reason, expected resolution"></textarea>
-                        </label>
-                        <button class="w-full rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Record Update</button>
-                    </div>
-                </form>
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-3">
+        <form class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden" method="post" th:action="@{/department-management/resources}">
+          <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+          <div class="border-b border-border-base px-lg py-md flex items-center justify-between">
+            <div>
+              <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Resource Update</h2>
+              <p class="text-[13px] text-text-secondary mt-0.5">Log a new resource entry.</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+            </div>
+          </div>
+          <div class="p-lg space-y-md">
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Department</span>
+              <select name="departmentId" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
+                <option th:each="department : ${managedDepartments}" th:value="${department.id}" th:text="${department.name}">Department</option>
+              </select>
+            </label>
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Resource</span>
+              <input name="resourceName" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" placeholder="e.g. ECG machine, IV fluids" required>
+            </label>
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</span>
+              <select name="status" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]">
+                <option value="AVAILABLE">AVAILABLE</option>
+                <option value="LOW_STOCK">LOW_STOCK</option>
+                <option value="MAINTENANCE">MAINTENANCE</option>
+                <option value="UNAVAILABLE">UNAVAILABLE</option>
+              </select>
+            </label>
+            <label class="block space-y-xs">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Note</span>
+              <textarea name="note" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="4" placeholder="Quantity, reason, expected resolution"></textarea>
+            </label>
+            <button class="w-full inline-flex items-center justify-center gap-sm h-10 rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+              <span class="material-symbols-outlined text-[18px]">save</span>
+              Record Update
+            </button>
+          </div>
+        </form>
 
-                <article class="rounded-lg border border-border-base bg-white shadow-sm lg:col-span-2">
-                    <div class="border-b border-border-base p-md">
-                        <h2 class="text-base font-semibold text-text-primary">Department Resource Notes</h2>
-                    </div>
-                    <div class="max-h-[calc(100vh-300px)] overflow-auto p-md">
-                        <div th:each="department : ${managedDepartments}" class="mb-sm rounded-md bg-surface-muted p-sm">
-                            <p class="font-semibold text-text-primary" th:text="${department.name}">Department</p>
-                            <p class="whitespace-pre-line text-caption text-text-secondary" th:text="${department.notes ?: 'No resource notes recorded yet.'}">No notes</p>
-                        </div>
-                    </div>
-                </article>
-            </section>
-        </section>
-    </main>
+        <div class="lg:col-span-2 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Department Resource Notes</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Recent resource-related commentary on each department.</p>
+          </div>
+          <div class="max-h-[calc(100vh-380px)] overflow-auto p-lg space-y-md">
+            <div th:each="department : ${managedDepartments}" class="rounded-xl bg-slate-50 p-md">
+              <p class="font-semibold text-text-primary" th:text="${department.name}">Department</p>
+              <p class="mt-sm whitespace-pre-line text-[13px] text-text-secondary leading-relaxed" th:text="${department.notes ?: 'No resource notes recorded yet.'}">No notes</p>
+            </div>
+            <p th:if="${#lists.isEmpty(managedDepartments)}" class="text-[13px] text-text-secondary text-center py-lg">No departments assigned.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
 </div>
 </body>
 </html>

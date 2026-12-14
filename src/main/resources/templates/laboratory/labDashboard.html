@@ -8,93 +8,160 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Laboratory Dashboard</h1>
-          <p class="text-small text-text-secondary">OPD lab requests sent from doctor consultation.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Laboratory workspace</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Laboratory Dashboard</h1>
+          <p class="text-[14px] text-text-secondary">OPD lab requests sent from doctor consultation.</p>
         </div>
-        <span class="inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-1 text-caption font-bold text-success">
-          <span class="h-2 w-2 rounded-full bg-success"></span>
-          Online
-        </span>
+        <div class="flex flex-wrap gap-sm">
+          <span class="inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-success ring-1 ring-success/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+            Online
+          </span>
+        </div>
       </header>
 
-      <div th:if="${param.sampleCollected}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Sample marked as collected.</div>
-      <div th:if="${param.resultEntered}" class="rounded-md border border-primary/30 bg-primary/5 px-md py-sm font-semibold text-primary">Result saved for verification.</div>
-      <div th:if="${param.completed}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Lab request completed and sent to billing.</div>
-      <div th:if="${param.expected}" class="rounded-md border border-primary/30 bg-primary/5 px-md py-sm font-semibold text-primary">Expected result time saved for patient follow-up.</div>
+      <!-- Flash messages -->
+      <div th:if="${param.sampleCollected}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md text-[14px] font-semibold text-success">Sample marked as collected.</div>
+      <div th:if="${param.resultEntered}" class="rounded-2xl border border-primary/30 bg-primary/5 px-lg py-md text-[14px] font-semibold text-primary">Result saved for verification.</div>
+      <div th:if="${param.completed}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md text-[14px] font-semibold text-success">Lab request completed and sent to billing.</div>
+      <div th:if="${param.expected}" class="rounded-2xl border border-primary/30 bg-primary/5 px-lg py-md text-[14px] font-semibold text-primary">Expected result time saved for patient follow-up.</div>
 
-      <section class="grid grid-cols-2 gap-sm lg:grid-cols-5">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Pending</p><p class="text-[22px] font-semibold" th:text="${pendingCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Samples</p><p class="text-[22px] font-semibold" th:text="${collectedCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-primary">Entered</p><p class="text-[22px] font-semibold" th:text="${enteredCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">Completed</p><p class="text-[22px] font-semibold" th:text="${completedCount}">0</p></div>
-        <div class="rounded-lg border border-danger/20 bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-danger">Urgent</p><p class="text-[22px] font-semibold" th:text="${urgentCount}">0</p></div>
+      <!-- Stat cards -->
+      <section class="grid grid-cols-2 gap-md lg:grid-cols-5">
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-warning/10 ring-1 ring-warning/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-warning text-[20px]">pending_actions</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Pending</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${pendingCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">science</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Samples</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${collectedCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">edit_note</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Entered</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${enteredCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-success/10 ring-1 ring-success/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-success text-[20px]">task_alt</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Completed</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${completedCount}">0</p>
+        </article>
+        <article class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between mb-md">
+            <div class="w-10 h-10 rounded-xl bg-danger/10 ring-1 ring-danger/20 flex items-center justify-center">
+              <span class="material-symbols-outlined text-danger text-[20px]">priority_high</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-danger">Urgent</p>
+          <p class="mt-xs text-[28px] font-semibold tabular-nums tracking-tight text-text-primary" th:text="${urgentCount}">0</p>
+        </article>
       </section>
 
-      <section class="rounded-lg border border-border-base bg-white shadow-sm">
-        <div class="flex flex-col gap-sm border-b border-border-base px-md py-sm md:flex-row md:items-center md:justify-between">
+      <!-- Pending requests -->
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="flex flex-col gap-md border-b border-border-base px-lg py-md md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 class="text-base font-semibold text-text-primary">Pending Lab Requests</h2>
-            <p class="text-caption text-text-secondary">Collect sample, run test, then complete to make the charge available to billing.</p>
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Pending Lab Requests</h2>
+            <p class="text-[13px] text-text-secondary mt-0.5">Collect sample, run test, then complete to make the charge available to billing.</p>
           </div>
-          <input id="lab-search" class="w-full rounded-md border border-border-base px-sm py-xs text-small md:max-w-xs" placeholder="Search patient or test" type="text">
+          <div class="relative w-full md:max-w-xs">
+            <span class="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-secondary">search</span>
+            <input id="lab-search" class="w-full rounded-lg border border-border-base pl-10 pr-sm py-sm text-[14px] bg-white" placeholder="Search patient or test" type="text">
+          </div>
         </div>
-        <div class="max-h-[calc(100vh-305px)] overflow-auto">
-          <table class="w-full text-left text-small">
-            <thead class="sticky top-0 z-10 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
+        <div class="max-h-[calc(100vh-340px)] overflow-auto">
+          <table class="w-full text-left text-[14px]">
+            <thead class="sticky top-0 z-10 bg-slate-50 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-secondary">
             <tr>
-              <th class="px-md py-sm">Patient</th>
-              <th class="px-md py-sm">Test</th>
-              <th class="px-md py-sm">Priority</th>
-              <th class="px-md py-sm">Status</th>
-              <th class="px-md py-sm">Workflow</th>
+              <th class="px-lg py-md">Patient</th>
+              <th class="px-lg py-md">Test</th>
+              <th class="px-lg py-md">Priority</th>
+              <th class="px-lg py-md">Status</th>
+              <th class="px-lg py-md text-right">Workflow</th>
             </tr>
             </thead>
             <tbody class="divide-y divide-border-base">
             <tr th:if="${#lists.isEmpty(requests)}">
-              <td colspan="5" class="px-md py-lg text-center text-text-secondary">No laboratory requests are waiting.</td>
+              <td colspan="5" class="px-lg py-xl text-center">
+                <div class="flex flex-col items-center gap-sm text-text-secondary">
+                  <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px] text-slate-400">science</span>
+                  </div>
+                  <p class="text-[14px]">No laboratory requests are waiting.</p>
+                </div>
+              </td>
             </tr>
-            <tr th:each="request : ${requests}" class="lab-row hover:bg-surface-bright"
+            <tr th:each="request : ${requests}" class="lab-row hover:bg-slate-50/60"
                 th:with="patient=${patientsById[request.patientId]}"
                 th:attr="data-search=${#strings.toLowerCase((patient != null ? patient.fullName : '') + ' ' + (patient != null ? patient.patientId : '') + ' ' + (request.testName ?: '') + ' ' + (request.priority ?: '') + ' ' + (request.status ?: ''))}">
-              <td class="px-md py-sm">
-                <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
-                <p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+              <td class="px-lg py-md">
+                <div class="flex items-center gap-md">
+                  <div class="w-9 h-9 rounded-full bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center text-[13px] font-semibold text-primary"
+                       th:text="${patient != null ? #strings.substring(patient.fullName, 0, 1) : '?'}">A</div>
+                  <div>
+                    <p class="font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+                    <p class="text-[12px] text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+                  </div>
+                </div>
               </td>
-              <td class="px-md py-sm">
-                <p class="font-semibold" th:text="${request.testName}">CBC</p>
-                <p class="line-clamp-1 text-caption text-text-secondary" th:text="${request.notes ?: 'No notes'}">Notes</p>
+              <td class="px-lg py-md">
+                <p class="font-semibold text-text-primary" th:text="${request.testName}">CBC</p>
+                <p class="line-clamp-1 text-[12px] text-text-secondary" th:text="${request.notes ?: 'No notes'}">Notes</p>
               </td>
-              <td class="px-md py-sm">
-                <span class="rounded-full bg-surface-container-high px-sm py-1 text-[11px] font-bold text-text-secondary"
-                      th:classappend="${request.priority == 'Emergency' || request.priority == 'Urgent'} ? ' bg-danger/10 text-danger' : ''"
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-slate-100 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-secondary ring-1 ring-slate-200"
+                      th:classappend="${request.priority == 'Emergency' || request.priority == 'Urgent'} ? ' bg-danger/10 text-danger ring-danger/20' : ''"
                       th:text="${request.priority ?: 'Routine'}">Routine</span>
               </td>
-              <td class="px-md py-sm">
-                <span class="rounded-full bg-primary/10 px-sm py-1 text-[11px] font-bold text-primary" th:text="${request.status ?: 'REQUESTED'}">REQUESTED</span>
-                <p class="mt-xs text-caption text-text-secondary" th:if="${request.expectedResultAt != null}"
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center gap-xs rounded-full bg-primary/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-primary ring-1 ring-primary/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                  <span th:text="${request.status ?: 'REQUESTED'}">REQUESTED</span>
+                </span>
+                <p class="mt-xs text-[12px] text-text-secondary" th:if="${request.expectedResultAt != null}"
                    th:text="${'Expected ' + #temporals.format(request.expectedResultAt, 'MMM dd, hh:mm a')}">Expected</p>
               </td>
-              <td class="px-md py-sm">
+              <td class="px-lg py-md text-right">
                 <div class="flex flex-wrap justify-end gap-xs">
                   <a th:if="${request.status == null || request.status == 'REQUESTED' || request.status == 'RESULT_PENDING'}"
                      th:href="@{/laboratory/requests/{id}/sample(id=${request.id})}"
-                     class="rounded-md border border-primary px-sm py-xs text-caption font-bold text-primary">Collect Sample</a>
+                     class="inline-flex items-center h-8 px-sm rounded-lg border border-border-base bg-white text-[12px] font-semibold text-text-primary">Collect Sample</a>
                   <a th:if="${request.status != 'RESULT_READY' && request.status != 'COMPLETED'}"
                      th:href="@{/laboratory/requests/{id}/expected(id=${request.id})}"
-                     class="rounded-md border border-warning px-sm py-xs text-caption font-bold text-warning">Expected Result</a>
+                     class="inline-flex items-center h-8 px-sm rounded-lg border border-border-base bg-white text-[12px] font-semibold text-text-primary">Expected Result</a>
                   <a th:if="${request.status == 'SAMPLE_COLLECTED'}"
                      th:href="@{/laboratory/requests/{id}/result(id=${request.id})}"
-                     class="rounded-md bg-primary px-sm py-xs text-caption font-bold text-white">Enter Result</a>
+                     class="inline-flex items-center h-8 px-sm rounded-lg bg-primary text-[12px] font-semibold text-white">Enter Result</a>
                 </div>
                 <form th:if="${request.status == 'RESULT_ENTERED'}" class="mt-xs inline-flex justify-end" method="post" th:action="@{/laboratory/requests/{id}/verify(id=${request.id})}">
-                  <button class="rounded-md bg-success px-sm py-xs text-caption font-bold text-white" type="submit">Verify and Release</button>
+                  <button class="inline-flex items-center h-8 px-sm rounded-lg bg-success text-[12px] font-semibold text-white" type="submit">Verify and Release</button>
                 </form>
-                <a th:if="${request.status == 'RESULT_READY' || request.status == 'COMPLETED'}" th:href="@{/laboratory/requests/{id}/report(id=${request.id})}" class="mt-xs inline-flex rounded-md border border-primary px-sm py-xs text-caption font-bold text-primary">View Report</a>
-                <div th:if="${request.collectedAt != null || request.performedAt != null || request.verifiedAt != null}" class="mt-xs text-caption text-text-secondary">
+                <a th:if="${request.status == 'RESULT_READY' || request.status == 'COMPLETED'}" th:href="@{/laboratory/requests/{id}/report(id=${request.id})}" class="mt-xs inline-flex items-center h-8 px-sm rounded-lg border border-border-base bg-white text-[12px] font-semibold text-text-primary">View Report</a>
+                <div th:if="${request.collectedAt != null || request.performedAt != null || request.verifiedAt != null}" class="mt-xs text-[12px] text-text-secondary">
                   <p th:if="${request.collectedAt != null}" th:text="${'Collected by ' + (request.collectedBy ?: '-') + ' at ' + #temporals.format(request.collectedAt, 'MMM dd, hh:mm a')}">Collected</p>
                   <p th:if="${request.performedAt != null}" th:text="${'Entered by ' + (request.performedBy ?: '-') + ' at ' + #temporals.format(request.performedAt, 'MMM dd, hh:mm a')}">Entered</p>
                   <p th:if="${request.verifiedAt != null}" th:text="${'Verified by ' + (request.verifiedBy ?: '-') + ' at ' + #temporals.format(request.verifiedAt, 'MMM dd, hh:mm a')}">Verified</p>
@@ -104,7 +171,7 @@
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </div>
   </main>
   <script>

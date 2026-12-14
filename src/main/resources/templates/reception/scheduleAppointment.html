@@ -8,23 +8,17 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
+    <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
         <form id="appointment-form" class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="@{/reception/appointment}">
-            <header class="flex flex-col gap-lg xl:flex-row xl:items-end xl:justify-between">
+            <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
                 <div class="space-y-xs">
-                    <nav class="flex items-center gap-xs font-caption text-caption text-text-secondary">
-                        <a class="hover:text-primary" th:href="@{/reception/home}">Home</a>
-                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                        <a class="hover:text-primary" th:href="@{/reception/appointment}">Appointments</a>
-                        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                        <span class="text-primary font-bold">New Appointment</span>
-                    </nav>
-                    <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Schedule New Appointment</h1>
-                    <p class="text-small text-text-secondary">Select a registered patient, match a doctor schedule, then book a visit slot.</p>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Reception</p>
+                    <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Schedule New Appointment</h1>
+                    <p class="text-[14px] text-text-secondary">Select a registered patient, match a doctor schedule, then book a visit slot.</p>
                 </div>
                 <div class="flex flex-wrap gap-sm">
-                    <a th:href="@{/reception/appointment}" class="h-10 px-lg rounded-lg border border-border-base bg-white text-text-secondary font-bold text-small hover:bg-surface-muted transition-all inline-flex items-center">Cancel</a>
-                    <button id="confirm-button" type="submit" class="h-10 px-lg bg-primary text-white font-bold rounded-lg shadow-sm active:scale-[0.98] transition-all inline-flex items-center gap-sm text-small">
+                    <a th:href="@{/reception/appointment}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">Cancel</a>
+                    <button id="confirm-button" type="submit" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
                         <span class="material-symbols-outlined text-[18px]">event_available</span>
                         Confirm Booking
                     </button>
@@ -33,9 +27,9 @@
 
             <div class="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-lg">
                 <section class="space-y-lg min-w-0">
-                    <div class="bg-white rounded-lg border border-border-base p-lg shadow-sm">
+                    <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
                         <div class="flex flex-col gap-sm md:flex-row md:items-center md:justify-between mb-md">
-                            <h2 class="font-card-heading text-card-heading flex items-center gap-sm">
+                            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary flex items-center gap-sm">
                                 <span class="material-symbols-outlined text-primary text-[20px]">person_search</span>
                                 Patient Identification
                             </h2>
@@ -66,8 +60,8 @@
                         </div>
                     </div>
 
-                    <div class="bg-white rounded-lg border border-border-base p-lg shadow-sm">
-                        <h2 class="font-card-heading text-card-heading mb-md flex items-center gap-sm">
+                    <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+                        <h2 class="text-[17px] font-semibold tracking-tight text-text-primary mb-md flex items-center gap-sm">
                             <span class="material-symbols-outlined text-primary text-[20px]">stethoscope</span>
                             Clinical Details
                         </h2>
@@ -116,9 +110,9 @@
                         </div>
                     </div>
 
-                    <section class="bg-white rounded-lg border border-border-base p-lg shadow-sm">
+                    <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
                         <div class="flex flex-col gap-sm md:flex-row md:items-center md:justify-between mb-md">
-                            <h2 class="font-card-heading text-card-heading flex items-center gap-sm">
+                            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary flex items-center gap-sm">
                                 <span class="material-symbols-outlined text-primary text-[20px]">medical_services</span>
                                 Submitted Doctor Schedules
                             </h2>
@@ -148,8 +142,8 @@
                 </section>
 
                 <aside class="space-y-lg">
-                    <section class="bg-white rounded-lg border border-border-base p-lg shadow-sm">
-                        <h2 class="font-card-heading text-card-heading mb-md flex items-center gap-sm">
+                    <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+                        <h2 class="text-[17px] font-semibold tracking-tight text-text-primary mb-md flex items-center gap-sm">
                             <span class="material-symbols-outlined text-primary text-[20px]">event_available</span>
                             Schedule Date
                         </h2>
@@ -167,9 +161,9 @@
                         </div>
                     </section>
 
-                    <section class="bg-white rounded-lg border border-border-base p-lg shadow-sm">
+                    <section class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
                         <div class="mb-md">
-                            <h2 class="font-card-heading text-card-heading flex items-center gap-sm">
+                            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary flex items-center gap-sm">
                                 <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
                                 Quick Time Slots
                             </h2>

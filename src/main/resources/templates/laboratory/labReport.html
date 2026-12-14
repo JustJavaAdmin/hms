@@ -8,34 +8,88 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[980px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Laboratory Report</h1>
-          <p class="text-small text-text-secondary" th:text="${request.testName + ' | ' + (patient != null ? patient.fullName : 'Unknown Patient')}">Report</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Laboratory</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Laboratory Report</h1>
+          <p class="text-[14px] text-text-secondary" th:text="${request.testName + ' | ' + (patient != null ? patient.fullName : 'Unknown Patient')}">Report</p>
         </div>
-        <div class="flex gap-sm">
-          <a th:href="@{/laboratory/dashboard}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Back</a>
-          <a th:href="@{/laboratory/requests/{id}/report/download(id=${request.id})}" class="rounded-md bg-primary px-md py-sm font-semibold text-white">Download</a>
+        <div class="flex flex-wrap gap-sm">
+          <a th:href="@{/laboratory/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back
+          </a>
+          <a th:href="@{/laboratory/requests/{id}/report/download(id=${request.id})}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white">
+            <span class="material-symbols-outlined text-[18px]">download</span>
+            Download
+          </a>
         </div>
       </header>
-      <section class="rounded-lg border border-border-base bg-white p-lg shadow-sm">
-        <div class="grid grid-cols-1 gap-md md:grid-cols-2">
-          <div><p class="text-caption font-bold uppercase text-text-secondary">Patient</p><p class="font-semibold" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p><p class="text-caption text-text-secondary" th:text="${patient != null ? patient.patientId : '-'}">PID</p></div>
-          <div><p class="text-caption font-bold uppercase text-text-secondary">Test</p><p class="font-semibold" th:text="${request.testName}">Test</p><p class="text-caption text-text-secondary" th:text="${request.priority ?: 'Routine'}">Routine</p></div>
-          <div><p class="text-caption font-bold uppercase text-text-secondary">Sample</p><p th:text="${request.sampleType ?: '-'}">-</p><p class="text-caption text-text-secondary" th:text="${request.sampleCondition ?: '-'}">-</p></div>
-          <div><p class="text-caption font-bold uppercase text-text-secondary">Verified</p><p th:text="${request.verifiedBy ?: '-'}">-</p><p class="text-caption text-text-secondary" th:text="${request.verifiedAt != null ? #temporals.format(request.verifiedAt, 'MMM dd, yyyy hh:mm a') : '-'}">-</p></div>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Report Metadata</h2>
         </div>
-        <div class="mt-md">
-          <h2 class="text-base font-semibold text-text-primary">Result Summary</h2>
-          <p class="mt-xs whitespace-pre-line text-text-primary" th:text="${request.resultSummary ?: '-'}">-</p>
+        <div class="p-lg grid grid-cols-1 gap-md md:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl bg-slate-50 p-md">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Patient</p>
+            <p class="mt-xs text-[14px] font-semibold text-text-primary" th:text="${patient != null ? patient.fullName : 'Unknown Patient'}">Patient</p>
+            <p class="text-[12px] text-text-secondary font-mono" th:text="${patient != null ? patient.patientId : '-'}">PID</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-md">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Test</p>
+            <p class="mt-xs text-[14px] font-semibold text-text-primary" th:text="${request.testName}">Test</p>
+            <p class="text-[12px] text-text-secondary" th:text="${request.priority ?: 'Routine'}">Routine</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-md">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Sample</p>
+            <p class="mt-xs text-[14px] font-semibold text-text-primary" th:text="${request.sampleType ?: '-'}">-</p>
+            <p class="text-[12px] text-text-secondary" th:text="${request.sampleCondition ?: '-'}">-</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 p-md">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Verified</p>
+            <p class="mt-xs text-[14px] font-semibold text-text-primary" th:text="${request.verifiedBy ?: '-'}">-</p>
+            <p class="text-[12px] text-text-secondary" th:text="${request.verifiedAt != null ? #temporals.format(request.verifiedAt, 'MMM dd, yyyy hh:mm a') : '-'}">-</p>
+          </div>
         </div>
-        <div class="mt-md" th:if="${!#lists.isEmpty(resultRows)}">
-          <h2 class="text-base font-semibold text-text-primary">Result Parameters</h2>
-          <table class="mt-xs w-full text-left text-small">
-            <thead class="bg-surface-muted text-caption uppercase text-text-secondary"><tr><th class="px-sm py-xs">Parameter</th><th class="px-sm py-xs">Result</th><th class="px-sm py-xs">Unit</th><th class="px-sm py-xs">Reference</th><th class="px-sm py-xs">Flag</th></tr></thead>
-            <tbody class="divide-y divide-border-base"><tr th:each="row : ${resultRows}"><td class="px-sm py-xs" th:text="${row[0]}">-</td><td class="px-sm py-xs" th:text="${row[1]}">-</td><td class="px-sm py-xs" th:text="${row[2]}">-</td><td class="px-sm py-xs" th:text="${row[3]}">-</td><td class="px-sm py-xs" th:text="${row[4]}">-</td></tr></tbody>
+      </section>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Result Summary</h2>
+        </div>
+        <div class="p-lg">
+          <p class="whitespace-pre-line text-[14px] text-text-primary" th:text="${request.resultSummary ?: '-'}">-</p>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden" th:if="${!#lists.isEmpty(resultRows)}">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Result Parameters</h2>
+        </div>
+        <div class="overflow-auto">
+          <table class="w-full min-w-[720px] text-left border-collapse" data-page-size="12">
+            <thead>
+            <tr class="bg-slate-50 border-b border-border-base">
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Parameter</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Result</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Unit</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Reference</th>
+              <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Flag</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-border-base text-[14px]">
+            <tr th:each="row : ${resultRows}" class="hover:bg-slate-50">
+              <td class="px-md py-sm font-semibold text-text-primary" th:text="${row[0]}">-</td>
+              <td class="px-md py-sm text-text-primary" th:text="${row[1]}">-</td>
+              <td class="px-md py-sm text-text-secondary" th:text="${row[2]}">-</td>
+              <td class="px-md py-sm text-text-secondary" th:text="${row[3]}">-</td>
+              <td class="px-md py-sm text-text-primary" th:text="${row[4]}">-</td>
+            </tr>
+            </tbody>
           </table>
         </div>
       </section>

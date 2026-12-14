@@ -8,70 +8,120 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-md text-small">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Attendance Tracking</h1>
-          <p class="text-small text-text-secondary">Record presence, lateness, absence, and shift completion for staff.</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg">
+
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Human Resources</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Attendance Tracking</h1>
+          <p class="text-[14px] text-text-secondary">Record presence, lateness, absence, and shift completion for staff.</p>
         </div>
         <form method="get" th:action="@{/hr/attendance}" class="flex items-center gap-sm">
-          <input name="date" th:value="${selectedDate}" type="date" class="rounded-md border border-border-base px-sm py-xs text-small">
-          <button class="rounded-md border border-primary px-md py-xs font-semibold text-primary" type="submit">Load Date</button>
+          <input name="date" th:value="${selectedDate}" type="date" class="h-10 rounded-lg border border-border-base px-md text-[14px]">
+          <button class="inline-flex items-center h-10 px-lg rounded-lg border border-primary text-[14px] font-semibold text-primary" type="submit">Load Date</button>
         </form>
       </header>
 
-      <div th:if="${param.recorded}" class="rounded-md border border-success/30 bg-success/5 px-md py-sm font-semibold text-success">Attendance recorded.</div>
+      <div th:if="${param.recorded}" class="rounded-2xl border border-success/30 bg-success/5 px-lg py-md">
+        <div class="flex items-center gap-sm"><span class="material-symbols-outlined text-success text-[20px]">task_alt</span><p class="text-[14px] font-semibold text-success">Attendance recorded.</p></div>
+      </div>
 
-      <section class="grid grid-cols-2 gap-sm lg:grid-cols-4">
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-text-secondary">On Duty</p><p class="text-[22px] font-semibold" th:text="${onDutyCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-warning">Late</p><p class="text-[22px] font-semibold" th:text="${lateCount}">0</p></div>
-        <div class="rounded-lg border border-border-base bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-primary">On Leave</p><p class="text-[22px] font-semibold" th:text="${leaveCount}">0</p></div>
-        <div class="rounded-lg border border-danger/20 bg-white p-md shadow-sm"><p class="text-[11px] font-bold uppercase text-danger">Absent</p><p class="text-[22px] font-semibold" th:text="${absentCount}">0</p></div>
+      <section class="grid grid-cols-2 gap-lg lg:grid-cols-4">
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">On Duty</p>
+            <div class="w-10 h-10 rounded-xl bg-success/8 ring-1 ring-success/10 flex items-center justify-center"><span class="material-symbols-outlined text-success text-[20px]">check_circle</span></div>
+          </div>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${onDutyCount}">0</p>
+        </div>
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Late</p>
+            <div class="w-10 h-10 rounded-xl bg-warning/8 ring-1 ring-warning/10 flex items-center justify-center"><span class="material-symbols-outlined text-warning text-[20px]">schedule</span></div>
+          </div>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${lateCount}">0</p>
+        </div>
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">On Leave</p>
+            <div class="w-10 h-10 rounded-xl bg-primary/8 ring-1 ring-primary/10 flex items-center justify-center"><span class="material-symbols-outlined text-primary text-[20px]">beach_access</span></div>
+          </div>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${leaveCount}">0</p>
+        </div>
+        <div class="rounded-2xl border border-border-base bg-white p-lg shadow-sm">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Absent</p>
+            <div class="w-10 h-10 rounded-xl bg-danger/8 ring-1 ring-danger/10 flex items-center justify-center"><span class="material-symbols-outlined text-danger text-[20px]">cancel</span></div>
+          </div>
+          <p class="mt-md text-[28px] font-semibold tracking-tight text-text-primary" th:text="${absentCount}">0</p>
+        </div>
       </section>
 
-      <section class="grid grid-cols-1 gap-md lg:grid-cols-12">
-        <form class="lg:col-span-4 rounded-lg border border-border-base bg-white p-md shadow-sm space-y-sm" method="post" th:action="@{/hr/attendance}">
-          <h2 class="text-base font-semibold text-text-primary">Mark Attendance</h2>
-          <input type="hidden" name="attendanceDate" th:value="${selectedDate}">
-          <label class="space-y-xs block"><span class="text-caption font-bold uppercase text-text-secondary">Staff</span>
-            <select name="staffMemberId" class="w-full rounded-md border border-border-base p-sm text-small" required>
-              <option value="">Select staff</option>
-              <option th:each="staff : ${staffMembers}" th:value="${staff.id}" th:text="${(staff.staffId ?: '-') + ' - ' + (staff.fullName ?: 'Unnamed Staff')}">Staff</option>
-            </select>
-          </label>
-          <label class="space-y-xs block"><span class="text-caption font-bold uppercase text-text-secondary">Scheduled Shift</span>
-            <select name="scheduledShift" class="w-full rounded-md border border-border-base p-sm text-small"><option>Morning</option><option>Afternoon</option><option>Night</option><option>Administrative</option></select>
-          </label>
-          <div class="grid grid-cols-2 gap-xs">
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Clock In</span><input name="clockIn" type="time" class="w-full rounded-md border border-border-base p-sm text-small"></label>
-            <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Clock Out</span><input name="clockOut" type="time" class="w-full rounded-md border border-border-base p-sm text-small"></label>
+      <section class="grid grid-cols-1 gap-lg lg:grid-cols-12">
+        <form class="lg:col-span-4 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden" method="post" th:action="@{/hr/attendance}">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Mark Attendance</h2>
           </div>
-          <label class="space-y-xs block"><span class="text-caption font-bold uppercase text-text-secondary">Status</span>
-            <select name="status" class="w-full rounded-md border border-border-base p-sm text-small"><option value="PRESENT">Present</option><option value="LATE">Late</option><option value="ABSENT">Absent</option><option value="SHIFT_ENDED">Shift Ended</option></select>
-          </label>
-          <textarea name="notes" class="w-full rounded-md border border-border-base p-sm text-small" rows="2" placeholder="Notes"></textarea>
-          <button class="w-full rounded-md bg-primary py-sm font-semibold text-white" type="submit">Record Attendance</button>
+          <div class="p-lg space-y-md">
+            <input type="hidden" name="attendanceDate" th:value="${selectedDate}">
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Staff</span>
+              <select name="staffMemberId" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" required>
+                <option value="">Select staff</option>
+                <option th:each="staff : ${staffMembers}" th:value="${staff.id}" th:text="${(staff.staffId ?: '-') + ' - ' + (staff.fullName ?: 'Unnamed Staff')}">Staff</option>
+              </select>
+            </label>
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Scheduled Shift</span>
+              <select name="scheduledShift" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"><option>Morning</option><option>Afternoon</option><option>Night</option><option>Administrative</option></select>
+            </label>
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Clock In</span><input name="clockIn" type="time" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"></label>
+              <label class="space-y-xs"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Clock Out</span><input name="clockOut" type="time" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"></label>
+            </div>
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</span>
+              <select name="status" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]"><option value="PRESENT">Present</option><option value="LATE">Late</option><option value="ABSENT">Absent</option><option value="SHIFT_ENDED">Shift Ended</option></select>
+            </label>
+            <label class="space-y-xs block"><span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Notes</span>
+              <textarea name="notes" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px]" rows="2" placeholder="Notes"></textarea>
+            </label>
+            <button class="w-full inline-flex items-center justify-center h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">Record Attendance</button>
+          </div>
         </form>
 
-        <section class="lg:col-span-8 rounded-lg border border-border-base bg-white shadow-sm">
-          <div class="border-b border-border-base px-md py-sm">
-            <h2 class="text-base font-semibold text-text-primary">Attendance Register</h2>
+        <section class="lg:col-span-8 rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+          <div class="border-b border-border-base px-lg py-md">
+            <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Attendance Register</h2>
           </div>
-          <div class="max-h-[calc(100vh-320px)] overflow-auto">
-            <table class="w-full text-left text-small">
-              <thead class="sticky top-0 bg-surface-muted text-[11px] font-bold uppercase text-text-secondary">
-              <tr><th class="px-md py-sm">Staff</th><th class="px-md py-sm">Shift</th><th class="px-md py-sm">Source</th><th class="px-md py-sm">Clock In</th><th class="px-md py-sm">Clock Out</th><th class="px-md py-sm">Status</th></tr>
+          <div class="overflow-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+              <tr class="bg-slate-50 border-b border-border-base">
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Staff</th>
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Shift</th>
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Source</th>
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Clock In</th>
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Clock Out</th>
+                <th class="px-md py-sm text-[11px] font-semibold uppercase tracking-[0.1em] text-text-secondary">Status</th>
+              </tr>
               </thead>
-              <tbody class="divide-y divide-border-base">
+              <tbody class="divide-y divide-border-base text-[14px]">
               <tr th:if="${#lists.isEmpty(attendanceRecords)}"><td colspan="6" class="px-md py-lg text-center text-text-secondary">No attendance records for this date.</td></tr>
-              <tr th:each="record : ${attendanceRecords}" th:with="staff=${staffById[record.staffMemberId]}" class="hover:bg-surface-bright">
-                <td class="px-md py-sm"><p class="font-semibold" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p><p class="text-caption text-text-secondary" th:text="${staff != null ? staff.staffId : '-'}">ID</p></td>
-                <td class="px-md py-sm" th:text="${record.scheduledShift ?: '-'}">Shift</td>
-                <td class="px-md py-sm" th:text="${record.source ?: 'MANUAL'}">Source</td>
-                <td class="px-md py-sm" th:text="${record.clockIn ?: '-'}">-</td>
-                <td class="px-md py-sm" th:text="${record.clockOut ?: '-'}">-</td>
-                <td class="px-md py-sm"><span class="rounded-full bg-success/10 px-sm py-1 text-[11px] font-bold text-success" th:classappend="${record.status == 'ABSENT' ? ' bg-danger/10 text-danger' : (record.status == 'LATE' ? ' bg-warning/10 text-warning' : '')}" th:text="${record.status}">PRESENT</span></td>
+              <tr th:each="record : ${attendanceRecords}" th:with="staff=${staffById[record.staffMemberId]}" class="hover:bg-slate-50">
+                <td class="px-md py-sm">
+                  <p class="text-[14px] font-semibold text-text-primary" th:text="${staff != null ? staff.fullName : 'Unknown Staff'}">Staff</p>
+                  <p class="text-[12px] text-text-secondary" th:text="${staff != null ? staff.staffId : '-'}">ID</p>
+                </td>
+                <td class="px-md py-sm text-text-primary" th:text="${record.scheduledShift ?: '-'}">Shift</td>
+                <td class="px-md py-sm text-text-primary" th:text="${record.source ?: 'MANUAL'}">Source</td>
+                <td class="px-md py-sm text-text-primary" th:text="${record.clockIn ?: '-'}">-</td>
+                <td class="px-md py-sm text-text-primary" th:text="${record.clockOut ?: '-'}">-</td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs rounded-full bg-success/10 px-sm py-0.5 text-[11px] font-semibold uppercase tracking-[0.04em] text-success ring-1 ring-success/20"
+                        th:classappend="${record.status == 'ABSENT' ? ' bg-danger/10 text-danger ring-danger/20' : (record.status == 'LATE' ? ' bg-warning/10 text-warning ring-warning/20' : '')}">
+                    <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                    <span th:text="${record.status}">PRESENT</span>
+                  </span>
+                </td>
               </tr>
               </tbody>
             </table>

@@ -8,37 +8,66 @@
 </head>
 <body>
 <div layout:fragment="content" class="flex h-full min-h-0 min-w-0 flex-col md:pl-sidebar-width">
-  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-md md:px-lg">
-    <form class="mx-auto flex w-full max-w-[900px] flex-col gap-md text-small" method="post" th:action="@{/laboratory/requests/{id}/sample(id=${request.id})}">
-      <header class="flex flex-col gap-md md:flex-row md:items-center md:justify-between">
-        <div>
-          <h1 class="text-[22px] leading-7 font-semibold text-text-primary">Sample Collection</h1>
-          <p class="text-small text-text-secondary" th:text="${request.testName + ' for ' + (patient != null ? patient.fullName : 'Unknown Patient')}">Test</p>
+  <main class="flex-1 min-h-0 w-full overflow-y-auto overflow-x-hidden px-md py-lg md:px-xl md:py-xl">
+    <form class="mx-auto flex w-full max-w-[1280px] flex-col gap-lg" method="post" th:action="@{/laboratory/requests/{id}/sample(id=${request.id})}">
+
+      <!-- Page header -->
+      <header class="flex flex-col gap-md md:flex-row md:items-end md:justify-between">
+        <div class="space-y-xs">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">Laboratory workflow</p>
+          <h1 class="text-[28px] font-semibold tracking-tight text-text-primary leading-tight">Sample Collection</h1>
+          <p class="text-[14px] text-text-secondary" th:text="${request.testName + ' for ' + (patient != null ? patient.fullName : 'Unknown Patient')}">Test</p>
         </div>
-        <div class="flex gap-sm">
-          <a th:href="@{/laboratory/dashboard}" class="rounded-md border border-border-base bg-white px-md py-sm font-semibold text-text-primary">Back</a>
-          <button class="rounded-md bg-primary px-md py-sm font-semibold text-white" type="submit">Save Sample</button>
+        <div class="flex flex-wrap gap-sm">
+          <a th:href="@{/laboratory/dashboard}" class="inline-flex items-center gap-sm h-10 px-lg rounded-lg border border-border-base bg-white text-[14px] font-semibold text-text-primary">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary">arrow_back</span>
+            Back
+          </a>
+          <button class="inline-flex items-center gap-sm h-10 px-lg rounded-lg bg-primary text-[14px] font-semibold text-white" type="submit">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            Save Sample
+          </button>
         </div>
       </header>
 
-      <section class="rounded-lg border border-border-base bg-white p-md shadow-sm">
-        <div class="grid grid-cols-1 gap-md md:grid-cols-2">
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Sample Type</span><input name="sampleType" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${request.sampleType}" placeholder="Blood, urine, stool, sputum..." required></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Container Type</span><input name="containerType" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${request.containerType}" placeholder="EDTA, plain bottle, sterile container"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Collection Location</span><input name="collectionLocation" class="w-full rounded-md border border-border-base p-sm text-small" th:value="${request.collectionLocation}" placeholder="OPD, ward, emergency, lab desk"></label>
-          <label class="space-y-xs"><span class="text-caption font-bold uppercase text-text-secondary">Sample Condition</span>
-            <select name="sampleCondition" class="w-full rounded-md border border-border-base p-sm text-small">
-              <option th:selected="${request.sampleCondition == null || request.sampleCondition == 'Acceptable'}">Acceptable</option>
-              <option th:selected="${request.sampleCondition == 'Hemolyzed'}">Hemolyzed</option>
-              <option th:selected="${request.sampleCondition == 'Clotted'}">Clotted</option>
-              <option th:selected="${request.sampleCondition == 'Insufficient'}">Insufficient</option>
-              <option th:selected="${request.sampleCondition == 'Mislabeled'}">Mislabeled</option>
-              <option th:selected="${request.sampleCondition == 'Recollect Required'}">Recollect Required</option>
-            </select>
-          </label>
-          <label class="space-y-xs md:col-span-2"><span class="text-caption font-bold uppercase text-text-secondary">Sample Notes</span><textarea name="sampleNotes" class="w-full rounded-md border border-border-base p-sm text-small" rows="4" th:text="${request.sampleNotes}" placeholder="Condition notes, recollection instructions, handling notes"></textarea></label>
+      <!-- Sample details card -->
+      <div class="rounded-2xl border border-border-base bg-white shadow-sm overflow-hidden">
+        <div class="border-b border-border-base px-lg py-md">
+          <h2 class="text-[17px] font-semibold tracking-tight text-text-primary">Sample Details</h2>
+          <p class="text-[13px] text-text-secondary mt-0.5">Record how and where the sample was taken.</p>
         </div>
-      </section>
+        <div class="p-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div>
+              <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Sample Type</label>
+              <input name="sampleType" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" th:value="${request.sampleType}" placeholder="Blood, urine, stool, sputum..." required>
+            </div>
+            <div>
+              <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Container Type</label>
+              <input name="containerType" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" th:value="${request.containerType}" placeholder="EDTA, plain bottle, sterile container">
+            </div>
+            <div>
+              <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Collection Location</label>
+              <input name="collectionLocation" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" th:value="${request.collectionLocation}" placeholder="OPD, ward, emergency, lab desk">
+            </div>
+            <div>
+              <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Sample Condition</label>
+              <select name="sampleCondition" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white">
+                <option th:selected="${request.sampleCondition == null || request.sampleCondition == 'Acceptable'}">Acceptable</option>
+                <option th:selected="${request.sampleCondition == 'Hemolyzed'}">Hemolyzed</option>
+                <option th:selected="${request.sampleCondition == 'Clotted'}">Clotted</option>
+                <option th:selected="${request.sampleCondition == 'Insufficient'}">Insufficient</option>
+                <option th:selected="${request.sampleCondition == 'Mislabeled'}">Mislabeled</option>
+                <option th:selected="${request.sampleCondition == 'Recollect Required'}">Recollect Required</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-[12px] font-semibold text-text-secondary mb-xs block">Sample Notes</label>
+              <textarea name="sampleNotes" class="w-full rounded-lg border border-border-base px-md py-sm text-[14px] bg-white" rows="4" th:text="${request.sampleNotes}" placeholder="Condition notes, recollection instructions, handling notes"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
     </form>
   </main>
 </div>

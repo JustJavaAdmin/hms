@@ -10,15 +10,18 @@
     <aside th:if="${session.userRole == 'DOCTOR'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Doctor</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Doctor</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/doctor/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -49,10 +52,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -63,15 +66,18 @@
     <aside th:if="${session.userRole == 'NURSE'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Nurse</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Nurse</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/nurse/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -86,10 +92,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -100,15 +106,18 @@
     <aside th:if="${session.userRole == 'LABORATORY'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Laboratory</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Laboratory</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/laboratory/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">biotech</span>
                     <span class="font-small text-small">Lab Dashboard</span>
@@ -119,10 +128,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -133,15 +142,18 @@
     <aside th:if="${session.userRole == 'RADIOLOGY'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Radiology</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Radiology</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/radiology/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">radiology</span>
                     <span class="font-small text-small">Radiology Queue</span>
@@ -152,10 +164,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -166,15 +178,18 @@
     <aside th:if="${session.userRole == 'PHARMACY'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Pharmacy</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Pharmacy</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/pharmacy/dispense}">
                     <span class="material-symbols-outlined text-[20px]">prescriptions</span>
                     <span class="font-small text-small">Dispense</span>
@@ -193,10 +208,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -207,15 +222,18 @@
     <aside th:if="${session.userRole == 'BILLING'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Billing</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Billing</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/billing/home}">
                     <span class="material-symbols-outlined text-[20px]">payments</span>
                     <span class="font-small text-small">Billing</span>
@@ -234,10 +252,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -248,15 +266,18 @@
     <aside th:if="${session.userRole == 'PATIENT'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Patient Portal</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Patient Portal</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/patient/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -291,10 +312,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -305,15 +326,18 @@
     <aside th:if="${session.userRole == 'RECEPTIONIST'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Reception</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Reception</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/reception/home}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -336,10 +360,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -350,15 +374,18 @@
     <aside th:if="${session.userRole == 'HR'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Human Resources</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Human Resources</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/hr/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -381,10 +408,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -395,15 +422,18 @@
     <aside th:if="${session.userRole == 'HOSPITAL_ADMIN'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Hospital Admin</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Hospital Admin</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/hospital-admin/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Hospital Dashboard</span>
@@ -430,10 +460,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -444,15 +474,18 @@
     <aside th:if="${session.userRole == 'DEPARTMENT_MANAGER'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <nav class="flex-1 overflow-y-auto px-md py-md custom-scrollbar space-y-xl">
             <div class="space-y-xs">
-                <p class="px-md text-[11px] font-bold tracking-widest opacity-60 uppercase mb-sm">Department Admin</p>
+                <p class="px-md text-[10px] font-semibold tracking-[0.14em] text-slate-500 uppercase mb-sm">Department Admin</p>
                 <a class="flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 group" th:href="@{/department-management/dashboard}">
                     <span class="material-symbols-outlined text-[20px]">dashboard</span>
                     <span class="font-small text-small">Dashboard</span>
@@ -483,10 +516,10 @@
                 </a>
             </div>
         </nav>
-        <div class="p-lg border-t border-white/10 space-y-xs">
+        <div class="p-lg border-t border-white/[0.06] space-y-xs">
             <form method="post" th:action="@{/logout}">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all hover:bg-white/10 text-red-200" type="submit">
+                <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-all text-slate-300 hover:bg-red-500/10 hover:text-red-300" type="submit">
                     <span class="material-symbols-outlined text-[20px]">logout</span>
                     <span class="font-small text-small">Logout</span>
                 </button>
@@ -497,11 +530,14 @@
     <aside th:if="${session.userRole != 'DOCTOR' && session.userRole != 'NURSE' && session.userRole != 'LABORATORY' && session.userRole != 'RADIOLOGY' && session.userRole != 'PHARMACY' && session.userRole != 'BILLING' && session.userRole != 'PATIENT' && session.userRole != 'RECEPTIONIST' && session.userRole != 'HR' && session.userRole != 'HOSPITAL_ADMIN' && session.userRole != 'DEPARTMENT_MANAGER'}"
            class="fixed left-0 top-0 h-full w-sidebar-width sidebar-gradient text-white flex-col hidden md:flex z-[60] shadow-2xl"
            style="height: 100vh; overflow-y: auto;" id="main-sidebar">
-        <div class="px-xl py-xl flex items-center gap-md">
-            <div class="bg-white/10 p-2 rounded-xl backdrop-blur-sm">
-                <img alt="Tel Health Logo" class="w-8 h-8 object-contain" th:src="@{/logo.png}" src="/logo.png">
+        <div class="px-xl pt-xl pb-lg flex items-center gap-md border-b border-white/[0.06]">
+            <div class="bg-gradient-to-br from-primary to-blue-500 p-[7px] rounded-xl shadow-[0_2px_8px_rgba(37,99,235,0.35)]">
+                <img alt="Tel Health Logo" class="w-7 h-7 object-contain" th:src="@{/logo.png}" src="/logo.png">
             </div>
-            <span class="font-display text-[20px] font-bold tracking-tight">Tel Health</span>
+            <div class="flex flex-col leading-none">
+                <span class="font-display text-[17px] font-semibold tracking-tight text-white">Tel Health</span>
+                <span class="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400 mt-[3px]">Clinical Suite</span>
+            </div>
         </div>
         <div class="px-xl py-md text-white/70 font-small text-small">No sidebar is configured for your account group.</div>
     </aside>
